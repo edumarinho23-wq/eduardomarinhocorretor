@@ -91,9 +91,24 @@ section{padding:clamp(64px,8vw,110px) 0}
 .feature-body .btn{align-self:flex-start;margin-top:6px}
 
 /* imóveis */
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.chip{font:600 14px Montserrat,sans-serif;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.fbox{background:#fff;border-radius:22px;padding:22px;box-shadow:0 1px 0 var(--line),0 12px 30px rgba(20,39,94,.06);margin-bottom:22px;display:flex;flex-direction:column;gap:16px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+@media(max-width:600px){.fbox{padding:16px}.fld select{padding:0 32px 0 12px;background-position:right 10px center}}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label{font:600 12.5px Montserrat,sans-serif;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.fld select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;padding:0 38px 0 14px;border:1.5px solid var(--line);border-radius:12px;background:#f8f9fc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314275e' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;font:500 16px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.fld select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 14px Montserrat,sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip[aria-pressed="true"]::before{content:"✓"}
+.count{font-size:15px;color:var(--muted)}
+.count b{color:var(--navy)}
+.clear{background:none;border:0;font:600 14px Inter,sans-serif;color:var(--navy-2);text-decoration:underline;cursor:pointer;padding:8px 4px}
+.clear[hidden]{display:none}
+.empty{grid-column:1/-1;background:#fff;border-radius:22px;padding:36px 24px;text-align:center;color:var(--muted)}
+.empty h3{color:var(--navy);font-size:22px;margin-bottom:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
 .card{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 12px 30px rgba(20,39,94,.07);transition:transform .2s ease, box-shadow .2s ease}
 .card:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 18px 40px rgba(20,39,94,.13)}
@@ -210,14 +225,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Imóveis à venda</span><h2>Oportunidades selecionadas</h2></div>
-      <p>Clique em “Quero saber mais” e receba fotos, vídeo e detalhes direto no seu WhatsApp.</p>
+      <p>Use os filtros para achar o imóvel ideal e clique em “Quero saber mais” para receber fotos, vídeo e detalhes no WhatsApp.</p>
     </div>
 
-    <div class="filters" role="group" aria-label="Filtrar imóveis">
-      <button class="chip" aria-pressed="true" data-f="todos">Todos</button>
-      <button class="chip" aria-pressed="false" data-f="teixeira">Teixeira de Freitas</button>
-      <button class="chip" aria-pressed="false" data-f="praia">Praia</button>
-    </div>
+    <form class="fbox" id="filtros" aria-label="Filtrar imóveis" onsubmit="return false">
+      <div class="fgrid">
+        <div class="fld"><label for="f-cidade">Cidade</label>
+          <select id="f-cidade"><option value="">Todas</option><option>Teixeira de Freitas</option><option>Prado</option><option>Alcobaça</option></select></div>
+        <div class="fld"><label for="f-tipo">Tipo</label>
+          <select id="f-tipo"><option value="">Todos</option><option value="casa">Casa</option><option value="lote">Lote / terreno</option></select></div>
+        <div class="fld"><label for="f-quartos">Quartos</label>
+          <select id="f-quartos"><option value="0">Qualquer</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option></select></div>
+        <div class="fld"><label for="f-preco">Valor</label>
+          <select id="f-preco"><option value="">Qualquer</option><option value="0-200000">Até R$ 200 mil</option><option value="200000-300000">R$ 200 a 300 mil</option><option value="300000-700000">R$ 300 a 700 mil</option><option value="700000-">Acima de R$ 700 mil</option></select></div>
+        <div class="fld"><label for="f-ordem">Ordenar por</label>
+          <select id="f-ordem"><option value="dest">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="terreno">Maior terreno</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="chips" role="group" aria-label="Características">
+          <button type="button" class="chip" aria-pressed="false" data-x="cond">Condomínio fechado</button>
+          <button type="button" class="chip" aria-pressed="false" data-x="praia">Perto da praia</button>
+          <button type="button" class="chip" aria-pressed="false" data-x="suite">Com suíte</button>
+          <button type="button" class="chip" aria-pressed="false" data-x="vagas">2+ vagas</button>
+          <button type="button" class="chip" aria-pressed="false" data-x="pronta">Pronta para morar</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="count" id="count" aria-live="polite"></span>
+          <button type="button" class="clear" id="limpar" hidden>Limpar filtros</button>
+        </div>
+      </div>
+    </form>
 
     <div class="grid" id="grid"></div>
     <p class="note">Valores e disponibilidade sujeitos a alteração sem aviso prévio. Confirme as condições atualizadas com o corretor.</p>
@@ -271,27 +308,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 const IMOVEIS = [
-  {t:"Casa no Golden Imperial Epic", loc:"Teixeira de Freitas · Condomínio", g:"teixeira", img:"golden-imperial.jpg",
+  {t:"Casa no Golden Imperial Epic", loc:"Teixeira de Freitas · Condomínio", cidade:"Teixeira de Freitas", tipo:"casa", img:"golden-imperial.jpg",
+   quartos:3, suite:true, vagas:2, cond:true, praia:false, pronta:true, terreno:0, valor:650000,
    specs:["3 quartos","Suíte master c/ closet","Garagem p/ 2 carros","Área gourmet"], preco:"R$ 650.000"},
-  {t:"Casa no Bairro Cidadel", loc:"Teixeira de Freitas", g:"teixeira", img:"cidadel.jpg",
+  {t:"Casa no Bairro Cidadel", loc:"Teixeira de Freitas", cidade:"Teixeira de Freitas", tipo:"casa", img:"cidadel.jpg",
+   quartos:3, suite:true, vagas:0, cond:false, praia:false, pronta:false, terreno:200, valor:310000,
    specs:["3 quartos (1 suíte)","Cozinha em L","Terreno 200 m²","Despensa"], preco:"R$ 310.000"},
-  {t:"Casa no Ouro Verde Park", loc:"Teixeira de Freitas", g:"teixeira", img:"ouro-verde.jpg",
+  {t:"Casa no Ouro Verde Park", loc:"Teixeira de Freitas", cidade:"Teixeira de Freitas", tipo:"casa", img:"ouro-verde.jpg",
+   quartos:2, suite:true, vagas:0, cond:false, praia:false, pronta:true, terreno:0, valor:295000,
    specs:["2 quartos (1 suíte)","Área gourmet","Cozinha em L","Pronta para morar"], preco:"R$ 295.000"},
-  {t:"Casa no Setor Bahia Sul", loc:"Teixeira de Freitas", g:"teixeira", img:"bahia-sul.jpg",
+  {t:"Casa no Setor Bahia Sul", loc:"Teixeira de Freitas", cidade:"Teixeira de Freitas", tipo:"casa", img:"bahia-sul.jpg",
+   quartos:2, suite:true, vagas:0, cond:false, praia:false, pronta:true, terreno:250, valor:280000,
    specs:["2 quartos (1 suíte)","Terreno 250 m²","Perto do Mix Mateus","Pronta para morar"], preco:"R$ 280.000"},
-  {t:"Casa no Loteamento Nanuque", loc:"Teixeira de Freitas", g:"teixeira", img:"nanuque.jpg",
+  {t:"Casa no Loteamento Nanuque", loc:"Teixeira de Freitas", cidade:"Teixeira de Freitas", tipo:"casa", img:"nanuque.jpg",
+   quartos:2, suite:true, vagas:2, cond:false, praia:false, pronta:true, terreno:250, valor:270000,
    specs:["2 quartos (1 suíte)","Terreno 250 m²","2 vagas","Pronta para morar"], preco:"R$ 270.000"},
-  {t:"Casa Fiorella", loc:"Praia de Guaratiba · Prado/BA", g:"praia", img:"fiorella.jpg",
+  {t:"Casa Fiorella", loc:"Praia de Guaratiba · Prado/BA", cidade:"Prado", tipo:"casa", img:"fiorella.jpg",
+   quartos:3, suite:true, vagas:2, cond:true, praia:true, pronta:true, terreno:600, valor:1490000,
    specs:["3 suítes","2 lavabos","Terreno 600 m²","Garagem p/ 2 carros"], preco:"R$ 1.490.000", de:"R$ 1.700.000"},
-  {t:"Casa no Reserva da Barra", loc:"Prado/BA · Condomínio beira-mar", g:"praia", img:"reserva-da-barra.jpg",
+  {t:"Casa no Reserva da Barra", loc:"Prado/BA · Condomínio beira-mar", cidade:"Prado", tipo:"casa", img:"reserva-da-barra.jpg",
+   quartos:3, suite:true, vagas:0, cond:true, praia:true, pronta:true, terreno:360, valor:1000000,
    specs:["3 suítes com ar","Piscina","190 m² construídos","Terreno 360 m²"], preco:"R$ 1.000.000"},
-  {t:"Lotes no Boca do Mar", loc:"Nova Alcobaça/BA · Frente para o mar", g:"praia", img:"boca-portal.jpg", pos:"center",
+  {t:"Lotes no Boca do Mar", loc:"Nova Alcobaça/BA · Frente para o mar", cidade:"Alcobaça", tipo:"lote", img:"boca-portal.jpg", pos:"center",
+   quartos:0, suite:false, vagas:0, cond:true, praia:true, pronta:false, terreno:1183, valor:119997,
    specs:["Lotes de 240 a 1.183 m²","Entrada de 10%","Piscina praia","Portaria"], preco:"a partir de R$ 119.997", link:"boca-do-mar/"}
 ];
 const grid = document.getElementById('grid');
+const $ = id => document.getElementById(id);
+const extras = new Set();
 function wa(t){return "https://wa.me/5573981113030?text="+encodeURIComponent("Olá, Eduardo! Vi no seu site e quero saber mais sobre: "+t+".");}
-function render(f){
-  grid.innerHTML = IMOVEIS.filter(i=>f==="todos"||i.g===f).map(i=>`
+function card(i){return `
   <article class="card">
     <div class="ph"><img src="img/${i.img}" alt="${i.t}" loading="lazy"${i.pos?` style="object-position:${i.pos}"`:""}></div>
     <div class="bd">
@@ -301,19 +347,53 @@ function render(f){
       <div class="price">${i.de?`<s>${i.de}</s>`:""}<b>${i.preco}</b></div>
       ${i.link?`<a class="btn btn-navy" href="${i.link}">Ver lançamento completo</a>`:`<a class="btn btn-wa" href="${wa(i.t)}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Quero saber mais</a>`}
     </div>
-  </article>`).join("") + `
+  </article>`;}
+const ctaCard = `
   <article class="card cta">
     <span class="eyebrow">Não achou o que procura?</span>
     <h3>Eu encontro o imóvel certo para você.</h3>
     <p>Tenho outras opções que ainda não estão no site. Me diga o bairro, o tamanho e o valor que você busca.</p>
     <a class="btn btn-wa" href="${wa("um imóvel que não está no site")}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Me ajude a encontrar</a>
   </article>`;
+function render(){
+  const cidade=$('f-cidade').value, tipo=$('f-tipo').value, q=+$('f-quartos').value, ordem=$('f-ordem').value;
+  const [pmin,pmax]=($('f-preco').value||'-').split('-').map(v=>v===''?null:+v);
+  let lista = IMOVEIS.filter(i=>
+    (!cidade || i.cidade===cidade) &&
+    (!tipo || i.tipo===tipo) &&
+    (!q || i.quartos>=q) &&
+    (pmin===null || i.valor>=pmin) && (pmax===null || i.valor<=pmax) &&
+    (!extras.has('cond') || i.cond) && (!extras.has('praia') || i.praia) &&
+    (!extras.has('suite') || i.suite) && (!extras.has('vagas') || i.vagas>=2) &&
+    (!extras.has('pronta') || i.pronta));
+  if(ordem==='menor') lista.sort((a,b)=>a.valor-b.valor);
+  if(ordem==='maior') lista.sort((a,b)=>b.valor-a.valor);
+  if(ordem==='terreno') lista.sort((a,b)=>b.terreno-a.terreno);
+  const n=lista.length;
+  $('count').innerHTML = n ? `<b>${n}</b> ${n===1?'imóvel encontrado':'imóveis encontrados'}` : 'Nenhum imóvel encontrado';
+  const ativo = cidade||tipo||q||$('f-preco').value||ordem!=='dest'||extras.size;
+  $('limpar').hidden = !ativo;
+  grid.innerHTML = n ? lista.map(card).join("") + ctaCard :
+    `<div class="empty"><h3>Nenhum imóvel com esses filtros agora</h3><p style="margin:0 0 18px">Tente tirar algum filtro — ou me diga o que procura que eu busco para você.</p>
+     <a class="btn btn-wa" href="${wa("um imóvel com estas características: "+resumo())}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Buscar comigo no WhatsApp</a></div>`;
 }
-render("todos");
+function resumo(){
+  const p=[]; const sel=id=>{const e=$(id);return e.value?e.options[e.selectedIndex].text:''};
+  ['f-cidade','f-tipo','f-preco'].forEach(id=>{const v=sel(id); if(v) p.push(v)});
+  if(+$('f-quartos').value) p.push(sel('f-quartos')+' quartos');
+  document.querySelectorAll('.chip[aria-pressed="true"]').forEach(c=>p.push(c.textContent.trim().toLowerCase()));
+  return p.join(', ')||'qualquer';
+}
+['f-cidade','f-tipo','f-quartos','f-preco','f-ordem'].forEach(id=>$(id).addEventListener('change',render));
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
-  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x===c));
-  render(c.dataset.f);
+  const on=c.getAttribute('aria-pressed')!=='true'; c.setAttribute('aria-pressed',on);
+  on?extras.add(c.dataset.x):extras.delete(c.dataset.x); render();
 }));
+$('limpar').addEventListener('click',()=>{
+  ['f-cidade','f-tipo','f-preco'].forEach(id=>$(id).value=''); $('f-quartos').value='0'; $('f-ordem').value='dest';
+  extras.clear(); document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false')); render();
+});
+render();
 document.getElementById('ano').textContent = new Date().getFullYear();
 </script>
 </body>
