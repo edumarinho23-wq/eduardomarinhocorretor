@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduardo Marinho | Corretor de Imóveis em Teixeira de Freitas - BA</title>
+<meta name="claude:search" content="Site institucional de corretor de imóveis em Teixeira de Freitas, Bahia. Mostra casas e lotes à venda em cartões com fotos, preços e botão de WhatsApp, destaque para um condomínio de lotes na praia, seção sobre o corretor e contato. Visual azul-marinho com dourado, estilo site imobiliário.">
+<meta name="description" content="Casas, terrenos e lançamentos em Teixeira de Freitas e no litoral sul da Bahia. Atendimento direto com o corretor Eduardo Marinho, CRECI-BA 27708.">
+<meta property="og:title" content="Eduardo Marinho | Corretor de Imóveis">
+<meta property="og:description" content="Casas, terrenos e lançamentos em Teixeira de Freitas e no litoral sul da Bahia. Fale no WhatsApp: (73) 98111-3030.">
+<meta property="og:image" content="https://eduardomarinhocorretor.com.br/img/boca-portal.jpg">
+<meta property="og:url" content="https://eduardomarinhocorretor.com.br/">
+<meta name="theme-color" content="#14275e">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14275e; --navy-2:#1d3a86; --navy-3:#0c1a42;
+  --gold:#d6a84e; --gold-2:#f0cf86;
+  --ink:#17213a; --muted:#5b6478; --line:#e3e6ee; --bg:#f6f4ef; --white:#fff;
+  --wa:#1fa855;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Montserrat,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:600 16px/1 Montserrat,sans-serif;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 6px 18px rgba(31,168,85,.3)}
+.btn-gold{background:var(--gold);color:var(--navy-3)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.eyebrow{font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.ico{width:20px;height:20px;flex:none}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(12,26,66,.94);backdrop-filter:blur(8px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:46px;width:46px;border-radius:10px}
+.brand b{font:800 16px/1.05 Montserrat,sans-serif;letter-spacing:.02em}
+.brand small{display:block;font:500 11px/1.3 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b9c4e4}
+.menu{display:flex;gap:26px;font:500 15px Inter,sans-serif}
+.menu a{text-decoration:none;color:#dfe5f6}
+.menu a:hover{color:var(--gold-2)}
+header .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:900px){.menu{display:none}}
+@media(max-width:480px){.brand small{display:none}header .btn span{display:none}header .btn{padding:0 14px}}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#2a4fa8 0%,var(--navy) 45%,var(--navy-3) 100%);color:#fff;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(214,168,78,.6),transparent)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:24px;min-height:min(640px,86vh)}
+.hero-copy{padding:clamp(48px,8vw,110px) 0;display:flex;flex-direction:column;gap:22px}
+.hero h1{font-weight:800;font-size:clamp(36px,5.4vw,66px);letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.hero p.lead{margin:0;font-size:clamp(17px,1.5vw,20px);color:#d3dbf1;max-width:560px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px;color:#c5cfea;font-size:15px}
+.hero .facts b{display:block;font:700 22px/1.2 Montserrat,sans-serif;color:#fff}
+.hero-photo{position:relative;align-self:end;display:flex;justify-content:center}
+.hero-photo::before{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(214,168,78,.35),rgba(214,168,78,0) 68%)}
+.hero-photo img{position:relative;width:min(420px,100%);height:auto}
+.badge{position:absolute;left:0;bottom:12%;background:#fff;color:var(--navy);border-radius:16px;padding:12px 16px;box-shadow:0 14px 34px rgba(0,0,0,.25);font-size:14px;line-height:1.35}
+.badge b{display:block;font:700 16px Montserrat,sans-serif}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;min-height:0}.hero-copy{padding-bottom:10px}.hero-photo img{width:min(320px,80%)}.badge{left:4%}}
+
+/* section */
+section{padding:clamp(64px,8vw,110px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sec-head h2{font-weight:800;font-size:clamp(30px,3.6vw,46px);color:var(--navy);margin-top:10px}
+.sec-head p{margin:0;max-width:440px;color:var(--muted)}
+
+/* destaque boca do mar */
+.feature{padding-top:clamp(48px,6vw,80px);padding-bottom:0}
+.feature-card{position:relative;border-radius:28px;overflow:hidden;color:#fff;min-height:440px;display:flex;align-items:flex-end;text-decoration:none;background:#1d5ea6}
+.feature-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.feature-card:hover img{transform:scale(1.03)}
+.feature-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,70,0) 20%,rgba(10,30,70,.88) 100%);z-index:1}
+.feature-body{position:relative;z-index:2;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:14px;max-width:900px}
+.tag{align-self:flex-start;background:var(--gold);color:var(--navy-3);font:700 12px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px}
+.feature-body h2{font-weight:800;font-size:clamp(32px,4.6vw,58px)}
+.feature-body p{margin:0;font-size:18px;color:#e6eefb}
+.feature-body .btn{align-self:flex-start;margin-top:6px}
+
+/* imóveis */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{font:600 14px Montserrat,sans-serif;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
+.card{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 12px 30px rgba(20,39,94,.07);transition:transform .2s ease, box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 18px 40px rgba(20,39,94,.13)}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:#dfe4ef}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.loc{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.card h3{font-size:21px;font-weight:700;color:var(--navy)}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.specs li{font-size:13.5px;background:#f1f3f8;color:#36405a;padding:6px 10px;border-radius:8px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.price b{font:800 24px Montserrat,sans-serif;color:var(--navy)}
+.price b small{font:600 14px Inter,sans-serif;color:var(--muted)}
+.price s{color:var(--muted);font-size:14px}
+.card .btn{width:100%;min-height:46px;font-size:15px}
+.card.cta{background:linear-gradient(160deg,var(--navy-2),var(--navy-3));color:#fff;justify-content:center;padding:32px 28px;gap:14px}
+.card.cta h3{color:#fff;font-size:26px}
+.card.cta p{margin:0;color:#c5cfea}
+.note{margin-top:22px;font-size:14px;color:var(--muted)}
+
+/* sobre */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,80px);align-items:center}
+.about-photo{background:linear-gradient(160deg,var(--navy-2),var(--navy-3));border-radius:28px;display:flex;justify-content:center;padding-top:30px;overflow:hidden}
+.about-photo img{width:82%}
+.about h2{font-weight:800;font-size:clamp(30px,3.6vw,46px);color:var(--navy);margin:10px 0 18px}
+.about p{margin:0 0 16px;color:#3a4460}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-top:26px}
+.svc{border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.svc svg{width:28px;height:28px;color:var(--gold)}
+.svc b{display:block;font:700 16px Montserrat,sans-serif;color:var(--navy);margin:10px 0 4px}
+.svc span{font-size:15px;color:var(--muted);line-height:1.5}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}.about-photo{max-width:420px}}
+
+/* contato */
+.contact{background:var(--navy-3);color:#fff;text-align:center}
+.contact h2{font-weight:800;font-size:clamp(30px,4vw,52px);text-wrap:balance}
+.contact p{color:#c5cfea;max-width:560px;margin:16px auto 28px}
+.contact .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.contact .btn-wa{min-height:58px;font-size:18px;padding:0 32px}
+.contact .meta{margin-top:30px;display:flex;gap:10px 28px;justify-content:center;flex-wrap:wrap;color:#9fabcf;font-size:15px}
+
+footer{background:#081231;color:#8f9bc2;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.wa-float svg{width:32px;height:32px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.6 2 2.17 6.43 2.17 11.87c0 1.74.46 3.44 1.32 4.94L2.1 22l5.31-1.39a9.86 9.86 0 0 0 4.63 1.18h.01c5.44 0 9.87-4.43 9.87-9.87 0-2.64-1.03-5.12-2.87-7.01zm-7.01 15.2h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.15.83.84-3.07-.2-.32a8.17 8.17 0 0 1-1.26-4.36c0-4.52 3.68-8.2 8.21-8.2 2.19 0 4.25.86 5.8 2.41a8.15 8.15 0 0 1 2.4 5.8c0 4.52-3.68 8.2-8.15 8.2zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.06 0 1.21.88 2.38 1 2.55.12.16 1.74 2.65 4.21 3.72.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Eduardo Marinho Corretor de Imóveis — início">
+      <img src="favicon.png" alt="">
+      <span><b>EDUARDO MARINHO</b><small>Corretor de imóveis · CRECI-BA 27708</small></span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#imoveis">Imóveis</a>
+      <a href="boca-do-mar/">Boca do Mar</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Teixeira de Freitas e região</span>
+      <h1>Seu próximo imóvel começa com <em>uma boa conversa</em>.</h1>
+      <p class="lead">Casas prontas para morar, terrenos e lançamentos em Teixeira de Freitas e no litoral sul da Bahia — com atendimento direto e transparente, do primeiro contato à entrega das chaves.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Estou%20procurando%20um%20im%C3%B3vel." target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Falar com o Eduardo</a>
+        <a class="btn btn-ghost" href="#imoveis">Ver imóveis à venda</a>
+      </div>
+      <div class="facts">
+        <div><b>CRECI-BA 27708</b>Corretor credenciado</div>
+        <div><b>Cidade e praia</b>Teixeira, Prado e Alcobaça</div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="img/eduardo.png" alt="Eduardo Marinho, corretor de imóveis" width="464" height="640">
+      <div class="badge"><b>Eduardo Marinho</b>Corretor de imóveis</div>
+    </div>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="wrap">
+    <a class="feature-card" href="boca-do-mar/">
+      <img src="img/boca-portal.jpg" alt="Portal de entrada do Condomínio Boca do Mar, de frente para a praia" loading="lazy">
+      <div class="feature-body">
+        <span class="tag">Lançamento · Vendas abertas</span>
+        <h2>Condomínio Boca do Mar</h2>
+        <p>Lotes de frente para o mar em Nova Alcobaça (BA), a partir de R$ 119.997 com entrada de 10%. Piscina praia, quadras, academia e portaria.</p>
+        <span class="btn btn-gold">Conhecer o Boca do Mar →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="imoveis">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Imóveis à venda</span><h2>Oportunidades selecionadas</h2></div>
+      <p>Clique em “Quero saber mais” e receba fotos, vídeo e detalhes direto no seu WhatsApp.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar imóveis">
+      <button class="chip" aria-pressed="true" data-f="todos">Todos</button>
+      <button class="chip" aria-pressed="false" data-f="teixeira">Teixeira de Freitas</button>
+      <button class="chip" aria-pressed="false" data-f="praia">Praia</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="note">Valores e disponibilidade sujeitos a alteração sem aviso prévio. Confirme as condições atualizadas com o corretor.</p>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-photo"><img src="img/eduardo.png" alt="Eduardo Marinho" loading="lazy" width="464" height="640"></div>
+    <div>
+      <span class="eyebrow">Quem vai te atender</span>
+      <h2>Prazer, eu sou o Eduardo Marinho.</h2>
+      <p>Sou corretor de imóveis em Teixeira de Freitas (CRECI-BA 27708) e trabalho com imóveis novos, lançamentos e oportunidades na cidade e no litoral do extremo sul da Bahia.</p>
+      <p>Meu compromisso é te mostrar cada imóvel com clareza — o que ele tem, quanto custa e como dá para pagar — para você decidir com segurança.</p>
+      <div class="services">
+        <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><b>Comprar</b><span>Casas prontas, na planta e terrenos para construir.</span></div>
+        <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><b>Lançamentos</b><span>Condomínios e loteamentos com condições de lançamento.</span></div>
+        <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><b>Vender</b><span>Quer anunciar seu imóvel? Fale comigo.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <span class="eyebrow">Contato</span>
+    <h2 style="margin-top:12px">Vamos encontrar o seu imóvel?</h2>
+    <p>Me conte o que você procura — bairro, quantos quartos e quanto quer investir — e eu te mando as melhores opções.</p>
+    <div class="ctas">
+      <a class="btn btn-wa" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20seu%20site%20e%20quero%20ajuda%20para%20encontrar%20um%20im%C3%B3vel." target="_blank" rel="noopener"><svg class="ico" style="width:24px;height:24px"><use href="#wa"/></svg>(73) 98111-3030</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/marinhocorretor_/" target="_blank" rel="noopener" style="min-height:58px"><svg class="ico"><use href="#ig"/></svg>@marinhocorretor_</a>
+    </div>
+    <div class="meta">
+      <span>Eduardo Marinho · Corretor de Imóveis</span>
+      <span>CRECI-BA 27708</span>
+      <span>Teixeira de Freitas · Bahia</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano">2026</span> Eduardo Marinho · Corretor de Imóveis · CRECI-BA 27708</span>
+    <span>eduardomarinhocorretor.com.br</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg style="color:#fff"><use href="#wa"/></svg></a>
+
+<script>
+const IMOVEIS = [
+  {t:"Casa no Golden Imperial Epic", loc:"Teixeira de Freitas · Condomínio", g:"teixeira", img:"golden-imperial.jpg",
+   specs:["3 quartos","Suíte master c/ closet","Garagem p/ 2 carros","Área gourmet"], preco:"R$ 650.000"},
+  {t:"Casa no Bairro Cidadel", loc:"Teixeira de Freitas", g:"teixeira", img:"cidadel.jpg",
+   specs:["3 quartos (1 suíte)","Cozinha em L","Terreno 200 m²","Despensa"], preco:"R$ 310.000"},
+  {t:"Casa no Ouro Verde Park", loc:"Teixeira de Freitas", g:"teixeira", img:"ouro-verde.jpg",
+   specs:["2 quartos (1 suíte)","Área gourmet","Cozinha em L","Pronta para morar"], preco:"R$ 295.000"},
+  {t:"Casa no Setor Bahia Sul", loc:"Teixeira de Freitas", g:"teixeira", img:"bahia-sul.jpg",
+   specs:["2 quartos (1 suíte)","Terreno 250 m²","Perto do Mix Mateus","Pronta para morar"], preco:"R$ 280.000"},
+  {t:"Casa no Loteamento Nanuque", loc:"Teixeira de Freitas", g:"teixeira", img:"nanuque.jpg",
+   specs:["2 quartos (1 suíte)","Terreno 250 m²","2 vagas","Pronta para morar"], preco:"R$ 270.000"},
+  {t:"Casa Fiorella", loc:"Praia de Guaratiba · Prado/BA", g:"praia", img:"fiorella.jpg",
+   specs:["3 suítes","2 lavabos","Terreno 600 m²","Garagem p/ 2 carros"], preco:"R$ 1.490.000", de:"R$ 1.700.000"},
+  {t:"Casa no Reserva da Barra", loc:"Prado/BA · Condomínio beira-mar", g:"praia", img:"reserva-da-barra.jpg",
+   specs:["3 suítes com ar","Piscina","190 m² construídos","Terreno 360 m²"], preco:"R$ 1.000.000"},
+  {t:"Lotes no Boca do Mar", loc:"Nova Alcobaça/BA · Frente para o mar", g:"praia", img:"boca-portal.jpg", pos:"center",
+   specs:["Lotes de 240 a 1.183 m²","Entrada de 10%","Piscina praia","Portaria"], preco:"a partir de R$ 119.997", link:"boca-do-mar/"}
+];
+const grid = document.getElementById('grid');
+function wa(t){return "https://wa.me/5573981113030?text="+encodeURIComponent("Olá, Eduardo! Vi no seu site e quero saber mais sobre: "+t+".");}
+function render(f){
+  grid.innerHTML = IMOVEIS.filter(i=>f==="todos"||i.g===f).map(i=>`
+  <article class="card">
+    <div class="ph"><img src="img/${i.img}" alt="${i.t}" loading="lazy"${i.pos?` style="object-position:${i.pos}"`:""}></div>
+    <div class="bd">
+      <span class="loc"><svg class="ico" style="width:15px;height:15px"><use href="#pin"/></svg>${i.loc}</span>
+      <h3>${i.t}</h3>
+      <ul class="specs">${i.specs.map(s=>`<li>${s}</li>`).join("")}</ul>
+      <div class="price">${i.de?`<s>${i.de}</s>`:""}<b>${i.preco}</b></div>
+      ${i.link?`<a class="btn btn-navy" href="${i.link}">Ver lançamento completo</a>`:`<a class="btn btn-wa" href="${wa(i.t)}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Quero saber mais</a>`}
+    </div>
+  </article>`).join("") + `
+  <article class="card cta">
+    <span class="eyebrow">Não achou o que procura?</span>
+    <h3>Eu encontro o imóvel certo para você.</h3>
+    <p>Tenho outras opções que ainda não estão no site. Me diga o bairro, o tamanho e o valor que você busca.</p>
+    <a class="btn btn-wa" href="${wa("um imóvel que não está no site")}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Me ajude a encontrar</a>
+  </article>`;
+}
+render("todos");
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x===c));
+  render(c.dataset.f);
+}));
+document.getElementById('ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
