@@ -23,6 +23,8 @@ img{display:block}
 .btn:focus-visible{outline:3px solid #ffce5c;outline-offset:3px}
 .chunk{font-family:'Rammetto One',Jost,sans-serif;font-weight:400;text-transform:uppercase}
 @media(max-width:760px){.hide-m{display:none!important}}
+@media(max-width:760px){.promo-hero>span:nth-child(2){align-items:center!important;text-align:center!important}}
+.promo-hero{animation:pulse 2.6s ease-in-out infinite}.promo-hero:hover{transform:translateY(-2px)}@keyframes pulse{0%,100%{box-shadow:0 14px 40px rgba(12,58,102,.45),0 0 0 0 rgba(255,206,92,.55)}50%{box-shadow:0 14px 40px rgba(12,58,102,.45),0 0 0 14px rgba(255,206,92,0)}}
 </style>
 
 <style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}} html{scroll-behavior:smooth;scroll-padding-top:20px}</style>
@@ -31,6 +33,9 @@ img{display:block}
 
 
 <div style="font-family: Jost, sans-serif; color: #fbebd5; background: linear-gradient(180deg,#1a559b 0%,#2f7fc9 55%,#8cc8ee 100%); overflow: hidden">
+
+<!-- FAIXA DE DESCONTO -->
+<a href="#simulacao" style="display: block; background: #e8452c; color: #fff; text-decoration: none; text-align: center; padding: 11px 18px; font-size: 16px; font-weight: 600; letter-spacing: .03em; border-bottom: 2px solid #ffce5c">LANÇAMENTO: <span style="color: #ffce5c">10% DE DESCONTO</span> nos lotes do Boca do Mar · <span style="text-decoration: underline">simule agora</span></a>
 
 <!-- TOPO -->
 <header style="position: relative; z-index: 2">
@@ -53,7 +58,14 @@ img{display:block}
 <section style="position: relative; text-align: center; padding-top: clamp(40px,6vw,80px)">
 <div class="wrap" style="display: flex; flex-direction: column; align-items: center; gap: 22px">
 <p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .32em">CONDOMÍNIO DE LOTES · NOVA ALCOBAÇA · BAHIA</p>
-<a href="#simulacao" style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; border-radius: 999px; background: #fbebd5; color: #123f73; font-weight: 600; font-size: 15px; text-decoration: none; flex-wrap: wrap; justify-content: center"><span style="background: #e8452c; color: #fff; border-radius: 999px; padding: 5px 12px; font-size: 14px; letter-spacing: .03em">10% OFF de lançamento</span>Lotes a partir de R$ 119.997 · entrada a partir de 10%</a>
+<a href="#simulacao" class="promo-hero" style="display: flex; align-items: center; gap: 14px 22px; padding: 16px 28px 16px 22px; border-radius: 26px; background: #e8452c; color: #fff; text-decoration: none; flex-wrap: wrap; justify-content: center; box-shadow: 0 14px 40px rgba(12,58,102,.45); border: 3px solid #ffce5c">
+<span class="chunk" style="font-size: clamp(48px,7vw,84px); line-height: .9; color: #ffce5c">10%</span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left">
+<span style="font-size: clamp(22px,2.6vw,32px); font-weight: 600; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em">de desconto<br>de lançamento</span>
+<span style="font-size: 15px; font-weight: 500; color: #ffe9e3">Lotes a partir de R$ 119.997 · entrada a partir de 10%</span>
+</span>
+<span style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #fff; color: #c2361f; font-weight: 600; font-size: 15px">Simular agora →</span>
+</a>
 <h1 style="margin: 0; font-weight: 400; font-size: clamp(40px,6.4vw,88px); line-height: 1.02; text-transform: uppercase; letter-spacing: .02em; max-width: 1000px; text-wrap: balance">O <span class="chunk" style="color: #ffce5c">mar</span> aberto diante dos seus olhos</h1>
 <p style="margin: 0; font-size: clamp(17px,1.6vw,20px); line-height: 1.55; max-width: 620px; color: #eaf4fb">571 lotes residenciais de 240 a 1.183 m² na Avenida Atlântica, a 1,5 km do farol, com portaria, piscina praia, quadras e mais de 41 mil m² de área verde preservada. Empreendimento aprovado pela Prefeitura de Alcobaça.</p>
 <div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 6px">
@@ -205,7 +217,7 @@ img{display:block}
 <div class="chunk" style="font-size: 44px; line-height: 1; color: #123f73">10%</div>
 <div style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 84x fixas</div>
 <div style="font-size: 15px; font-weight: 600; color: #0a7a4f">1% de juros ao mês</div>
-<div style="font-size: 14px; line-height: 1.45; color: #3d5f82; border-top: 1px solid #d6e4f2; padding-top: 10px; margin-top: 4px">Lote de R$ 119.997 com 10% off:<br>R$ 10.799,73 + 84x de ≈ R$ 1.715,80</div>
+<div style="font-size: 14px; line-height: 1.45; color: #3d5f82; border-top: 1px solid #d6e4f2; padding-top: 10px; margin-top: 4px">Lote de R$ 119.997 com 10% de desconto:<br>R$ 10.799,73 + 84x de ≈ R$ 1.715,80</div>
 </div>
 
 <div style="background: #ffffff; border: 2px solid #2f7fc9; border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px">
@@ -213,7 +225,7 @@ img{display:block}
 <div class="chunk" style="font-size: 44px; line-height: 1; color: #123f73">20%</div>
 <div style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 12x</div>
 <div style="font-size: 15px; font-weight: 600; color: #0a7a4f">Sem juros</div>
-<div style="font-size: 14px; line-height: 1.45; color: #3d5f82; border-top: 1px solid #d6e4f2; padding-top: 10px; margin-top: 4px">Lote de R$ 119.997 com 10% off:<br>R$ 21.599,46 + 12x de R$ 7.199,82</div>
+<div style="font-size: 14px; line-height: 1.45; color: #3d5f82; border-top: 1px solid #d6e4f2; padding-top: 10px; margin-top: 4px">Lote de R$ 119.997 com 10% de desconto:<br>R$ 21.599,46 + 12x de R$ 7.199,82</div>
 </div>
 
 <div style="background: #ffffff; border: 2px solid #2f7fc9; border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px">
@@ -221,7 +233,7 @@ img{display:block}
 <div class="chunk" style="font-size: 44px; line-height: 1; color: #123f73">30%</div>
 <div style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 18x</div>
 <div style="font-size: 15px; font-weight: 600; color: #0a7a4f">Sem juros</div>
-<div style="font-size: 14px; line-height: 1.45; color: #3d5f82; border-top: 1px solid #d6e4f2; padding-top: 10px; margin-top: 4px">Lote de R$ 119.997 com 10% off:<br>R$ 32.399,19 + 18x de R$ 4.199,90</div>
+<div style="font-size: 14px; line-height: 1.45; color: #3d5f82; border-top: 1px solid #d6e4f2; padding-top: 10px; margin-top: 4px">Lote de R$ 119.997 com 10% de desconto:<br>R$ 32.399,19 + 18x de R$ 4.199,90</div>
 </div>
 
 <div style="background: #ffffff; border: 2px solid #2f7fc9; border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px">
@@ -229,7 +241,7 @@ img{display:block}
 <div class="chunk" style="font-size: 44px; line-height: 1; color: #123f73">40%</div>
 <div style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 24x</div>
 <div style="font-size: 15px; font-weight: 600; color: #0a7a4f">Sem juros</div>
-<div style="font-size: 14px; line-height: 1.45; color: #3d5f82; border-top: 1px solid #d6e4f2; padding-top: 10px; margin-top: 4px">Lote de R$ 119.997 com 10% off:<br>R$ 43.198,92 + 24x de R$ 2.699,93</div>
+<div style="font-size: 14px; line-height: 1.45; color: #3d5f82; border-top: 1px solid #d6e4f2; padding-top: 10px; margin-top: 4px">Lote de R$ 119.997 com 10% de desconto:<br>R$ 43.198,92 + 24x de R$ 2.699,93</div>
 </div>
 
 </div>
