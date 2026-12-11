@@ -45,7 +45,7 @@ img{display:block}
 <a href="#empreendimento" style="text-decoration: none">O empreendimento</a>
 <a href="#lazer" style="text-decoration: none">Lazer</a>
 <a href="#implantacao" style="text-decoration: none">Implantação</a>
-<a href="#lotes" style="text-decoration: none">Lotes</a>
+<a href="#mapa" style="text-decoration: none">Mapa de lotes</a>
 <a href="#condicoes" style="text-decoration: none">Condições</a>
 <a href="#simulacao" style="text-decoration: none">Simulação</a>
 <a href="#alcobaca" style="text-decoration: none">Alcobaça</a>
@@ -250,6 +250,182 @@ img{display:block}
 </div>
 </section>
 
+<!-- MAPA DE LOTES -->
+<style>
+#mapa .mapa-box{position:relative;border-radius:22px;overflow:hidden;background:#fdedd3;border:2px solid rgba(251,235,213,.5);aspect-ratio:3500/2475;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#mapa .mapa-box.arrastando{cursor:grabbing}
+#mapaSvg{display:block;width:100%;height:100%}
+#mapa .lt{cursor:pointer}
+#mapa .lt.ok{fill:rgba(255,255,255,0);stroke:none}
+#mapa .lt.ok:hover{fill:rgba(255,206,92,.35);stroke:#ffce5c;stroke-width:4}
+#mapa .lt.no{fill:#8d969e;fill-opacity:.88;stroke:#fff;stroke-width:2}
+#mapa .lt.sel{fill:rgba(255,206,92,.18)!important;stroke:#e8452c!important;stroke-width:9!important}
+#mapa .zbtn{width:46px;height:46px;border-radius:12px;border:0;background:#fff;color:#123f73;font:600 24px/1 Jost,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#mapa .zbtn:focus-visible,#mapa select:focus-visible{outline:3px solid #ffce5c;outline-offset:2px}
+#mapa select{min-height:48px;border-radius:12px;border:2px solid rgba(251,235,213,.5);background:#123f73;color:#fbebd5;font:500 16px Jost,sans-serif;padding:0 12px}
+@keyframes selpulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+#mapa .lt.sel{animation:selpulse 1.4s ease-in-out infinite}
+@media(max-width:760px){#mapa .mapa-box{aspect-ratio:1/1.05}}
+</style>
+<section id="mapa" style="padding: clamp(56px,7vw,104px) 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .28em; color: #d7e6f4">MAPA DE LOTES</p>
+<h2 style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase; max-width: 760px">Toque no lote e <span class="chunk" style="color: #ffce5c">veja o preço</span></h2>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 420px; color: #eaf4fb">Use os botões + e − (ou o dedo) para aproximar o mapa. Ao escolher um lote, você vê o valor de tabela e o valor com o desconto de lançamento.</p>
+</div>
+
+<div role="note" style="display: flex; gap: 16px; align-items: flex-start; background: #ffce5c; color: #123f73; border-radius: 18px; padding: 18px 22px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px" fill="none" stroke="#123f73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<strong style="font-size: 18px">Este mapa não mostra a disponibilidade em tempo real.</strong>
+<span style="font-size: 16px; line-height: 1.5">Ele serve para você entender os preços e te ajudar na escolha do melhor investimento. Antes de fechar negócio, confirme com o Eduardo se o lote escolhido ainda está disponível. Tabela de valores de 11/12/2026.</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<label for="mapaQ" style="font-size: 16px; font-weight: 500">Buscar lote:</label>
+<select id="mapaQ" aria-label="Quadra"><option value="">Quadra</option></select>
+<select id="mapaN" aria-label="Lote" disabled><option value="">Lote</option></select>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #4fd65a; border: 2px solid #fff"></span>Na tabela de vendas</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #8d969e; border: 2px solid #fff"></span>Fora da tabela (vendido ou reservado)</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px), 1fr)); gap: 20px; align-items: start">
+<div style="grid-column: span 2; min-width: 0; position: relative" class="mapa-col">
+<div class="mapa-box" id="mapaBox">
+<svg id="mapaSvg" viewBox="0 0 3500 2475" preserveAspectRatio="xMidYMid meet" aria-label="Mapa de lotes do Boca do Mar">
+<image href="img/mapa-lotes.jpg" x="0" y="0" width="3500" height="2475"></image>
+<g id="mapaLots"></g>
+</svg>
+</div>
+<div style="position: absolute; right: 14px; top: 14px; display: flex; flex-direction: column; gap: 8px">
+<button type="button" class="zbtn" id="zIn" aria-label="Aproximar">+</button>
+<button type="button" class="zbtn" id="zOut" aria-label="Afastar">−</button>
+<button type="button" class="zbtn" id="zFit" aria-label="Ver o mapa inteiro" style="font-size: 18px">⤢</button>
+</div>
+</div>
+
+<div id="mapaInfo" aria-live="polite" style="background: #fbebd5; color: #123f73; border-radius: 22px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; min-height: 100%">
+<div style="font-size: 15px; font-weight: 600; color: #2f7fc9">Lote selecionado</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.5">Toque em um lote no mapa, ou use a busca acima, para ver o preço.</p>
+</div>
+</div>
+</div>
+</section>
+<style>@media(max-width:760px){#mapa .mapa-col{grid-column:auto!important}}</style>
+<script>
+(function(){
+  var LOTS=[["A",1,2609,1345,692113.0],["A",2,2609,1293,712500.0],["A",3,2605,1247,712500.0],["A",4,2603,1193,712500.0],["A",5,2604,1140,712500.0],["A",6,2601,1086,712500.0],["A",7,2601,1032,712500.0],["A",8,2601,976,712500.0],["A",9,2598,925,712500.0],["A",10,2599,873,712500.0],["A",11,2597,815,712500.0],["A",12,2592,765,712500.0],["A",13,2594,715,628900.0],["A",14,2589,631,1123774.0],["B",1,2610,1511,692113.0],["B",2,2610,1563,712500.0],["B",3,2615,1616,712500.0],["B",4,2615,1672,712500.0],["B",5,2617,1721,712500.0],["B",6,2620,1775,712500.0],["B",7,2620,1826,712500.0],["B",8,2620,1882,712500.0],["B",9,2622,1931,712500.0],["B",10,2622,1989,712500.0],["B",11,2624,2043,712500.0],["B",12,2627,2094,712500.0],["B",13,2627,2150,712500.0],["B",14,2628,2205,712500.0],["B",15,2628,2255,712500.0],["B",16,2632,2306,627237.5],["B",17,2632,2348,627475.0],["B",18,2632,2404,953904.5],["C",1,2501,1340,267831.9],["C",2,2440,1343,281906.1],["C",3,2321,1324,362224.8],["C",4,2325,1271,304362.9],["C",5,2331,1217,294085.8],["C",6,2340,1163,281699.7],["C",7,2356,1110,267124.8],["C",8,2368,1056,250304.1],["C",9,2384,1005,231180.6],["C",10,2406,951,209737.2],["C",11,2417,895,185609.1],["C",12,2434,843,156909.6],["C",13,2457,792,235632.6],["C",14,2480,738,315069.3],["C",15,2494,838,178617.6],["C",16,2494,890,205348.5],["C",17,2494,948,231525.0],["C",18,2493,998,255276.0],["C",19,2493,1053,276374.7],["C",20,2494,1107,294953.4],["C",21,2493,1158,311094.0],["C",22,2493,1217,324821.7],["C",23,2494,1263,336142.8],["D",1,2306,1541,371063.7],["D",2,2438,1530,231084.0],["D",3,2499,1527,227341.8],["D",4,2489,1581,356176.8],["D",5,2492,1630,351949.5],["D",6,2494,1688,345246.3],["D",7,2494,1744,336300.3],["D",8,2496,1795,324979.2],["D",9,2499,1849,311314.5],["D",10,2499,1905,295199.1],["D",11,2501,1952,276683.4],["D",12,2504,2010,255584.7],["D",13,2506,2061,231903.0],["D",14,2508,2113,206369.1],["D",15,2513,2162,180715.5],["D",16,2511,2211,240017.4],["D",17,2512,2253,191469.6],["D",18,2519,2308,216146.7],["D",19,2447,2168,155855.1],["D",20,2426,2115,185449.5],["D",21,2401,2061,210084.9],["D",22,2388,2012,231516.9],["D",23,2371,1956,250572.0],["D",24,2356,1905,267387.0],["D",25,2347,1851,281904.9],["D",26,2333,1803,294279.6],["D",27,2331,1746,304494.0],["D",28,2321,1693,312650.7],["D",29,2314,1641,318664.2],["D",30,2312,1588,258027.6],["E",1,2225,1284,189531.3],["E",2,2179,1265,189210.0],["E",3,2140,1245,189210.0],["E",4,2101,1223,197284.15],["E",5,2120,1147,271986.0],["E",6,2135,1092,165000.0],["E",7,2145,1052,165000.0],["E",8,2156,1009,165000.0],["E",9,2166,970,165000.0],["E",10,2181,928,165005.5],["E",11,2194,892,165005.5],["E",12,2205,850,165005.5],["E",13,2220,808,165005.5],["E",14,2237,770,165005.5],["E",15,2256,731,165005.5],["E",16,2274,693,165005.5],["E",17,2293,654,165000.0],["E",18,2306,618,165000.0],["E",19,2329,579,165000.0],["E",20,2349,542,168943.5],["E",21,2445,585,179154.5],["E",22,2431,622,178500.0],["E",23,2409,663,178500.0],["E",24,2391,696,178500.0],["E",25,2370,733,178505.95],["E",26,2356,776,178505.95],["E",27,2337,813,178505.95],["E",28,2321,855,178505.95],["E",29,2304,895,178505.95],["E",30,2290,932,178505.95],["E",31,2282,974,178505.95],["E",32,2270,1011,178500.0],["E",33,2259,1051,178500.0],["E",34,2249,1100,178500.0],["E",35,2236,1139,178500.0],["E",36,2230,1200,312321.45],["F",1,2084,1406,184372.65],["F",2,2127,1426,180594.4],["F",3,2168,1442,184735.6],["F",4,2212,1461,181707.05],["F",5,2197,1537,266988.4],["F",6,2202,1585,178571.4],["F",7,2205,1629,178571.4],["F",8,2209,1670,178571.4],["F",9,2217,1713,178571.4],["F",10,2221,1756,178571.4],["F",11,2228,1797,178571.4],["F",12,2233,1836,178571.4],["F",13,2244,1881,178571.4],["F",14,2254,1924,178571.4],["F",15,2266,1962,178565.45],["F",16,2283,2004,178565.45],["F",17,2296,2045,178565.45],["F",18,2306,2084,178565.45],["F",19,2322,2126,178559.5],["F",20,2337,2164,178559.5],["F",21,2353,2200,178559.5],["F",22,2388,2255,220441.55],["F",23,2319,2251,254844.45],["F",24,2240,2212,169114.0],["F",25,2226,2172,165055.0],["F",26,2213,2133,165060.5],["F",27,2197,2092,165060.5],["F",28,2183,2051,165060.5],["F",29,2171,2012,165060.5],["F",30,2162,1970,165066.0],["F",31,2149,1929,165066.0],["F",32,2135,1887,165066.0],["F",33,2129,1846,165066.0],["F",34,2123,1803,165066.0],["F",35,2116,1761,165066.0],["F",36,2111,1721,165066.0],["F",37,2104,1675,165066.0],["F",38,2100,1634,165066.0],["F",39,2098,1590,165066.0],["F",40,2098,1546,204600.0],["F",41,2093,1488,205320.5],["G",1,2021,1198,185074.75],["G",2,1979,1178,189210.0],["G",3,1938,1158,189210.0],["G",4,1898,1138,195243.3],["G",5,1921,1066,233359.5],["G",6,1935,1016,165000.0],["G",7,1946,975,165000.0],["G",8,1955,936,165000.0],["G",9,1966,894,165005.5],["G",10,1979,853,165005.5],["G",11,1992,811,165005.5],["G",12,2007,769,165005.5],["G",13,2021,731,165005.5],["G",14,2038,691,165005.5],["G",15,2054,651,165005.5],["G",16,2070,612,165005.5],["G",17,2089,576,165005.5],["G",18,2109,536,165000.0],["G",19,2131,498,165000.0],["G",20,2152,462,168828.0],["G",21,2251,503,179440.1],["G",22,2236,545,178500.0],["G",23,2215,583,178500.0],["G",24,2198,622,178505.95],["G",25,2179,661,178505.95],["G",26,2161,695,178505.95],["G",27,2141,734,178505.95],["G",28,2127,772,178505.95],["G",29,2112,814,178505.95],["G",30,2096,855,178505.95],["G",31,2082,895,178505.95],["G",32,2068,933,178500.0],["G",33,2057,973,178500.0],["G",34,2047,1019,178500.0],["G",35,2038,1057,178500.0],["G",36,2030,1113,269630.2],["H",1,1875,1317,183587.25],["H",2,1916,1333,182665.0],["H",3,1963,1356,184812.95],["H",4,2002,1372,182897.05],["H",5,1984,1441,254671.9],["H",6,1985,1491,178571.4],["H",7,1986,1534,178571.4],["H",8,1985,1577,178571.4],["H",9,1987,1616,178571.4],["H",10,1992,1662,178571.4],["H",11,1995,1704,178571.4],["H",12,2001,1747,178571.4],["H",13,2007,1786,0],["H",14,2016,1830,0],["H",15,2024,1872,0],["H",16,2030,1912,0],["H",17,2041,1954,0],["H",18,2054,1994,0],["H",19,2062,2037,0],["H",20,2080,2079,0],["H",21,2088,2121,0],["H",22,2104,2164,0],["H",23,2007,2130,0],["H",24,1967,2081,0],["H",25,1953,2037,0],["H",26,1941,1996,0],["H",27,1930,1955,0],["H",28,1921,1914,0],["H",29,1914,1870,0],["H",30,1907,1833,0],["H",31,1898,1788,0],["H",32,1894,1748,0],["H",33,1890,1702,0],["H",34,1886,1660,0],["H",35,1882,1618,0],["H",36,1880,1576,0],["H",37,1877,1534,0],["H",38,1879,1492,0],["H",39,1879,1447,0],["H",40,1879,1390,0],["I",1,1818,1105,0],["I",2,1774,1084,0],["I",3,1731,1063,144720.0],["I",4,1753,1004,199406.01],["I",5,1767,948,119997.6],["I",6,1775,905,119997.6],["I",7,1784,864,119997.6],["I",8,1798,827,119997.6],["I",9,1808,786,119997.6],["I",10,1821,744,119997.6],["I",11,1834,703,119997.6],["I",12,1854,661,119997.6],["I",13,1870,626,119997.6],["I",14,1888,584,119997.6],["I",15,1907,548,119997.6],["I",16,1921,508,119997.6],["I",17,1945,470,119997.6],["I",18,1958,433,119997.6],["I",19,1982,394,120002.6],["I",20,2052,423,129621.6],["I",21,2034,463,129600.0],["I",22,2018,500,129600.0],["I",23,1997,540,129600.0],["I",24,1982,578,129600.0],["I",25,1963,618,129600.0],["I",26,1946,657,129600.0],["I",27,1930,695,129600.0],["I",28,1914,732,129600.0],["I",29,1899,773,129600.0],["I",30,1886,816,129600.0],["I",31,1873,858,129600.0],["I",32,1862,897,129600.0],["I",33,1848,939,129600.0],["I",34,1839,982,129600.0],["I",35,1831,1030,222474.6],["J",1,1709,1235,141415.2],["J",2,1753,1254,140400.0],["J",3,1798,1273,140113.8],["J",4,1776,1332,171007.2],["J",5,1774,1380,129654.0],["J",6,1772,1421,129654.0],["J",7,1772,1465,129654.0],["J",8,1772,1509,129654.0],["J",9,1774,1550,129654.0],["J",10,1774,1593,129654.0],["J",11,1776,1636,129654.0],["J",12,1778,1678,129654.0],["J",13,1785,1721,129654.0],["J",14,1790,1765,129600.0],["J",15,1795,1807,129600.0],["J",16,1801,1847,129600.0],["J",17,1811,1890,129600.0],["J",18,1818,1931,129600.0],["J",19,1828,1971,129600.0],["J",20,1839,2014,129600.0],["J",21,1851,2063,183535.2],["J",22,1775,2038,196771.06],["J",23,1762,1952,147332.05],["J",24,1759,1878,87928.24],["J",25,1718,1771,214820.7],["J",26,1711,1717,120047.6],["J",27,1708,1674,120047.6],["J",28,1705,1636,0],["J",29,1703,1591,0],["J",30,1697,1548,0],["J",31,1699,1509,0],["J",32,1700,1464,0],["J",33,1700,1422,0],["J",34,1700,1377,0],["J",35,1702,1336,0],["J",36,1704,1292,0],["K",1,1650,1032,0],["K",2,1606,1007,0],["K",3,1585,936,0],["K",4,1596,882,0],["K",5,1605,842,0],["K",6,1621,800,0],["K",7,1630,758,0],["K",8,1643,718,0],["K",9,1655,676,0],["K",10,1670,637,0],["K",11,1684,596,0],["K",12,1701,558,0],["K",13,1717,516,0],["K",14,1735,480,0],["K",15,1754,443,0],["K",16,1774,402,0],["K",17,1792,366,0],["K",18,1811,324,0],["K",19,1886,360,0],["K",20,1869,397,0],["K",21,1851,436,0],["K",22,1834,472,129600.0],["K",23,1815,513,129600.0],["K",24,1800,550,129600.0],["K",25,1782,591,129600.0],["K",26,1765,629,129600.0],["K",27,1750,666,129600.0],["K",28,1736,708,129600.0],["K",29,1722,749,129600.0],["K",30,1706,791,129600.0],["K",31,1693,830,129600.0],["K",32,1680,872,129600.0],["K",33,1670,911,129600.0],["K",34,1660,967,198369.0],["L",1,1548,1164,133450.2],["L",2,1587,1181,129600.0],["L",3,1630,1200,127569.6],["L",4,1606,1255,162064.8],["L",5,1603,1299,129600.0],["L",6,1599,1343,129600.0],["L",7,1599,1387,129600.0],["L",8,1598,1428,129600.0],["L",9,1595,1472,129600.0],["L",10,1596,1515,129600.0],["L",11,1595,1558,129594.6],["L",12,1599,1600,129594.6],["L",13,1600,1641,129594.6],["L",14,1606,1687,145227.6],["L",15,1528,1676,160006.8],["L",16,1528,1630,119992.6],["L",17,1525,1590,119992.6],["L",18,1525,1550,119992.6],["L",19,1525,1507,119997.6],["L",20,1523,1464,119997.6],["L",21,1525,1419,119997.6],["L",22,1526,1375,119997.6],["L",23,1527,1335,119997.6],["L",24,1528,1290,119997.6],["L",25,1533,1229,210055.8],["M",1,1440,973,151869.6],["M",2,1388,980,155422.8],["M",3,1401,915,215925.68],["M",4,1416,855,119997.6],["M",5,1428,814,119997.6],["M",6,1438,772,119997.6],["M",7,1449,733,119997.6],["M",8,1463,693,119997.6],["M",9,1476,651,119997.6],["M",10,1491,612,119997.6],["M",11,1505,571,119997.6],["M",12,1523,534,119997.6],["M",13,1538,492,119997.6],["M",14,1552,452,119997.6],["M",15,1572,415,119997.6],["M",16,1588,374,119997.6],["M",17,1603,337,119997.6],["M",18,1624,299,119997.6],["M",19,1645,259,120007.6],["M",20,1717,291,129594.6],["M",21,1701,330,129600.0],["M",22,1684,369,129600.0],["M",23,1666,405,129600.0],["M",24,1647,447,129600.0],["M",25,1630,486,129600.0],["M",26,1614,522,129600.0],["M",27,1599,560,129600.0],["M",28,1583,602,129600.0],["M",29,1569,643,129600.0],["M",30,1554,682,129600.0],["M",31,1540,726,129600.0],["M",32,1526,765,129600.0],["M",33,1515,803,129600.0],["M",34,1504,843,129600.0],["M",35,1495,887,129600.0],["M",36,1484,931,149752.8],["N",1,1354,1153,127083.6],["N",2,1398,1147,129600.0],["N",3,1442,1149,130464.0],["N",4,1435,1209,194383.8],["N",5,1429,1263,129600.0],["N",6,1428,1305,129600.0],["N",7,1427,1349,129600.0],["N",8,1424,1391,129600.0],["N",9,1423,1432,129600.0],["N",10,1422,1475,129600.0],["N",11,1424,1519,129600.0],["N",12,1424,1561,129600.0],["N",13,1427,1602,129594.6],["N",14,1428,1644,129594.6],["N",15,1430,1688,129519.0],["N",16,1437,1738,155385.0],["N",17,1367,1685,129382.41],["N",18,1347,1636,119992.6],["N",19,1345,1594,119992.6],["N",20,1344,1551,119997.6],["N",21,1344,1512,119997.6],["N",22,1341,1465,119997.6],["N",23,1342,1424,119997.6],["N",24,1339,1382,119997.6],["N",25,1346,1337,119997.6],["N",26,1349,1291,119997.6],["N",27,1358,1255,119997.6],["N",28,1360,1212,139982.2],["O",1,1294,988,146016.0],["O",2,1245,991,145260.0],["O",3,1199,995,145260.0],["O",4,1218,929,196826.06],["O",5,1227,874,119997.6],["O",6,1238,827,119997.6],["O",7,1246,793,119997.6],["O",8,1261,750,119997.6],["O",9,1271,707,119997.6],["O",10,1284,662,119997.6],["O",11,1295,623,119997.6],["O",12,1311,583,119997.6],["O",13,1325,545,119997.6],["O",14,1338,503,119997.6],["O",15,1357,464,119997.6],["O",16,1369,427,119997.6],["O",17,1388,384,119997.6],["O",18,1404,345,119997.6],["O",19,1424,309,119997.6],["O",20,1440,273,119997.6],["O",21,1458,233,119997.6],["O",22,1479,194,120002.6],["O",23,1557,228,129605.4],["O",24,1540,265,129600.0],["O",25,1520,303,129600.0],["O",26,1502,340,129600.0],["O",27,1484,381,129600.0],["O",28,1470,419,129600.0],["O",29,1451,459,129600.0],["O",30,1433,496,129600.0],["O",31,1420,537,129600.0],["O",32,1406,576,129600.0],["O",33,1393,618,129600.0],["O",34,1378,659,129600.0],["O",35,1365,699,129600.0],["O",36,1353,739,129600.0],["O",37,1342,780,129600.0],["O",38,1331,819,129600.0],["O",39,1321,864,129600.0],["O",40,1308,915,241120.8],["P",1,1178,1164,144574.2],["P",2,1227,1161,143100.0],["P",3,1268,1158,143100.0],["P",4,1260,1223,193854.6],["P",5,1254,1278,129600.0],["P",6,1251,1320,129600.0],["P",7,1249,1361,129600.0],["P",8,1248,1403,129600.0],["P",9,1245,1447,129600.0],["P",10,1245,1493,129600.0],["P",11,1244,1534,129562.2],["P",12,1248,1579,151453.8],["P",13,1179,1527,133777.32],["P",14,1163,1480,119997.6],["P",15,1165,1438,119997.6],["P",16,1164,1397,119997.6],["P",17,1167,1353,119997.6],["P",18,1170,1310,119997.6],["P",19,1175,1268,119997.6],["P",20,1183,1224,139822.2],["Q",1,1116,1004,140491.8],["Q",2,1069,1004,140400.0],["Q",3,1019,1009,140400.0],["Q",4,1038,944,185476.29],["Q",5,1046,889,119997.6],["Q",6,1054,843,119997.6],["Q",7,1064,804,120002.6],["Q",8,1074,763,120002.6],["Q",9,1084,721,120002.6],["Q",10,1093,682,120002.6],["Q",11,1109,638,120002.6],["Q",12,1120,598,120002.6],["Q",13,1129,555,120002.6],["Q",14,1144,517,120002.6],["Q",15,1157,474,120002.6],["Q",16,1175,439,120002.6],["Q",17,1190,397,120002.6],["Q",18,1206,358,120002.6],["Q",19,1225,319,120002.6],["Q",20,1240,280,120002.6],["Q",21,1260,242,120002.6],["Q",22,1276,205,119997.6],["Q",23,1294,171,119997.6],["Q",24,1314,131,120002.6],["Q",25,1389,161,129616.2],["Q",26,1372,197,129600.0],["Q",27,1355,236,129600.0],["Q",28,1338,275,129600.0],["Q",29,1321,314,129600.0],["Q",30,1304,350,129600.0],["Q",31,1285,389,129600.0],["Q",32,1269,433,129600.0],["Q",33,1254,472,129600.0],["Q",34,1240,509,129600.0],["Q",35,1225,550,129600.0],["Q",36,1213,589,129600.0],["Q",37,1198,629,129600.0],["Q",38,1186,674,129600.0],["Q",39,1174,713,129600.0],["Q",40,1163,757,129600.0],["Q",41,1151,797,129600.0],["Q",42,1145,839,129600.0],["Q",43,1134,881,129600.0],["Q",44,1124,936,229197.6],["R",1,1014,1189,186580.8],["R",2,1085,1172,188708.4],["R",3,1077,1237,193757.4],["R",4,1070,1290,129600.0],["R",5,1070,1332,129600.0],["R",6,1067,1380,129589.2],["R",7,1067,1424,178340.4],["R",8,1000,1374,176893.2],["R",9,989,1325,129600.0],["R",10,994,1279,129600.0],["R",11,1000,1239,150978.6],["S",1,1118,93,117787.64],["S",2,1190,97,103877.92],["S",3,1222,108,105967.88],["S",4,1198,145,126835.2],["S",5,1183,181,124599.6],["S",6,1167,218,123055.2],["S",7,1150,262,122509.8],["S",8,1132,305,123460.2],["S",9,1113,355,126786.6],["S",10,1088,396,156589.2],["S",11,1074,430,148683.6],["S",12,1062,462,141431.4],["S",13,1053,501,161060.4],["S",14,1039,542,152674.2],["S",15,1025,583,145400.4],["S",16,1014,623,139239.0],["S",17,1004,662,134179.2],["S",18,992,708,130221.0],["S",19,981,749,129600.0],["S",20,969,796,180235.8],["S",21,1060,340,119997.6],["S",22,1070,296,119997.6],["S",23,1081,248,119997.6],["S",24,1092,206,119997.6],["S",25,1100,164,119997.6],["S",26,1108,128,119997.6]];
+  var W=3500,H=2475,R=15;
+  var svg=document.getElementById('mapaSvg'),g=document.getElementById('mapaLots'),box=document.getElementById('mapaBox');
+  var info=document.getElementById('mapaInfo'),selQ=document.getElementById('mapaQ'),selN=document.getElementById('mapaN');
+  var NS='http://www.w3.org/2000/svg',els=[],cur=-1;
+  var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  var pad=function(n){return (n<10?'0':'')+n};
+  LOTS.forEach(function(l,i){
+    var c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',l[2]);c.setAttribute('cy',l[3]);c.setAttribute('r',R);
+    c.setAttribute('class','lt '+(l[4]?'ok':'no'));c.setAttribute('data-i',i);
+    var t=document.createElementNS(NS,'title');
+    t.textContent='Quadra '+l[0]+' · Lote '+pad(l[1])+(l[4]?' — '+brl(l[4]):' — fora da tabela');
+    c.appendChild(t);g.appendChild(c);els.push(c);
+  });
+  // busca
+  var quadras=[];LOTS.forEach(function(l){if(quadras.indexOf(l[0])<0)quadras.push(l[0])});
+  quadras.sort().forEach(function(q){var o=document.createElement('option');o.value=q;o.textContent='Quadra '+q;selQ.appendChild(o)});
+  selQ.addEventListener('change',function(){
+    selN.innerHTML='<option value="">Lote</option>';selN.disabled=!selQ.value;
+    LOTS.forEach(function(l,i){if(l[0]===selQ.value){var o=document.createElement('option');o.value=i;o.textContent='Lote '+pad(l[1])+(l[4]?'':' (fora da tabela)');selN.appendChild(o)}});
+  });
+  selN.addEventListener('change',function(){if(selN.value!==''){escolher(+selN.value);focar(+selN.value)}});
+  // zoom e arrasto
+  var vb={x:0,y:0,w:W,h:H};
+  function aplicar(){svg.setAttribute('viewBox',vb.x+' '+vb.y+' '+vb.w+' '+vb.h)}
+  function escala(){var r=box.getBoundingClientRect();return Math.max(vb.w/r.width,vb.h/r.height)}
+  function limitar(){
+    var r=box.getBoundingClientRect(),asp=r.width/r.height;
+    vb.w=Math.max(380,Math.min(vb.w,W*1.02));vb.h=vb.w/asp;
+    if(vb.h>H*1.6){vb.h=H*1.6;vb.w=vb.h*asp}
+    var mx=Math.max(0,(vb.w-W)/2),my=Math.max(0,(vb.h-H)/2);
+    vb.x=Math.min(Math.max(vb.x,-mx-200),W-vb.w+mx+200);vb.y=Math.min(Math.max(vb.y,-my-200),H-vb.h+my+200);
+    aplicar();
+  }
+  function ajustar(){var r=box.getBoundingClientRect(),asp=r.width/r.height;
+    if(W/H>asp){vb.w=W;vb.h=W/asp;vb.x=0;vb.y=(H-vb.h)/2}else{vb.h=H;vb.w=H*asp;vb.y=0;vb.x=(W-vb.w)/2}aplicar()}
+  function zoom(f,cx,cy){
+    if(cx===undefined){cx=vb.x+vb.w/2;cy=vb.y+vb.h/2}
+    var r=box.getBoundingClientRect(),asp=r.width/r.height,nw=Math.max(380,Math.min(vb.w*f,W*1.02));
+    var k=nw/vb.w;vb.x=cx-(cx-vb.x)*k;vb.y=cy-(cy-vb.y)*k;vb.w=nw;vb.h=nw/asp;limitar();
+  }
+  function focar(i){var l=LOTS[i],r=box.getBoundingClientRect(),asp=r.width/r.height;vb.w=Math.min(vb.w,900);vb.h=vb.w/asp;vb.x=l[2]-vb.w/2;vb.y=l[3]-vb.h/2;limitar()}
+  function ptSvg(cx,cy){var r=box.getBoundingClientRect(),s=escala();var ox=(r.width*s-vb.w)/2,oy=(r.height*s-vb.h)/2;return{x:vb.x-ox+(cx-r.left)*s,y:vb.y-oy+(cy-r.top)*s}}
+  document.getElementById('zIn').onclick=function(){zoom(.6)};
+  document.getElementById('zOut').onclick=function(){zoom(1/.6)};
+  document.getElementById('zFit').onclick=ajustar;
+  box.addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey||vb.w<W*0.98))return;e.preventDefault();var p=ptSvg(e.clientX,e.clientY);zoom(e.deltaY>0?1.15:1/1.15,p.x,p.y)},{passive:false});
+  var ptrs={},inicio=null,moveu=false,pinch=null,alvo=null;
+  box.addEventListener('pointerdown',function(e){
+    ptrs[e.pointerId]={x:e.clientX,y:e.clientY};box.setPointerCapture(e.pointerId);
+    var ids=Object.keys(ptrs);
+    if(ids.length===1){inicio={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moveu=false;var t=e.target.closest&&e.target.closest('[data-i]');alvo=t?+t.getAttribute('data-i'):null;box.classList.add('arrastando')}
+    else if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),w:vb.w,c:ptSvg((a.x+b.x)/2,(a.y+b.y)/2)};moveu=true}
+  });
+  box.addEventListener('pointermove',function(e){
+    if(!ptrs[e.pointerId])return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(ptrs);
+    if(ids.length===2&&pinch){var a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(d>0){zoom((pinch.w*pinch.d/d)/vb.w,pinch.c.x,pinch.c.y)}}
+    else if(ids.length===1&&inicio){var dx=e.clientX-inicio.x,dy=e.clientY-inicio.y;if(Math.abs(dx)+Math.abs(dy)>6)moveu=true;if(moveu){var s=escala();vb.x=inicio.vx-dx*s;vb.y=inicio.vy-dy*s;limitar()}}
+  });
+  function fim(e){
+    var eraUm=Object.keys(ptrs).length===1;delete ptrs[e.pointerId];
+    if(Object.keys(ptrs).length<2)pinch=null;
+    if(eraUm){box.classList.remove('arrastando');if(!moveu&&e.type==='pointerup'){
+      var i=alvo;if(i===null){var p=ptSvg(e.clientX,e.clientY),best=-1,bd=1e9;LOTS.forEach(function(l,k){var d=Math.hypot(l[2]-p.x,l[3]-p.y);if(d<bd){bd=d;best=k}});if(bd<R*2.2*Math.max(1,escala()))i=best}
+      if(i!==null)escolher(i)}
+      inicio=null}
+    if(Object.keys(ptrs).length===1){var id=Object.keys(ptrs)[0];inicio={x:ptrs[id].x,y:ptrs[id].y,vx:vb.x,vy:vb.y}}
+  }
+  box.addEventListener('pointerup',fim);box.addEventListener('pointercancel',fim);
+  // painel
+  function escolher(i){
+    if(cur>=0){els[cur].classList.remove('sel');els[cur].setAttribute('r',R)}cur=i;els[i].classList.add('sel');els[i].setAttribute('r',R*1.9);g.appendChild(els[i]);
+    var l=LOTS[i],nome='Quadra '+l[0]+' · Lote '+pad(l[1]);
+    selQ.value=l[0];selQ.dispatchEvent(new Event('change'));selN.value=i;
+    var zap='https://wa.me/5573981113030?text=';
+    if(l[4]){
+      var tab=l[4],liq=Math.round(tab*90)/100,ent=Math.round(liq*10)/100,saldo=liq-ent,parc=Math.round(saldo*0.01/(1-Math.pow(1.01,-84))*100)/100;
+      var msg='Olá, Eduardo! Tenho interesse no lote '+pad(l[1])+' da quadra '+l[0]+' do Boca do Mar (tabela '+brl(tab)+'; com 10% de desconto '+brl(liq)+'). Ele ainda está disponível?';
+      info.innerHTML='<div style="font-size:15px;font-weight:600;color:#2f7fc9">Lote selecionado</div>'+
+        '<div style="font-size:26px;font-weight:600;line-height:1.1">'+nome+'</div>'+
+        '<div style="display:flex;justify-content:space-between;gap:12px;font-size:16px;border-top:1px solid #d6e4f2;padding-top:12px"><span>Valor de tabela</span><span style="text-decoration:line-through;color:#3d5f82;white-space:nowrap">'+brl(tab)+'</span></div>'+
+        '<div style="display:flex;flex-direction:column;gap:6px;background:#e8452c;color:#fff;border-radius:16px;padding:14px 16px"><span style="font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em">Com 10% de desconto de lançamento</span><span style="font-size:clamp(28px,3vw,34px);font-weight:600;line-height:1.05;white-space:nowrap">'+brl(liq)+'</span></div>'+
+        '<div style="font-size:15px;line-height:1.5;color:#3d5f82">Exemplo: entrada de '+brl(ent)+' + 84x de ≈ '+brl(parc)+' (1% a.m.)</div>'+
+        '<a class="btn" href="#simulacao" id="mapaFormas" style="background:#123f73;color:#fbebd5">Conheça as formas de pagamento</a>'+
+        '<a class="btn" href="'+zap+encodeURIComponent(msg)+'" target="_blank" rel="noopener" style="border:1.5px solid #123f73;color:#123f73;min-height:46px;font-size:15px">Perguntar se está disponível</a>'+
+        '<span style="font-size:13px;line-height:1.45;color:#3d5f82">Disponibilidade não é atualizada em tempo real. Confirme com o corretor.</span>';
+      document.getElementById('mapaFormas').addEventListener('click',function(){
+                if(window.simDefinirValor)window.simDefinirValor(tab)
+      });
+    }else{
+      var msg2='Olá, Eduardo! Vi no mapa do Boca do Mar o lote '+pad(l[1])+' da quadra '+l[0]+'. Tem algum lote parecido disponível?';
+      info.innerHTML='<div style="font-size:15px;font-weight:600;color:#2f7fc9">Lote selecionado</div>'+
+        '<div style="font-size:26px;font-weight:600;line-height:1.1">'+nome+'</div>'+
+        '<p style="margin:0;font-size:17px;line-height:1.55">Este lote não aparece na tabela de vendas atual — pode já estar vendido ou reservado.</p>'+
+        '<a class="btn" href="'+zap+encodeURIComponent(msg2)+'" target="_blank" rel="noopener" style="background:#123f73;color:#fbebd5">Pedir opções parecidas</a>'+
+        '<a class="btn" href="#simulacao" style="border:1.5px solid #123f73;color:#123f73;min-height:46px;font-size:15px">Conheça as formas de pagamento</a>';
+    }
+    if(window.innerWidth<=760){var top=info.getBoundingClientRect().top;if(top>window.innerHeight*0.8)info.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  }
+  ajustar();var lw=box.getBoundingClientRect().width;window.addEventListener('resize',function(){var r=box.getBoundingClientRect();if(!r.width||!r.height)return;var cx=vb.x+vb.w/2,cy=vb.y+vb.h/2,full=vb.w>=W*0.99;if(full){ajustar()}else{vb.h=vb.w*r.height/r.width;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;limitar()}lw=r.width});
+})();
+</script>
+
 <!-- SIMULAÇÃO -->
 <style>
 #simulacao input[type=text]{width:100%;min-height:58px;padding:0 18px 0 52px;border-radius:14px;border:2px solid rgba(251,235,213,.45);background:rgba(255,255,255,.08);color:#fff;font:600 24px/1 Jost,sans-serif}
@@ -333,7 +509,9 @@ Enviar esta simulação ao Eduardo</a>
   var $=function(id){return document.getElementById(id)};
   var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
   var inp=$('simValor'), desc=$('simDesc');
-  function valor(){var d=inp.value.replace(/\D/g,'');return d?parseInt(d,10):0}
+  var exato=null;
+  function valor(){if(exato!==null)return exato;var d=inp.value.replace(/\D/g,'');return d?parseInt(d,10):0}
+  window.simDefinirValor=function(v){exato=v;inp.value=Math.floor(v).toLocaleString('pt-BR');desc.checked=true;calc()};
   function mascara(){var v=valor();inp.value=v?v.toLocaleString('pt-BR'):''}
   function calc(){
     var tab=valor(), temDesc=desc.checked;
@@ -365,7 +543,7 @@ Enviar esta simulação ao Eduardo</a>
       'Quero saber os lotes disponíveis nesse valor.';
     $('simZap').href='https://wa.me/5573981113030?text='+encodeURIComponent(msg);
   }
-  inp.addEventListener('input',function(){mascara();calc()});
+  inp.addEventListener('input',function(){exato=null;mascara();calc()});
   desc.addEventListener('change',calc);
   document.querySelectorAll('input[name=simPlano]').forEach(function(r){r.addEventListener('change',calc)});
   mascara();calc();
