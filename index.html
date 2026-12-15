@@ -547,8 +547,10 @@ function taxaTexto(){
 const grid = document.getElementById('grid');
 const $ = id => document.getElementById(id);
 const extras = new Set();
-function wa(t){return "https://wa.me/5573981113030?text="+encodeURIComponent(L().wa.mais+t+".");}
-function waFixo(k){return "https://wa.me/5573981113030?text="+encodeURIComponent(L().wa[k]);}
+/* nas versões em inglês a mensagem leva a bandeira e o idioma do cliente, para o Eduardo saber em que língua responder */
+function tagIdioma(){ return LANG==="en-US" ? "\n\n🇺🇸 Sent from the website in English (United States)" : LANG==="en-CA" ? "\n\n🇨🇦 Sent from the website in English (Canada)" : ""; }
+function wa(t){return "https://wa.me/5573981113030?text="+encodeURIComponent(L().wa.mais+t+"."+tagIdioma());}
+function waFixo(k){return "https://wa.me/5573981113030?text="+encodeURIComponent(L().wa[k]+tagIdioma());}
 function nome(i){ return ehEn() ? tx(i.en) : i.t; }
 function card(i){
   const specs = ehEn() ? i.specsEn.map(s=>tx(medidas(s))) : i.specs;

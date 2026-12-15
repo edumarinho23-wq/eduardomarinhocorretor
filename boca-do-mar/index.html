@@ -150,9 +150,10 @@ var MAP={
     descP:"Get this lot's price and a payment simulation sent straight to your WhatsApp.",simular:"Simulate this lot",
     aviso1:"Availability is not updated in real time. Please confirm with Eduardo.",naoTabela:"This lot is not on the current sales list — it may already be sold or reserved.",
     parecidas:"Ask for similar options",aviso2:"Availability is not updated in real time.",
-    msg1:function(q,n){return "Hello, Eduardo Marinho! 👋\nI liked lot "+n+" in block "+q+" at the Boca do Mar community and I'd like to receive the price with the launch discount and a simulation of the payment terms."},
-    msg2:function(q,n){return "Hello, Eduardo! I saw lot "+n+" in block "+q+" on the Boca do Mar map. Do you have a similar lot available?"}}
+    msg1:function(q,n){return "Hello, Eduardo Marinho! 👋\nI liked lot "+n+" in block "+q+" at the Boca do Mar community and I'd like to receive the price with the launch discount and a simulation of the payment terms."+tag()},
+    msg2:function(q,n){return "Hello, Eduardo! I saw lot "+n+" in block "+q+" on the Boca do Mar map. Do you have a similar lot available?"+tag()}}
 };
+function tag(){return LANG==="en-US"?"\n\n🇺🇸 Sent from the website in English (United States)":LANG==="en-CA"?"\n\n🇨🇦 Sent from the website in English (Canada)":""}
 var CA=function(s){return s.replace(/center/g,"centre").replace(/honors/g,"honours").replace(/stories/g,"storeys").replace(/neighborhood/g,"neighbourhood")};
 
 var LANG="pt-BR";
@@ -203,7 +204,7 @@ function aplica(){
   });
   document.querySelectorAll('[data-wa]').forEach(function(e){
     if(e._pt_href===undefined)e._pt_href=e.getAttribute('href');
-    e.setAttribute('href',en?"https://wa.me/5573981113030?text="+encodeURIComponent(EN.wa[e.dataset.wa]):e._pt_href);
+    e.setAttribute('href',en?"https://wa.me/5573981113030?text="+encodeURIComponent(EN.wa[e.dataset.wa]+tag()):e._pt_href);
   });
   document.querySelectorAll('.lang-menu button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG)});
   var u=document.querySelector('#lang-cur use'); if(u)u.setAttribute('href',{"pt-BR":"#fl-br","en-US":"#fl-us","en-CA":"#fl-ca"}[LANG]);
