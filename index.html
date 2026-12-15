@@ -539,7 +539,8 @@ function areaFaixa(a,b){
 }
 const medidas = s => s.replace(/\{(\d+)(?:-(\d+))?\}/g,(m,a,b)=> b ? areaFaixa(+a,+b) : area(+a));
 function taxaTexto(){
-  return (LANG==="en-CA" ? "CA$ 1" : "US$ 1") + " = R$ " + CAMBIO[moeda()].toFixed(2);
+  const d = CAMBIO.data ? ", " + new Date(CAMBIO.data+"T12:00:00").toLocaleDateString(LANG,{month:"short",day:"numeric",year:"numeric"}) : "";
+  return (LANG==="en-CA" ? "CA$ 1" : "US$ 1") + " = R$ " + CAMBIO[moeda()].toFixed(2) + d;
 }
 
 /* ================= CARTÕES ================= */
@@ -643,7 +644,7 @@ function aplicaIdioma(lang){
 /* idioma inicial: ?lang= na URL > escolha salva > idioma do navegador (só inglês muda; o resto fica em português) */
 function idiomaInicial(){
   const u = new URLSearchParams(location.search).get('lang');
-  if(u){ const m = Object.keys(T).find(k=>k.toLowerCase()===u.toLowerCase()); if(m) return m; }
+  if(u){ const m = Object.keys(T).find(k=>k.toLowerCase()===u.toLowerCase()); if(m){ ls.set('lang', m); return m; } }
   const s = ls.get('lang'); if(s && T[s]) return s;
   const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
   if(/^en-CA/i.test(nav)) return "en-CA";
@@ -661,18 +662,16 @@ document.querySelectorAll('.lang-menu button').forEach(b=>b.addEventListener('cl
 document.addEventListener('click', e=>{ if(!langBox.contains(e.target)) fechaMenu(); });
 document.addEventListener('keydown', e=>{ if(e.key==="Escape") fechaMenu(); });
 
-/* cotação do dia (atualiza no máximo a cada 6 horas) */
+/* cotação do dia: buscada a cada visita e de novo a cada 30 min com a página aberta */
 async function atualizaCambio(){
   try{
-    const ult = +(ls.get('cambio_ts')||0);
-    if(Date.now()-ult < 6*3600*1000 && ls.get('cambio')) return;
-    const r = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,CAD-BRL');
+    const r = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,CAD-BRL',{cache:'no-store'});
     if(!r.ok) return;
     const j = await r.json();
     const usd = parseFloat(j.USDBRL && j.USDBRL.bid), cad = parseFloat(j.CADBRL && j.CADBRL.bid);
     if(usd>1 && cad>1){
       CAMBIO = {USD:usd, CAD:cad, data:(j.USDBRL.create_date||"").slice(0,10)};
-      ls.set('cambio', JSON.stringify(CAMBIO)); ls.set('cambio_ts', String(Date.now()));
+      ls.set('cambio', JSON.stringify(CAMBIO));
       if(ehEn()) aplicaIdioma(LANG);
     }
   }catch(e){}
@@ -689,6 +688,7 @@ $('limpar').addEventListener('click',()=>{
 });
 aplicaIdioma(idiomaInicial());
 atualizaCambio();
+setInterval(atualizaCambio, 30*60*1000);
 document.getElementById('ano').textContent = new Date().getFullYear();
 </script>
 </body>

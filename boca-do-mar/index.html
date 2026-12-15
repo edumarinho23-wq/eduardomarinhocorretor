@@ -28,107 +28,327 @@ img{display:block}
 </style>
 
 <style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}} html{scroll-behavior:smooth;scroll-padding-top:20px}</style>
+<style>
+/* idiomas */
+.nav-right{display:flex;align-items:center;gap:14px;margin-left:auto}
+.lang{position:relative}
+.lang-cur{display:none}
+.lang-menu{display:flex;gap:4px}
+.lang-menu button,.lang-cur{background:none;border:2px solid transparent;border-radius:9px;padding:3px;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fbebd5;font:500 15px Jost,sans-serif;opacity:.75;transition:opacity .15s ease,border-color .15s ease}
+.lang-cur{display:none}
+.lang-menu button:hover{opacity:1}
+.lang-menu button[aria-pressed="true"]{border-color:#ffce5c;opacity:1}
+.lang-menu button:focus-visible,.lang-cur:focus-visible{outline:3px solid #ffce5c;outline-offset:2px}
+.flag{width:28px;height:20px;display:block;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.lang .lbl{display:none}
+.lang-cur .caret{font-size:11px}
+@media(max-width:760px){
+  .nav-right{position:relative}.lang{position:static}
+  .lang-cur{display:flex;opacity:1;gap:5px;padding:6px 4px}
+  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 12px);z-index:50;flex-direction:column;gap:2px;background:#fff;border-radius:14px;padding:6px;min-width:240px;box-shadow:0 16px 40px rgba(0,0,0,.32)}
+  .lang.open .lang-menu{display:flex}
+  .lang-menu button{color:#123f73;opacity:1;width:100%;padding:10px 12px;border:0;border-radius:10px}
+  .lang-menu button[aria-pressed="true"]{background:#eef1f8;font-weight:600}
+  .lang-menu .flag{box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+  .lang .lbl{display:inline;white-space:nowrap}
+}
+.brl-nota{display:block;font-size:13px;opacity:.85;margin-top:2px}
+</style>
+<script>
+/* ================= IDIOMAS — página Boca do Mar =================
+   Português: o texto original da página (fica guardado e volta ao trocar de idioma).
+   Inglês EUA: US$ e medidas imperiais (sq ft, acres, ft, milhas).
+   Inglês Canadá: CA$, sq ft/acres com m²/ha entre parênteses, distâncias em km/m e grafia canadense.
+   Câmbio: buscado a cada visita (AwesomeAPI) e reatualizado a cada 30 min com a página aberta. */
+(function(){
+var RESERVA={USD:5.79,CAD:4.01,data:"2026-12-15"}, SQFT=10.7639;
+var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var CAMBIO=RESERVA; try{var c=JSON.parse(ls.get('cambio')||'null'); if(c&&c.USD&&c.CAD)CAMBIO=c}catch(e){}
+
+var EN={
+  title:"Boca do Mar Community · Alcobaça, Bahia, Brazil | Eduardo Marinho, Real Estate Broker",
+  banner:'NEW LAUNCH: <span style="color: #ffce5c">10% OFF</span> Boca do Mar lots · <span style="text-decoration: underline">find your lot</span>',
+  voltar:"Back to Eduardo Marinho's website", altLogo:"Boca do Mar Community — Alcobaça, Bahia",
+  nav1:"The development", nav2:"Amenities", nav3:"Site plan", nav4:"Lot map", nav5:"Payment terms", hBtn:"Chat on WhatsApp",
+  heroEyebrow:"GATED LOT COMMUNITY · NOVA ALCOBAÇA · BAHIA, BRAZIL",
+  promoTxt:"launch<br>discount", promoSub:"Lots from {p:119997} · as little as 10% down", promoBtn:"Find your lot →",
+  h1:'The open <span class="chunk" style="color: #ffce5c">sea</span> right before your eyes',
+  heroP:"571 residential lots of {a:240-1183} on Avenida Atlântica, {km:1.5} from the lighthouse, with a gated entrance, beach-entry pool, sports courts and over {big:41757} of preserved green space. Development approved by the City of Alcobaça.",
+  btnValores:"Get prices and terms", btnBusque:"Find your lot here", btnImpl:"See the site plan",
+  altPortal:"Boca do Mar entrance gate, facing the beach",
+  introH2:'Where the sea meets the birth of a new way <span class="chunk" style="color: #123f73">to live by the city</span>',
+  introP1:"Some places make you feel at home before you even arrive. It is here, facing the sea of the new Alcobaça, that Boca do Mar is born.",
+  introP2:"A community designed for those who want to live — or have their own getaway — just steps from the sand, with security, nature and the town close by.",
+  st1:"residential lots across 19 blocks", st2v:"{big:41757}", st2:"of preserved green space", st3v:"{big:19000}", st3:"of amenity space",
+  altAerea:"Aerial view of Boca do Mar between the beach and the town of Alcobaça",
+  frenteH2:'The sea in front.<br><span class="chunk" style="font-size: .92em">Life to the fullest.</span>',
+  altFrente:"Community entrance seen from the beach", altAreas:"Aerial view of the amenity areas with labels",
+  pill1:"Gated entrance", pill2:"Beach-entry pool", pill3:"Multi-sport court", pill4:"Pickleball courts", pill5:"Fitness center", pill6:"Kiosks", pill7:"Playground", pill8:"Memorial multi-use space", pill9:"Palm-lined avenue",
+  lazerH2:'Life follows the rhythm of <span class="chunk" style="color: #ffce5c">the best moments</span>',
+  lazerP:"Amenity areas designed for all ages, surrounded by coconut palms and gardens.",
+  altPiscina:"Beach-entry pool at sunset", alt_pill3:"Multi-sport court", alt_pill5:"Fitness center", alt_fig3:"Pickleball court", alt_fig4:"Kiosk", fig3:"Pickleball court", fig4:"Kiosk",
+  altMaster:"Boca do Mar site plan with the lot blocks leading to the beach",
+  implEyebrow:"SITE PLAN", implH2:'The <span class="chunk" style="color: #3fe0d0">sea</span> in all its pure, open beauty.',
+  implP:"The community fans out from the beach, with a central avenue lined with coconut palms, landscaped roundabouts and all the amenities grouped right at the entrance.",
+  r_r1:"Location", r_r2:"Total area", r_r3:"Lots", r_r4:"Approval", r_r5:"Developer", r_r6:"Prices", r_r7:"Launch", r_r8:"Payment",
+  v2:"{ha:27.6}", v3:"571 residential · {a:240-1183}", v4:"Municipal Decree No. 1.141/2026", v6:"From {p:119997} (list price)", v7:"10% off", v8:"From 10% down",
+  btnDisp:"See available lots",
+  condH2:'Special <span class="chunk" style="color: #2f7fc9">launch terms</span>',
+  condP:'Lots from <strong style="white-space: nowrap">{p:119997}</strong> (list price). Choose the payment plan that fits your budget.',
+  condFaixa:"launch discount", condFaixaP:"Off the lot's list price. Pick your lot on the map and ask Eduardo for the price.", condBtn:"Get prices from the map",
+  entrada:"Down payment", c84:"Balance in 84 fixed monthly installments", cJuros:"1% interest per month",
+  c12:"Balance in 12 monthly installments", c18:"Balance in 18 monthly installments", c24:"Balance in 24 monthly installments", semJuros:"Interest-free",
+  condNota:"10% launch discount off the list price. Final prices according to the developer's price table and contract. Amounts in {cur} are estimates converted from Brazilian reais (BRL) at today's exchange rate ({taxa}); installments and sales are in reais.",
+  condBtn2:"Find your lot on the map",
+  mapaEyebrow:"LOT MAP", mapaH2:'Choose your lot and <span class="chunk" style="color: #ffce5c">get the price</span>',
+  mapaP:"Use the + and − buttons (or your fingers) to zoom in on the map. Once you choose a lot, just tap the button to get the discounted price and payment terms from Eduardo on WhatsApp.",
+  avisoT:"This map does not show real-time availability.",
+  avisoP:"It's here to help you get to know the lots and choose the best investment. Before closing a deal, confirm with Eduardo that your chosen lot is still available. Price table dated December 11, 2026.",
+  mapaLabel:"Find your lot:", legOk:"On the sales list", legNo:"Off the list (sold or reserved)",
+  ariaMapa:"Boca do Mar lot map", ariaZin:"Zoom in", ariaZout:"Zoom out", ariaZfit:"Show the whole map",
+  lotesH2:'Choose <span class="chunk" style="color: #ffce5c">your lot</span>',
+  q1:"Blocks A and B", q1v:"{a:660-1183}", q1p:"The largest lots in the community, most of them {a:750}, measuring {d:15x50}.",
+  q2:"Blocks C and D", q2v:"{a:275-590}", q2p:"Fan-shaped lots with varying frontages and depths.",
+  q3:"Blocks E, F, G and H", q3v:"≈ {a:300}", q3p:"{d:12x25} lots, ideal for a house with a backyard.",
+  q4:"Blocks I to S", q4v:"≈ {a:240}", q4p:"{d:12x20} lots — your entry point to a place of your own on the coast.",
+  bomH3:"Good to know before you build",
+  b1:"Single-family residential use", b2:"Homes up to 2 stories", b3:"Maximum lot coverage of 70%", b4:"Front setback of {m:3}",
+  b5:"Open façade or front wall up to {m:1.5} high", b6:"Short-term vacation rentals allowed, with guest registration", b7:"24-hour gatehouse and video monitoring", b8:"Sidewalk required for every home",
+  ruasH2:'Streets that tell <span class="chunk" style="color: #ffce5c">the story of the sea</span>',
+  ruasP:"Every street in Boca do Mar honors fishermen, fish and local figures of Alcobaça. Your address comes with a story.",
+  rua1:"A tribute to Alcobaça's legendary fisherwoman and to the strength of the women of the sea.",
+  rua2:"The fisherman and carpenter who turned his craft into a marina.",
+  rua3:"The serenity of living by the rhythm of the tides.",
+  rua4:"Inspired by the beijupirá (cobia), a fish of tropical waters, and the region's rich marine life.",
+  rua5:"Music, gatherings and freedom, where the sea kisses the city.",
+  rua6:"The main avenue, named after a couple in love with the sea of the 073 coast.",
+  alcH2:"Here the horizon knows no walls",
+  alcP1:"Between the charm of a welcoming town and the beauty of the Bahia coastline, there is a place where life takes on new meaning.",
+  alcP2:"Where the sea is part of the landscape, time seems to slow down and the best moments find room to happen.",
+  altRecifes:"Coral reefs in the sea off Alcobaça", altPorDoSol:"Sunset over the river and the Alcobaça coastline",
+  ctH2:'Where the sea kisses the city and <span class="chunk" style="color: #ffce5c">life becomes a song</span>',
+  ctP:"Talk to real estate broker Eduardo Marinho and get the price table, the lot plan and the payment terms.",
+  altEdu:"Eduardo Marinho, Boca do Mar real estate broker", ctCom:"You'll be assisted by", ctCreci:"Real estate broker · CRECI-BA 27708", altLogoEdu:"Eduardo Marinho Real Estate logo",
+  ctFone:"WhatsApp +55 73 98111-3030",
+  rod1:"Your broker: Eduardo Marinho · CRECI-BA 27708 · Developer: Pajé Empreendimentos",
+  rod2:"Approved by Municipal Decree No. 1.141/2026 (Alcobaça, Bahia) · Images for illustration purposes only.",
+  wa:{h:"Hello, Eduardo! I'd like to know more about the Boca do Mar community.",
+      valores:"Hello, Eduardo! I'd like to receive prices and terms for Boca do Mar.",
+      lotes:"Hello, Eduardo! I'd like to see the available lots at Boca do Mar.",
+      tabela:"Hello, Eduardo! I'd like to receive the Boca do Mar price table."}
+};
+var MAP={
+  "pt-BR":{quadra:"Quadra",lote:"Lote",disp:" — disponível na tabela",fora:" — fora da tabela",foraOpt:" (fora da tabela)",sel:"Lote selecionado",
+    inicial:"Toque em um lote no mapa, ou use a busca acima, para ver o preço.",naTabela:"Na tabela de vendas",desc:"10% de desconto de lançamento",
+    descP:"Receba o valor deste lote e a simulação de pagamento direto no seu WhatsApp.",simular:"Quero simular este lote",
+    aviso1:"Disponibilidade não é atualizada em tempo real. Confirme com o Eduardo.",naoTabela:"Este lote não aparece na tabela de vendas atual — pode já estar vendido ou reservado.",
+    parecidas:"Pedir opções parecidas",aviso2:"Disponibilidade não é atualizada em tempo real.",
+    msg1:function(q,n){return 'Olá, Eduardo Marinho! 👋\nGostei do lote '+n+' da quadra '+q+' no Condomínio Boca do Mar e quero receber o valor com o desconto de lançamento e a simulação das condições de pagamento.'},
+    msg2:function(q,n){return 'Olá, Eduardo! Vi no mapa do Boca do Mar o lote '+n+' da quadra '+q+'. Tem algum lote parecido disponível?'}},
+  "en":{quadra:"Block",lote:"Lot",disp:" — on the sales list",fora:" — off the sales list",foraOpt:" (off the list)",sel:"Selected lot",
+    inicial:"Tap a lot on the map, or use the search above, to get the price.",naTabela:"On the sales list",desc:"10% launch discount",
+    descP:"Get this lot's price and a payment simulation sent straight to your WhatsApp.",simular:"Simulate this lot",
+    aviso1:"Availability is not updated in real time. Please confirm with Eduardo.",naoTabela:"This lot is not on the current sales list — it may already be sold or reserved.",
+    parecidas:"Ask for similar options",aviso2:"Availability is not updated in real time.",
+    msg1:function(q,n){return "Hello, Eduardo Marinho! 👋\nI liked lot "+n+" in block "+q+" at the Boca do Mar community and I'd like to receive the price with the launch discount and a simulation of the payment terms."},
+    msg2:function(q,n){return "Hello, Eduardo! I saw lot "+n+" in block "+q+" on the Boca do Mar map. Do you have a similar lot available?"}}
+};
+var CA=function(s){return s.replace(/center/g,"centre").replace(/honors/g,"honours").replace(/stories/g,"storeys").replace(/neighborhood/g,"neighbourhood")};
+
+var LANG="pt-BR";
+function ini(){
+  var u=new URLSearchParams(location.search).get('lang');
+  if(u){var m=["pt-BR","en-US","en-CA"].filter(function(k){return k.toLowerCase()===u.toLowerCase()})[0];if(m){ls.set('lang',m);return m}}
+  var s=ls.get('lang');if(s==="pt-BR"||s==="en-US"||s==="en-CA")return s;
+  var n=(navigator.languages&&navigator.languages[0])||navigator.language||"";
+  if(/^en-CA/i.test(n))return "en-CA"; if(/^en/i.test(n))return "en-US"; return "pt-BR";
+}
+LANG=ini();
+
+function num(v,d){return new Intl.NumberFormat(LANG,{maximumFractionDigits:d||0}).format(v)}
+function cur(){return LANG==="en-CA"?"CAD":"USD"}
+function pre(){return LANG==="en-CA"?"CA$ ":"US$ "}
+function preco(brl){return pre()+num(Math.round(brl/CAMBIO[cur()]/100)*100)}
+function sqft(m2){return num(Math.round(m2*SQFT))}
+function fmt(s){
+  var ca=LANG==="en-CA";
+  s=s.replace(/\{p:(\d+)\}/g,function(_,v){return preco(+v)});
+  s=s.replace(/\{a:(\d+)-(\d+)\}/g,function(_,a,b){return sqft(+a)+"–"+sqft(+b)+" sq ft"+(ca?" ("+num(+a)+"–"+num(+b)+" m²)":"")});
+  s=s.replace(/\{a:(\d+)\}/g,function(_,a){return sqft(+a)+" sq ft"+(ca?" ("+num(+a)+" m²)":"")});
+  s=s.replace(/\{big:(\d+)\}/g,function(_,a){return num(a/4046.86,1)+" acres"+(ca?" ("+num(+a)+" m²)":"")});
+  s=s.replace(/\{ha:([\d.]+)\}/g,function(_,a){return num(a*2.47105,1)+" acres"+(ca?" ("+num(+a,1)+" ha)":"")});
+  s=s.replace(/\{km:([\d.]+)\}/g,function(_,a){return ca?num(+a,1)+" km":num(a*0.621371,1)+" miles"});
+  s=s.replace(/\{m:([\d.]+)\}/g,function(_,a){return ca?num(+a,1)+" m":num(a*3.28084,a<2?1:0)+" ft"});
+  s=s.replace(/\{d:(\d+)x(\d+)\}/g,function(_,a,b){var f=num(Math.round(a*3.28084))+" × "+num(Math.round(b*3.28084))+" ft";return ca?f+" ("+a+" × "+b+" m)":f});
+  s=s.replace("{cur}",ca?"Canadian dollars":"US dollars");
+  s=s.replace("{taxa}",(ca?"CA$ 1":"US$ 1")+" = R$ "+CAMBIO[cur()].toFixed(2)+(CAMBIO.data?", "+new Date(CAMBIO.data+"T12:00:00").toLocaleDateString(LANG,{month:"short",day:"numeric",year:"numeric"}):""));
+  return ca?CA(s):s;
+}
+var ouvintes=[];
+var PT_TITLE=null, PT_DESC=null;
+function aplica(){
+  var en=LANG!=="pt-BR";
+  document.documentElement.lang=LANG;
+  if(PT_TITLE===null)PT_TITLE=document.title;
+  document.title=en?fmt(EN.title):PT_TITLE;
+  document.querySelectorAll('[data-i18n]').forEach(function(e){
+    if(e._pt===undefined)e._pt=e.innerHTML;
+    e.innerHTML=en?fmt(EN[e.dataset.i18n]):e._pt;
+  });
+  [['data-i18n-alt','alt','i18nAlt'],['data-i18n-aria','aria-label','i18nAria'],['data-i18n-title','title','i18nTitle']].forEach(function(t){
+    document.querySelectorAll('['+t[0]+']').forEach(function(e){
+      var k='_pt_'+t[1]; if(e[k]===undefined)e[k]=e.getAttribute(t[1]);
+      e.setAttribute(t[1],en?fmt(EN[e.dataset[t[2]]]):e[k]);
+    });
+  });
+  document.querySelectorAll('[data-wa]').forEach(function(e){
+    if(e._pt_href===undefined)e._pt_href=e.getAttribute('href');
+    e.setAttribute('href',en?"https://wa.me/5573981113030?text="+encodeURIComponent(EN.wa[e.dataset.wa]):e._pt_href);
+  });
+  document.querySelectorAll('.lang-menu button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG)});
+  var u=document.querySelector('#lang-cur use'); if(u)u.setAttribute('href',{"pt-BR":"#fl-br","en-US":"#fl-us","en-CA":"#fl-ca"}[LANG]);
+  ouvintes.forEach(function(f){f()});
+}
+async function cambio(){
+  try{
+    var r=await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,CAD-BRL',{cache:'no-store'});
+    if(!r.ok)return; var j=await r.json();
+    var usd=parseFloat(j.USDBRL&&j.USDBRL.bid),cad=parseFloat(j.CADBRL&&j.CADBRL.bid);
+    if(usd>1&&cad>1){CAMBIO={USD:usd,CAD:cad,data:(j.USDBRL.create_date||"").slice(0,10)};ls.set('cambio',JSON.stringify(CAMBIO));if(LANG!=="pt-BR")aplica()}
+  }catch(e){}
+}
+window.BM={
+  map:function(){return LANG==="pt-BR"?MAP["pt-BR"]:MAP.en},
+  onLang:function(f){ouvintes.push(f)}
+};
+document.addEventListener('DOMContentLoaded',function(){
+  var box=document.getElementById('lang'),btn=document.getElementById('lang-cur');
+  function fecha(){box.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+  btn.addEventListener('click',function(e){e.stopPropagation();btn.setAttribute('aria-expanded',box.classList.toggle('open'))});
+  document.querySelectorAll('.lang-menu button').forEach(function(b){b.addEventListener('click',function(){LANG=b.dataset.lang;ls.set('lang',LANG);aplica();fecha()})});
+  document.addEventListener('click',function(e){if(!box.contains(e.target))fecha()});
+  document.addEventListener('keydown',function(e){if(e.key==="Escape")fecha()});
+  aplica(); cambio(); setInterval(cambio,30*60*1000);
+});
+})();
+</script>
+
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="fl-br" viewBox="0 0 28 20"><rect width="28" height="20" fill="#009c3b"/><path d="M14 2.4 25.6 10 14 17.6 2.4 10z" fill="#ffdf00"/><circle cx="14" cy="10" r="4.7" fill="#002776"/><path d="M9.5 9.1c3-1.1 6.4-.7 9 1" fill="none" stroke="#fff" stroke-width=".9"/></symbol>
+<symbol id="fl-us" viewBox="0 0 28 20"><rect width="28" height="20" fill="#b22234"/><path d="M0 2.31h28M0 5.38h28M0 8.46h28M0 11.54h28M0 14.62h28M0 17.69h28" stroke="#fff" stroke-width="1.54"/><rect width="12" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="1.8" r=".55"/><circle cx="5.3" cy="1.8" r=".55"/><circle cx="8.6" cy="1.8" r=".55"/><circle cx="3.65" cy="3.9" r=".55"/><circle cx="6.95" cy="3.9" r=".55"/><circle cx="10.25" cy="3.9" r=".55"/><circle cx="2" cy="6" r=".55"/><circle cx="5.3" cy="6" r=".55"/><circle cx="8.6" cy="6" r=".55"/><circle cx="3.65" cy="8.1" r=".55"/><circle cx="6.95" cy="8.1" r=".55"/><circle cx="10.25" cy="8.1" r=".55"/></g></symbol>
+<symbol id="fl-ca" viewBox="0 0 28 20"><rect width="28" height="20" fill="#fff"/><rect width="7" height="20" fill="#d52b1e"/><rect x="21" width="7" height="20" fill="#d52b1e"/><path fill="#d52b1e" d="M14 3.4l1.1 2.1 1.3-.7-.4 3.1 1.4-1.4.4.9 1.8-.4-.6 2 .8.4-2.8 2.3.4 1.1-2.9-.4v3.1h-1v-3.1l-2.9.4.4-1.1-2.8-2.3.8-.4-.6-2 1.8.4.4-.9 1.4 1.4-.4-3.1 1.3.7z"/></symbol>
+</svg>
 
 
 <div style="font-family: Jost, sans-serif; color: #fbebd5; background: linear-gradient(180deg,#1a559b 0%,#2f7fc9 55%,#8cc8ee 100%); overflow: hidden">
 
 <!-- FAIXA DE DESCONTO -->
-<a href="#mapa" style="display: block; background: #e8452c; color: #fff; text-decoration: none; text-align: center; padding: 11px 18px; font-size: 16px; font-weight: 600; letter-spacing: .03em; border-bottom: 2px solid #ffce5c">LANÇAMENTO: <span style="color: #ffce5c">10% DE DESCONTO</span> nos lotes do Boca do Mar · <span style="text-decoration: underline">busque seu lote</span></a>
+<a data-i18n="banner" href="#mapa" style="display: block; background: #e8452c; color: #fff; text-decoration: none; text-align: center; padding: 11px 18px; font-size: 16px; font-weight: 600; letter-spacing: .03em; border-bottom: 2px solid #ffce5c">LANÇAMENTO: <span style="color: #ffce5c">10% DE DESCONTO</span> nos lotes do Boca do Mar · <span style="text-decoration: underline">busque seu lote</span></a>
 
 <!-- TOPO -->
 <header style="position: relative; z-index: 2">
 <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 22px; padding-bottom: 22px; flex-wrap: wrap">
-<div style="display:flex;align-items:center;gap:16px"><a href="../" title="Voltar ao site de Eduardo Marinho" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;text-decoration:none;opacity:.9">← Eduardo Marinho</a><img src="img/logo-branco.png" alt="Boca do Mar Condomínio — Alcobaça, Bahia" style="height: 46px; width: auto"></div>
+<div style="display:flex;align-items:center;gap:16px"><a href="../" data-i18n-title="voltar" title="Voltar ao site de Eduardo Marinho" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;text-decoration:none;opacity:.9">← Eduardo Marinho</a><img src="img/logo-branco.png" data-i18n-alt="altLogo" alt="Boca do Mar Condomínio — Alcobaça, Bahia" style="height: 46px; width: auto"></div>
 <nav class="hide-m" style="display: flex; gap: 14px; font-size: 14px; font-weight: 500; flex-wrap: wrap">
-<a href="#empreendimento" style="text-decoration: none">O empreendimento</a>
-<a href="#lazer" style="text-decoration: none">Lazer</a>
-<a href="#implantacao" style="text-decoration: none">Implantação</a>
-<a href="#mapa" style="text-decoration: none">Mapa de lotes</a>
-<a href="#condicoes" style="text-decoration: none">Condições</a>
+<a data-i18n="nav1" href="#empreendimento" style="text-decoration: none">O empreendimento</a>
+<a data-i18n="nav2" href="#lazer" style="text-decoration: none">Lazer</a>
+<a data-i18n="nav3" href="#implantacao" style="text-decoration: none">Implantação</a>
+<a data-i18n="nav4" href="#mapa" style="text-decoration: none">Mapa de lotes</a>
+<a data-i18n="nav5" href="#condicoes" style="text-decoration: none">Condições</a>
 <a href="#alcobaca" style="text-decoration: none">Alcobaça</a>
 </nav>
-<a class="btn" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Quero%20saber%20mais%20sobre%20o%20Condom%C3%ADnio%20Boca%20do%20Mar." style="background: #ffce5c; color: #123f73; min-height: 46px; padding: 0 22px; font-size: 15px">Falar no WhatsApp</a>
+<div class="nav-right">
+<div class="lang" id="lang">
+<button type="button" class="lang-cur" id="lang-cur" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Idioma / Language"><svg class="flag"><use href="#fl-br"/></svg><span class="caret" aria-hidden="true">▾</span></button>
+<div class="lang-menu" id="lang-menu" role="group" aria-label="Idioma / Language">
+<button type="button" data-lang="pt-BR" lang="pt-BR" title="Português (Brasil)" aria-pressed="true"><svg class="flag" role="img" aria-label="Brasil"><use href="#fl-br"/></svg><span class="lbl">Português (Brasil)</span></button>
+<button type="button" data-lang="en-US" lang="en-US" title="English (United States)" aria-pressed="false"><svg class="flag" role="img" aria-label="United States"><use href="#fl-us"/></svg><span class="lbl">English (United States)</span></button>
+<button type="button" data-lang="en-CA" lang="en-CA" title="English (Canada)" aria-pressed="false"><svg class="flag" role="img" aria-label="Canada"><use href="#fl-ca"/></svg><span class="lbl">English (Canada)</span></button>
+</div>
+</div>
+<a data-i18n="hBtn" class="btn" data-wa="h" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Quero%20saber%20mais%20sobre%20o%20Condom%C3%ADnio%20Boca%20do%20Mar." style="background: #ffce5c; color: #123f73; min-height: 46px; padding: 0 22px; font-size: 15px">Falar no WhatsApp</a>
+</div>
 </div>
 </header>
 
 <!-- HERO -->
 <section style="position: relative; text-align: center; padding-top: clamp(40px,6vw,80px)">
 <div class="wrap" style="display: flex; flex-direction: column; align-items: center; gap: 22px">
-<p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .32em">CONDOMÍNIO DE LOTES · NOVA ALCOBAÇA · BAHIA</p>
+<p data-i18n="heroEyebrow" style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .32em">CONDOMÍNIO DE LOTES · NOVA ALCOBAÇA · BAHIA</p>
 <a href="#mapa" class="promo-hero" style="display: flex; align-items: center; gap: 14px 22px; padding: 16px 28px 16px 22px; border-radius: 26px; background: #e8452c; color: #fff; text-decoration: none; flex-wrap: wrap; justify-content: center; box-shadow: 0 14px 40px rgba(12,58,102,.45); border: 3px solid #ffce5c">
 <span class="chunk" style="font-size: clamp(48px,7vw,84px); line-height: .9; color: #ffce5c">10%</span>
 <span style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left">
-<span style="font-size: clamp(22px,2.6vw,32px); font-weight: 600; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em">de desconto<br>de lançamento</span>
-<span style="font-size: 15px; font-weight: 500; color: #ffe9e3">Lotes a partir de R$ 119.997 · entrada a partir de 10%</span>
+<span data-i18n="promoTxt" style="font-size: clamp(22px,2.6vw,32px); font-weight: 600; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em">de desconto<br>de lançamento</span>
+<span data-i18n="promoSub" style="font-size: 15px; font-weight: 500; color: #ffe9e3">Lotes a partir de R$ 119.997 · entrada a partir de 10%</span>
 </span>
-<span style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #fff; color: #c2361f; font-weight: 600; font-size: 15px">Busque seu lote →</span>
+<span data-i18n="promoBtn" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #fff; color: #c2361f; font-weight: 600; font-size: 15px">Busque seu lote →</span>
 </a>
-<h1 style="margin: 0; font-weight: 400; font-size: clamp(40px,6.4vw,88px); line-height: 1.02; text-transform: uppercase; letter-spacing: .02em; max-width: 1000px; text-wrap: balance">O <span class="chunk" style="color: #ffce5c">mar</span> aberto diante dos seus olhos</h1>
-<p style="margin: 0; font-size: clamp(17px,1.6vw,20px); line-height: 1.55; max-width: 620px; color: #eaf4fb">571 lotes residenciais de 240 a 1.183 m² na Avenida Atlântica, a 1,5 km do farol, com portaria, piscina praia, quadras e mais de 41 mil m² de área verde preservada. Empreendimento aprovado pela Prefeitura de Alcobaça.</p>
+<h1 data-i18n="h1" style="margin: 0; font-weight: 400; font-size: clamp(40px,6.4vw,88px); line-height: 1.02; text-transform: uppercase; letter-spacing: .02em; max-width: 1000px; text-wrap: balance">O <span class="chunk" style="color: #ffce5c">mar</span> aberto diante dos seus olhos</h1>
+<p data-i18n="heroP" style="margin: 0; font-size: clamp(17px,1.6vw,20px); line-height: 1.55; max-width: 620px; color: #eaf4fb">571 lotes residenciais de 240 a 1.183 m² na Avenida Atlântica, a 1,5 km do farol, com portaria, piscina praia, quadras e mais de 41 mil m² de área verde preservada. Empreendimento aprovado pela Prefeitura de Alcobaça.</p>
 <div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 6px">
-<a class="btn" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Quero%20receber%20valores%20e%20condi%C3%A7%C3%B5es%20do%20Boca%20do%20Mar." style="background: #ffce5c; color: #123f73">Quero valores e condições</a>
-<a class="btn" href="#mapa" style="border: 1.5px solid #fbebd5; color: #fbebd5">Busque seu lote aqui</a>
-<a class="btn hide-m" href="#implantacao" style="border: 1.5px solid #fbebd5; color: #fbebd5">Ver a implantação</a>
+<a data-i18n="btnValores" class="btn" data-wa="valores" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Quero%20receber%20valores%20e%20condi%C3%A7%C3%B5es%20do%20Boca%20do%20Mar." style="background: #ffce5c; color: #123f73">Quero valores e condições</a>
+<a data-i18n="btnBusque" class="btn" href="#mapa" style="border: 1.5px solid #fbebd5; color: #fbebd5">Busque seu lote aqui</a>
+<a data-i18n="btnImpl" class="btn hide-m" href="#implantacao" style="border: 1.5px solid #fbebd5; color: #fbebd5">Ver a implantação</a>
 </div>
 </div>
-<img src="img/portal.jpg" alt="Portal de entrada do Boca do Mar, de frente para a praia" style="width: 100%; height: clamp(300px,42vw,620px); object-fit: cover; object-position: center 40%; margin-top: clamp(-10px,-2vw,0px)">
+<img src="img/portal.jpg" data-i18n-alt="altPortal" alt="Portal de entrada do Boca do Mar, de frente para a praia" style="width: 100%; height: clamp(300px,42vw,620px); object-fit: cover; object-position: center 40%; margin-top: clamp(-10px,-2vw,0px)">
 </section>
 
 <!-- INTRO -->
 <section id="empreendimento" style="background: #fbebd5; color: #123f73; padding: clamp(56px,7vw,104px) 0">
 <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,420px), 1fr)); gap: clamp(32px,5vw,72px); align-items: center">
 <div style="display: flex; flex-direction: column; gap: 22px">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(30px,3.6vw,48px); line-height: 1.08; text-transform: uppercase; color: #2f7fc9">Onde o mar encontra o nascimento de uma nova forma <span class="chunk" style="color: #123f73">de viver a cidade</span></h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6">Há lugares que nos fazem sentir em casa antes mesmo de chegar. É nesse cenário, diante do mar da nova Alcobaça, que nasce o Boca do Mar.</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.6">Um empreendimento pensado para quem deseja viver — ou ter o seu refúgio — a poucos passos da areia, com segurança, natureza e a cidade por perto.</p>
+<h2 data-i18n="introH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,3.6vw,48px); line-height: 1.08; text-transform: uppercase; color: #2f7fc9">Onde o mar encontra o nascimento de uma nova forma <span class="chunk" style="color: #123f73">de viver a cidade</span></h2>
+<p data-i18n="introP1" style="margin: 0; font-size: 18px; line-height: 1.6">Há lugares que nos fazem sentir em casa antes mesmo de chegar. É nesse cenário, diante do mar da nova Alcobaça, que nasce o Boca do Mar.</p>
+<p data-i18n="introP2" style="margin: 0; font-size: 18px; line-height: 1.6">Um empreendimento pensado para quem deseja viver — ou ter o seu refúgio — a poucos passos da areia, com segurança, natureza e a cidade por perto.</p>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 8px">
-<div style="border-top: 2px solid #2f7fc9; padding-top: 12px"><div style="font-weight: 600; font-size: 22px">571</div><div style="font-size: 15px; line-height: 1.4">lotes residenciais em 19 quadras</div></div>
-<div style="border-top: 2px solid #2f7fc9; padding-top: 12px"><div style="font-weight: 600; font-size: 22px">41.757 m²</div><div style="font-size: 15px; line-height: 1.4">de área verde preservada</div></div>
-<div style="border-top: 2px solid #2f7fc9; padding-top: 12px"><div style="font-weight: 600; font-size: 22px">19 mil m²</div><div style="font-size: 15px; line-height: 1.4">de área de lazer</div></div>
+<div style="border-top: 2px solid #2f7fc9; padding-top: 12px"><div style="font-weight: 600; font-size: 22px">571</div><div data-i18n="st1" style="font-size: 15px; line-height: 1.4">lotes residenciais em 19 quadras</div></div>
+<div style="border-top: 2px solid #2f7fc9; padding-top: 12px"><div data-i18n="st2v" style="font-weight: 600; font-size: 22px">41.757 m²</div><div data-i18n="st2" style="font-size: 15px; line-height: 1.4">de área verde preservada</div></div>
+<div style="border-top: 2px solid #2f7fc9; padding-top: 12px"><div data-i18n="st3v" style="font-weight: 600; font-size: 22px">19 mil m²</div><div data-i18n="st3" style="font-size: 15px; line-height: 1.4">de área de lazer</div></div>
 </div>
 </div>
-<img src="img/aerea-cidade.jpg" alt="Vista aérea do Boca do Mar entre a praia e a cidade de Alcobaça" style="width: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; border-radius: 22px">
+<img src="img/aerea-cidade.jpg" data-i18n-alt="altAerea" alt="Vista aérea do Boca do Mar entre a praia e a cidade de Alcobaça" style="width: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; border-radius: 22px">
 </div>
 </section>
 
 <!-- FRENTE MAR -->
 <section style="padding: clamp(56px,7vw,104px) 0">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 36px">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(32px,4.4vw,60px); line-height: 1.02; text-transform: uppercase">O mar à frente.<br><span class="chunk" style="font-size: .92em">A vida por inteiro.</span></h2>
+<h2 data-i18n="frenteH2" style="margin: 0; font-weight: 400; font-size: clamp(32px,4.4vw,60px); line-height: 1.02; text-transform: uppercase">O mar à frente.<br><span class="chunk" style="font-size: .92em">A vida por inteiro.</span></h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,460px), 1fr)); gap: 20px">
-<img src="img/frente-mar.jpg" alt="Portal do condomínio visto da praia" style="width: 100%; aspect-ratio: 924 / 462; object-fit: cover; border-radius: 18px">
-<img src="img/aerea-areas.jpg" alt="Vista aérea das áreas de lazer com legendas" style="width: 100%; aspect-ratio: 924 / 462; object-fit: cover; border-radius: 18px">
+<img src="img/frente-mar.jpg" data-i18n-alt="altFrente" alt="Portal do condomínio visto da praia" style="width: 100%; aspect-ratio: 924 / 462; object-fit: cover; border-radius: 18px">
+<img src="img/aerea-areas.jpg" data-i18n-alt="altAreas" alt="Vista aérea das áreas de lazer com legendas" style="width: 100%; aspect-ratio: 924 / 462; object-fit: cover; border-radius: 18px">
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(251,235,213,.45); font-size: 16px; font-weight: 500">
-<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>Portaria</span>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg><span data-i18n="pill1">Portaria</span></span>
 
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(251,235,213,.45); font-size: 16px; font-weight: 500">
-<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>Piscina praia</span>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg><span data-i18n="pill2">Piscina praia</span></span>
 
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(251,235,213,.45); font-size: 16px; font-weight: 500">
-<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>Quadra poliesportiva</span>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg><span data-i18n="pill3">Quadra poliesportiva</span></span>
 
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(251,235,213,.45); font-size: 16px; font-weight: 500">
-<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>Quadras de pickleball</span>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg><span data-i18n="pill4">Quadras de pickleball</span></span>
 
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(251,235,213,.45); font-size: 16px; font-weight: 500">
-<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>Academia</span>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg><span data-i18n="pill5">Academia</span></span>
 
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(251,235,213,.45); font-size: 16px; font-weight: 500">
-<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>Quiosques</span>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg><span data-i18n="pill6">Quiosques</span></span>
 
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(251,235,213,.45); font-size: 16px; font-weight: 500">
-<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>Parque infantil</span>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg><span data-i18n="pill7">Parque infantil</span></span>
 
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(251,235,213,.45); font-size: 16px; font-weight: 500">
-<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>Memorial espaço multiúso</span>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg><span data-i18n="pill8">Memorial espaço multiúso</span></span>
 
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(251,235,213,.45); font-size: 16px; font-weight: 500">
-<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>Avenida de coqueiros</span>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg><span data-i18n="pill9">Avenida de coqueiros</span></span>
 
 </div>
 </div>
@@ -138,33 +358,33 @@ img{display:block}
 <section id="lazer" style="background: #123f73; padding: clamp(56px,7vw,104px) 0">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase; max-width: 760px">A vida segue o ritmo dos <span class="chunk" style="color: #ffce5c">melhores momentos</span></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 380px; color: #d7e6f4">Áreas de lazer pensadas para todas as idades, cercadas de coqueiros e jardins.</p>
+<h2 data-i18n="lazerH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase; max-width: 760px">A vida segue o ritmo dos <span class="chunk" style="color: #ffce5c">melhores momentos</span></h2>
+<p data-i18n="lazerP" style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 380px; color: #d7e6f4">Áreas de lazer pensadas para todas as idades, cercadas de coqueiros e jardins.</p>
 </div>
 <div style="position: relative; border-radius: 22px; overflow: hidden">
-<img src="img/piscina.jpg" alt="Piscina praia ao pôr do sol" style="width: 100%; aspect-ratio: 988 / 400; min-height: 260px; object-fit: cover">
-<span style="position: absolute; left: 20px; bottom: 18px; padding: 8px 16px; border-radius: 999px; background: #fbebd5; color: #123f73; font-weight: 600; font-size: 15px">Piscina praia</span>
+<img src="img/piscina.jpg" data-i18n-alt="altPiscina" alt="Piscina praia ao pôr do sol" style="width: 100%; aspect-ratio: 988 / 400; min-height: 260px; object-fit: cover">
+<span style="position: absolute; left: 20px; bottom: 18px; padding: 8px 16px; border-radius: 999px; background: #fbebd5; color: #123f73; font-weight: 600; font-size: 15px" data-i18n="pill2">Piscina praia</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,250px), 1fr)); gap: 18px">
 
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="img/quadra.jpg" alt="Quadra poliesportiva" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px">
-<figcaption style="font-size: 17px; font-weight: 500">Quadra poliesportiva</figcaption>
+<img src="img/quadra.jpg" data-i18n-alt="alt_pill3" alt="Quadra poliesportiva" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px">
+<figcaption data-i18n="pill3" style="font-size: 17px; font-weight: 500">Quadra poliesportiva</figcaption>
 </figure>
 
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="img/academia.jpg" alt="Academia" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px">
-<figcaption style="font-size: 17px; font-weight: 500">Academia</figcaption>
+<img src="img/academia.jpg" data-i18n-alt="alt_pill5" alt="Academia" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px">
+<figcaption data-i18n="pill5" style="font-size: 17px; font-weight: 500">Academia</figcaption>
 </figure>
 
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="img/pickleball.jpg" alt="Quadra de pickleball" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px">
-<figcaption style="font-size: 17px; font-weight: 500">Quadra de pickleball</figcaption>
+<img src="img/pickleball.jpg" data-i18n-alt="alt_fig3" alt="Quadra de pickleball" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px">
+<figcaption data-i18n="fig3" style="font-size: 17px; font-weight: 500">Quadra de pickleball</figcaption>
 </figure>
 
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="img/quiosque.jpg" alt="Quiosque" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px">
-<figcaption style="font-size: 17px; font-weight: 500">Quiosque</figcaption>
+<img src="img/quiosque.jpg" data-i18n-alt="alt_fig4" alt="Quiosque" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px">
+<figcaption data-i18n="fig4" style="font-size: 17px; font-weight: 500">Quiosque</figcaption>
 </figure>
 
 </div>
@@ -174,22 +394,22 @@ img{display:block}
 <!-- IMPLANTAÇÃO -->
 <section id="implantacao" style="background: #0c3a66; padding: clamp(56px,7vw,104px) 0">
 <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,440px), 1fr)); gap: clamp(32px,5vw,64px); align-items: center">
-<img src="img/masterplan.jpg" alt="Implantação do Boca do Mar com as quadras de lotes até a praia" style="width: 100%; aspect-ratio: 1080 / 1000; object-fit: cover; border-radius: 22px">
+<img src="img/masterplan.jpg" data-i18n-alt="altMaster" alt="Implantação do Boca do Mar com as quadras de lotes até a praia" style="width: 100%; aspect-ratio: 1080 / 1000; object-fit: cover; border-radius: 22px">
 <div style="display: flex; flex-direction: column; gap: 22px">
-<p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .28em; color: #8cc8ee">IMPLANTAÇÃO</p>
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(30px,3.8vw,52px); line-height: 1.04; text-transform: uppercase">O <span class="chunk" style="color: #3fe0d0">mar</span> se apresenta inteiro e puro.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #d7e6f4">O loteamento se abre em leque a partir da praia, com uma avenida central arborizada de coqueiros, rotatórias ajardinadas e as áreas de lazer reunidas logo na entrada.</p>
+<p data-i18n="implEyebrow" style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .28em; color: #8cc8ee">IMPLANTAÇÃO</p>
+<h2 data-i18n="implH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,3.8vw,52px); line-height: 1.04; text-transform: uppercase">O <span class="chunk" style="color: #3fe0d0">mar</span> se apresenta inteiro e puro.</h2>
+<p data-i18n="implP" style="margin: 0; font-size: 18px; line-height: 1.6; color: #d7e6f4">O loteamento se abre em leque a partir da praia, com uma avenida central arborizada de coqueiros, rotatórias ajardinadas e as áreas de lazer reunidas logo na entrada.</p>
 <div style="display: flex; flex-direction: column; gap: 0; border-top: 1px solid rgba(251,235,213,.25)">
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span>Localização</span><span style="font-weight: 600; text-align: right">Av. Atlântica · Nova Alcobaça</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span>Área total</span><span style="font-weight: 600; text-align: right">27,6 hectares</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span>Lotes</span><span style="font-weight: 600; text-align: right">571 residenciais · 240 a 1.183 m²</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span>Aprovação</span><span style="font-weight: 600; text-align: right">Decreto Municipal nº 1.141/2026</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span>Realização</span><span style="font-weight: 600; text-align: right">Pajé Empreendimentos</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span>Valores</span><span style="font-weight: 600; text-align: right">A partir de R$ 119.997 (tabela)</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span>Lançamento</span><span style="font-weight: 600; text-align: right; color: #ffce5c">10% de desconto</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span>Pagamento</span><span style="font-weight: 600; text-align: right">Entrada a partir de 10%</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span data-i18n="r_r1">Localização</span><span style="font-weight: 600; text-align: right">Av. Atlântica · Nova Alcobaça</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span data-i18n="r_r2">Área total</span><span data-i18n="v2" style="font-weight: 600; text-align: right">27,6 hectares</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span data-i18n="r_r3">Lotes</span><span data-i18n="v3" style="font-weight: 600; text-align: right">571 residenciais · 240 a 1.183 m²</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span data-i18n="r_r4">Aprovação</span><span data-i18n="v4" style="font-weight: 600; text-align: right">Decreto Municipal nº 1.141/2026</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span data-i18n="r_r5">Realização</span><span style="font-weight: 600; text-align: right">Pajé Empreendimentos</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span data-i18n="r_r6">Valores</span><span data-i18n="v6" style="font-weight: 600; text-align: right">A partir de R$ 119.997 (tabela)</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span data-i18n="r_r7">Lançamento</span><span data-i18n="v7" style="font-weight: 600; text-align: right; color: #ffce5c">10% de desconto</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(251,235,213,.25); font-size: 17px"><span data-i18n="r_r8">Pagamento</span><span data-i18n="v8" style="font-weight: 600; text-align: right">Entrada a partir de 10%</span></div>
 </div>
-<a class="btn" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Quero%20ver%20os%20lotes%20dispon%C3%ADveis%20no%20Boca%20do%20Mar." style="background: #ffce5c; color: #123f73; align-self: flex-start">Ver lotes disponíveis</a>
+<a data-i18n="btnDisp" class="btn" data-wa="lotes" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Quero%20ver%20os%20lotes%20dispon%C3%ADveis%20no%20Boca%20do%20Mar." style="background: #ffce5c; color: #123f73; align-self: flex-start">Ver lotes disponíveis</a>
 </div>
 </div>
 </section>
@@ -198,50 +418,50 @@ img{display:block}
 <section id="condicoes" style="background: #fbebd5; color: #123f73; padding: clamp(56px,7vw,104px) 0">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase; max-width: 760px">Condições especiais <span class="chunk" style="color: #2f7fc9">de lançamento</span></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 400px">Lotes a partir de <strong style="white-space: nowrap">R$ 119.997</strong> (tabela). Escolha a forma de pagamento que cabe no seu planejamento.</p>
+<h2 data-i18n="condH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase; max-width: 760px">Condições especiais <span class="chunk" style="color: #2f7fc9">de lançamento</span></h2>
+<p data-i18n="condP" style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 400px">Lotes a partir de <strong style="white-space: nowrap">R$ 119.997</strong> (tabela). Escolha a forma de pagamento que cabe no seu planejamento.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; background: #e8452c; color: #fff; border-radius: 22px; padding: 22px clamp(20px,3vw,34px)">
 <div class="chunk" style="font-size: clamp(44px,6vw,72px); line-height: .9">10%</div>
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
-<div style="font-size: clamp(20px,2vw,26px); font-weight: 600; text-transform: uppercase; letter-spacing: .03em">de desconto de lançamento</div>
-<div style="font-size: 16px; line-height: 1.5; color: #ffe9e3">Sobre o valor de tabela do lote. Escolha seu lote no mapa e peça o valor ao Eduardo.</div>
+<div data-i18n="condFaixa" style="font-size: clamp(20px,2vw,26px); font-weight: 600; text-transform: uppercase; letter-spacing: .03em">de desconto de lançamento</div>
+<div data-i18n="condFaixaP" style="font-size: 16px; line-height: 1.5; color: #ffe9e3">Sobre o valor de tabela do lote. Escolha seu lote no mapa e peça o valor ao Eduardo.</div>
 </div>
-<a class="btn" href="#mapa" style="background: #fff; color: #c2361f">Ver preços no mapa</a>
+<a data-i18n="condBtn" class="btn" href="#mapa" style="background: #fff; color: #c2361f">Ver preços no mapa</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,240px), 1fr)); gap: 16px">
 
 <div style="background: #ffffff; border: 2px solid #2f7fc9; border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 15px; font-weight: 600; color: #2f7fc9">Entrada</div>
+<div data-i18n="entrada" style="font-size: 15px; font-weight: 600; color: #2f7fc9">Entrada</div>
 <div class="chunk" style="font-size: 44px; line-height: 1; color: #123f73">10%</div>
-<div style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 84x fixas</div>
-<div style="font-size: 15px; font-weight: 600; color: #0a7a4f">1% de juros ao mês</div>
+<div data-i18n="c84" style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 84x fixas</div>
+<div data-i18n="cJuros" style="font-size: 15px; font-weight: 600; color: #0a7a4f">1% de juros ao mês</div>
 </div>
 
 <div style="background: #ffffff; border: 2px solid #2f7fc9; border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 15px; font-weight: 600; color: #2f7fc9">Entrada</div>
+<div data-i18n="entrada" style="font-size: 15px; font-weight: 600; color: #2f7fc9">Entrada</div>
 <div class="chunk" style="font-size: 44px; line-height: 1; color: #123f73">20%</div>
-<div style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 12x</div>
-<div style="font-size: 15px; font-weight: 600; color: #0a7a4f">Sem juros</div>
+<div data-i18n="c12" style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 12x</div>
+<div data-i18n="semJuros" style="font-size: 15px; font-weight: 600; color: #0a7a4f">Sem juros</div>
 </div>
 
 <div style="background: #ffffff; border: 2px solid #2f7fc9; border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 15px; font-weight: 600; color: #2f7fc9">Entrada</div>
+<div data-i18n="entrada" style="font-size: 15px; font-weight: 600; color: #2f7fc9">Entrada</div>
 <div class="chunk" style="font-size: 44px; line-height: 1; color: #123f73">30%</div>
-<div style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 18x</div>
-<div style="font-size: 15px; font-weight: 600; color: #0a7a4f">Sem juros</div>
+<div data-i18n="c18" style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 18x</div>
+<div data-i18n="semJuros" style="font-size: 15px; font-weight: 600; color: #0a7a4f">Sem juros</div>
 </div>
 
 <div style="background: #ffffff; border: 2px solid #2f7fc9; border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 15px; font-weight: 600; color: #2f7fc9">Entrada</div>
+<div data-i18n="entrada" style="font-size: 15px; font-weight: 600; color: #2f7fc9">Entrada</div>
 <div class="chunk" style="font-size: 44px; line-height: 1; color: #123f73">40%</div>
-<div style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 24x</div>
-<div style="font-size: 15px; font-weight: 600; color: #0a7a4f">Sem juros</div>
+<div data-i18n="c24" style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 24x</div>
+<div data-i18n="semJuros" style="font-size: 15px; font-weight: 600; color: #0a7a4f">Sem juros</div>
 </div>
 
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3d5f82">Desconto de lançamento de 10% sobre o valor de tabela. Valores finais conforme tabela e contrato da incorporadora.</p>
-<a class="btn" href="#mapa" style="background: #123f73; color: #fbebd5; align-self: flex-start">Busque seu lote no mapa</a>
+<p data-i18n="condNota" style="margin: 0; font-size: 14px; line-height: 1.5; color: #3d5f82">Desconto de lançamento de 10% sobre o valor de tabela. Valores finais conforme tabela e contrato da incorporadora.</p>
+<a data-i18n="condBtn2" class="btn" href="#mapa" style="background: #123f73; color: #fbebd5; align-self: flex-start">Busque seu lote no mapa</a>
 </div>
 </section>
 
@@ -266,44 +486,44 @@ img{display:block}
 <div class="wrap" style="display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .28em; color: #d7e6f4">MAPA DE LOTES</p>
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase; max-width: 760px">Escolha seu lote e <span class="chunk" style="color: #ffce5c">receba o preço</span></h2>
+<p data-i18n="mapaEyebrow" style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .28em; color: #d7e6f4">MAPA DE LOTES</p>
+<h2 data-i18n="mapaH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase; max-width: 760px">Escolha seu lote e <span class="chunk" style="color: #ffce5c">receba o preço</span></h2>
 </div>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 420px; color: #eaf4fb">Use os botões + e − (ou o dedo) para aproximar o mapa. Ao escolher um lote, é só tocar no botão para receber do Eduardo o valor com desconto e as condições de pagamento no WhatsApp.</p>
+<p data-i18n="mapaP" style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 420px; color: #eaf4fb">Use os botões + e − (ou o dedo) para aproximar o mapa. Ao escolher um lote, é só tocar no botão para receber do Eduardo o valor com desconto e as condições de pagamento no WhatsApp.</p>
 </div>
 
 <div role="note" style="display: flex; gap: 16px; align-items: flex-start; background: #ffce5c; color: #123f73; border-radius: 18px; padding: 18px 22px">
 <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 2px" fill="none" stroke="#123f73" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
 <div style="display: flex; flex-direction: column; gap: 4px">
-<strong style="font-size: 18px">Este mapa não mostra a disponibilidade em tempo real.</strong>
-<span style="font-size: 16px; line-height: 1.5">Ele serve para você conhecer os lotes e te ajudar na escolha do melhor investimento. Antes de fechar negócio, confirme com o Eduardo se o lote escolhido ainda está disponível. Tabela de valores de 11/12/2026.</span>
+<strong data-i18n="avisoT" style="font-size: 18px">Este mapa não mostra a disponibilidade em tempo real.</strong>
+<span data-i18n="avisoP" style="font-size: 16px; line-height: 1.5">Ele serve para você conhecer os lotes e te ajudar na escolha do melhor investimento. Antes de fechar negócio, confirme com o Eduardo se o lote escolhido ainda está disponível. Tabela de valores de 11/12/2026.</span>
 </div>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-<label for="mapaQ" style="font-size: 16px; font-weight: 500">Busque seu lote aqui:</label>
+<label data-i18n="mapaLabel" for="mapaQ" style="font-size: 16px; font-weight: 500">Busque seu lote aqui:</label>
 <select id="mapaQ" aria-label="Quadra"><option value="">Quadra</option></select>
 <select id="mapaN" aria-label="Lote" disabled><option value="">Lote</option></select>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px">
-<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #4fd65a; border: 2px solid #fff"></span>Na tabela de vendas</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #8d969e; border: 2px solid #fff"></span>Fora da tabela (vendido ou reservado)</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #4fd65a; border: 2px solid #fff"></span><span data-i18n="legOk">Na tabela de vendas</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #8d969e; border: 2px solid #fff"></span><span data-i18n="legNo">Fora da tabela (vendido ou reservado)</span></span>
 </div>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px), 1fr)); gap: 20px; align-items: start">
 <div style="grid-column: span 2; min-width: 0; position: relative" class="mapa-col">
 <div class="mapa-box" id="mapaBox">
-<svg id="mapaSvg" viewBox="0 0 3500 2475" preserveAspectRatio="xMidYMid meet" aria-label="Mapa de lotes do Boca do Mar">
+<svg id="mapaSvg" viewBox="0 0 3500 2475" preserveAspectRatio="xMidYMid meet" data-i18n-aria="ariaMapa" aria-label="Mapa de lotes do Boca do Mar">
 <image href="img/mapa-lotes.jpg" x="0" y="0" width="3500" height="2475"></image>
 <g id="mapaLots"></g>
 </svg>
 </div>
 <div style="position: absolute; right: 14px; top: 14px; display: flex; flex-direction: column; gap: 8px">
-<button type="button" class="zbtn" id="zIn" aria-label="Aproximar">+</button>
-<button type="button" class="zbtn" id="zOut" aria-label="Afastar">−</button>
-<button type="button" class="zbtn" id="zFit" aria-label="Ver o mapa inteiro" style="font-size: 18px">⤢</button>
+<button type="button" class="zbtn" id="zIn" data-i18n-aria="ariaZin" aria-label="Aproximar">+</button>
+<button type="button" class="zbtn" id="zOut" data-i18n-aria="ariaZout" aria-label="Afastar">−</button>
+<button type="button" class="zbtn" id="zFit" data-i18n-aria="ariaZfit" aria-label="Ver o mapa inteiro" style="font-size: 18px">⤢</button>
 </div>
 </div>
 
@@ -329,16 +549,21 @@ img{display:block}
     c.setAttribute('cx',l[2]);c.setAttribute('cy',l[3]);c.setAttribute('r',R);
     c.setAttribute('class','lt '+(l[4]?'ok':'no'));c.setAttribute('data-i',i);
     var t=document.createElementNS(NS,'title');
-    t.textContent='Quadra '+l[0]+' · Lote '+pad(l[1])+(l[4]?' — disponível na tabela':' — fora da tabela');
     c.appendChild(t);g.appendChild(c);els.push(c);
   });
+  function M(){return BM.map()}
+  function titulos(){LOTS.forEach(function(l,i){els[i].firstChild.textContent=M().quadra+' '+l[0]+' · '+M().lote+' '+pad(l[1])+(l[4]?M().disp:M().fora)})}
   // busca
   var quadras=[];LOTS.forEach(function(l){if(quadras.indexOf(l[0])<0)quadras.push(l[0])});
-  quadras.sort().forEach(function(q){var o=document.createElement('option');o.value=q;o.textContent='Quadra '+q;selQ.appendChild(o)});
-  selQ.addEventListener('change',function(){
-    selN.innerHTML='<option value="">Lote</option>';selN.disabled=!selQ.value;
-    LOTS.forEach(function(l,i){if(l[0]===selQ.value){var o=document.createElement('option');o.value=i;o.textContent='Lote '+pad(l[1])+(l[4]?'':' (fora da tabela)');selN.appendChild(o)}});
-  });
+  quadras.sort();
+  function opcoesQ(){var v=selQ.value;selQ.innerHTML='';var o0=document.createElement('option');o0.value='';o0.textContent=M().quadra;selQ.appendChild(o0);
+    quadras.forEach(function(q){var o=document.createElement('option');o.value=q;o.textContent=M().quadra+' '+q;selQ.appendChild(o)});selQ.value=v}
+  function opcoesN(){var v=selN.value;
+    selN.innerHTML='';var o0=document.createElement('option');o0.value='';o0.textContent=M().lote;selN.appendChild(o0);selN.disabled=!selQ.value;
+    LOTS.forEach(function(l,i){if(l[0]===selQ.value){var o=document.createElement('option');o.value=i;o.textContent=M().lote+' '+pad(l[1])+(l[4]?'':M().foraOpt);selN.appendChild(o)}});
+    return v}
+  selQ.addEventListener('change',function(){opcoesN()});
+  selQ.setAttribute('aria-label',M().quadra);selN.setAttribute('aria-label',M().lote);
   selN.addEventListener('change',function(){if(selN.value!==''){escolher(+selN.value);focar(+selN.value)}});
   // zoom e arrasto
   var vb={x:0,y:0,w:W,h:H};
@@ -388,28 +613,31 @@ img{display:block}
   }
   box.addEventListener('pointerup',fim);box.addEventListener('pointercancel',fim);
   // painel
-  function escolher(i){
+  function inicial(){info.innerHTML='<div style="font-size:15px;font-weight:600;color:#2f7fc9">'+M().sel+'</div><p style="margin:0;font-size:18px;line-height:1.5">'+M().inicial+'</p>'}
+  function idioma(){titulos();opcoesQ();var v=opcoesN();selN.value=v;selQ.setAttribute('aria-label',M().quadra);selN.setAttribute('aria-label',M().lote);if(cur>=0)escolher(cur,false);else inicial()}
+  BM.onLang(idioma);idioma();
+  function escolher(i,rolar){
     if(cur>=0){els[cur].classList.remove('sel');els[cur].setAttribute('r',R)}cur=i;els[i].classList.add('sel');els[i].setAttribute('r',R*1.9);g.appendChild(els[i]);
-    var l=LOTS[i],nome='Quadra '+l[0]+' · Lote '+pad(l[1]);
+    var l=LOTS[i],m=M(),nome=m.quadra+' '+l[0]+' · '+m.lote+' '+pad(l[1]);
     selQ.value=l[0];selQ.dispatchEvent(new Event('change'));selN.value=i;
     var zap='https://wa.me/5573981113030?text=';
     if(l[4]){
-      var msg='Olá, Eduardo Marinho! 👋\nGostei do lote '+pad(l[1])+' da quadra '+l[0]+' no Condomínio Boca do Mar e quero receber o valor com o desconto de lançamento e a simulação das condições de pagamento.';
-      info.innerHTML='<div style="font-size:15px;font-weight:600;color:#2f7fc9">Lote selecionado</div>'+
+      var msg=m.msg1(l[0],pad(l[1]));
+      info.innerHTML='<div style="font-size:15px;font-weight:600;color:#2f7fc9">'+m.sel+'</div>'+
         '<div style="font-size:26px;font-weight:600;line-height:1.1">'+nome+'</div>'+
-        '<div style="display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500"><span style="width:12px;height:12px;border-radius:50%;background:#4fd65a"></span>Na tabela de vendas</div>'+
-        '<div style="display:flex;flex-direction:column;gap:6px;background:#e8452c;color:#fff;border-radius:16px;padding:14px 16px"><span style="font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em">10% de desconto de lançamento</span><span style="font-size:16px;line-height:1.45">Receba o valor deste lote e a simulação de pagamento direto no seu WhatsApp.</span></div>'+
-        '<a class="btn" href="'+zap+encodeURIComponent(msg)+'" target="_blank" rel="noopener" style="background:#1fa855;color:#fff;margin-top:6px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>Quero simular este lote</a>'+
-        '<span style="font-size:13px;line-height:1.45;color:#3d5f82">Disponibilidade não é atualizada em tempo real. Confirme com o Eduardo.</span>';
+        '<div style="display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500"><span style="width:12px;height:12px;border-radius:50%;background:#4fd65a"></span>'+m.naTabela+'</div>'+
+        '<div style="display:flex;flex-direction:column;gap:6px;background:#e8452c;color:#fff;border-radius:16px;padding:14px 16px"><span style="font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em">'+m.desc+'</span><span style="font-size:16px;line-height:1.45">'+m.descP+'</span></div>'+
+        '<a class="btn" href="'+zap+encodeURIComponent(msg)+'" target="_blank" rel="noopener" style="background:#1fa855;color:#fff;margin-top:6px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>'+m.simular+'</a>'+
+        '<span style="font-size:13px;line-height:1.45;color:#3d5f82">'+m.aviso1+'</span>';
     }else{
-      var msg2='Olá, Eduardo! Vi no mapa do Boca do Mar o lote '+pad(l[1])+' da quadra '+l[0]+'. Tem algum lote parecido disponível?';
-      info.innerHTML='<div style="font-size:15px;font-weight:600;color:#2f7fc9">Lote selecionado</div>'+
+      var msg2=m.msg2(l[0],pad(l[1]));
+      info.innerHTML='<div style="font-size:15px;font-weight:600;color:#2f7fc9">'+m.sel+'</div>'+
         '<div style="font-size:26px;font-weight:600;line-height:1.1">'+nome+'</div>'+
-        '<p style="margin:0;font-size:17px;line-height:1.55">Este lote não aparece na tabela de vendas atual — pode já estar vendido ou reservado.</p>'+
-        '<a class="btn" href="'+zap+encodeURIComponent(msg2)+'" target="_blank" rel="noopener" style="background:#123f73;color:#fbebd5">Pedir opções parecidas</a>'+
-        '<span style="font-size:13px;line-height:1.45;color:#3d5f82">Disponibilidade não é atualizada em tempo real.</span>';
+        '<p style="margin:0;font-size:17px;line-height:1.55">'+m.naoTabela+'</p>'+
+        '<a class="btn" href="'+zap+encodeURIComponent(msg2)+'" target="_blank" rel="noopener" style="background:#123f73;color:#fbebd5">'+m.parecidas+'</a>'+
+        '<span style="font-size:13px;line-height:1.45;color:#3d5f82">'+m.aviso2+'</span>';
     }
-    if(window.innerWidth<=760){var top=info.getBoundingClientRect().top;if(top>window.innerHeight*0.8)info.scrollIntoView({behavior:'smooth',block:'nearest'})}
+    if(rolar!==false&&window.innerWidth<=760){var top=info.getBoundingClientRect().top;if(top>window.innerHeight*0.8)info.scrollIntoView({behavior:'smooth',block:'nearest'})}
   }
   ajustar();var lw=box.getBoundingClientRect().width;window.addEventListener('resize',function(){var r=box.getBoundingClientRect();if(!r.width||!r.height)return;var cx=vb.x+vb.w/2,cy=vb.y+vb.h/2,full=vb.w>=W*0.99;if(full){ajustar()}else{vb.h=vb.w*r.height/r.width;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;limitar()}lw=r.width});
 })();
@@ -418,76 +646,76 @@ img{display:block}
 <!-- LOTES -->
 <section id="lotes" style="padding: clamp(56px,7vw,104px) 0">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase">Escolha o <span class="chunk" style="color: #ffce5c">seu lote</span></h2>
+<h2 data-i18n="lotesH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase">Escolha o <span class="chunk" style="color: #ffce5c">seu lote</span></h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,250px), 1fr)); gap: 16px">
 
 <div style="background: #fbebd5; color: #123f73; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 15px; font-weight: 600; color: #2f7fc9">Quadras A e B</div>
-<div style="font-size: 28px; font-weight: 600; line-height: 1.1">660 a 1.183 m²</div>
-<div style="font-size: 16px; line-height: 1.45">Os maiores lotes do condomínio, a maioria com 750 m² (15 × 50 m).</div>
+<div data-i18n="q1" style="font-size: 15px; font-weight: 600; color: #2f7fc9">Quadras A e B</div>
+<div data-i18n="q1v" style="font-size: 28px; font-weight: 600; line-height: 1.1">660 a 1.183 m²</div>
+<div data-i18n="q1p" style="font-size: 16px; line-height: 1.45">Os maiores lotes do condomínio, a maioria com 750 m² (15 × 50 m).</div>
 </div>
 
 <div style="background: #fbebd5; color: #123f73; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 15px; font-weight: 600; color: #2f7fc9">Quadras C e D</div>
-<div style="font-size: 28px; font-weight: 600; line-height: 1.1">275 a 590 m²</div>
-<div style="font-size: 16px; line-height: 1.45">Lotes em leque, com frentes e fundos variados.</div>
+<div data-i18n="q2" style="font-size: 15px; font-weight: 600; color: #2f7fc9">Quadras C e D</div>
+<div data-i18n="q2v" style="font-size: 28px; font-weight: 600; line-height: 1.1">275 a 590 m²</div>
+<div data-i18n="q2p" style="font-size: 16px; line-height: 1.45">Lotes em leque, com frentes e fundos variados.</div>
 </div>
 
 <div style="background: #fbebd5; color: #123f73; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 15px; font-weight: 600; color: #2f7fc9">Quadras E, F, G e H</div>
-<div style="font-size: 28px; font-weight: 600; line-height: 1.1">≈ 300 m²</div>
-<div style="font-size: 16px; line-height: 1.45">Formato 12 × 25 m, ideal para casa com quintal.</div>
+<div data-i18n="q3" style="font-size: 15px; font-weight: 600; color: #2f7fc9">Quadras E, F, G e H</div>
+<div data-i18n="q3v" style="font-size: 28px; font-weight: 600; line-height: 1.1">≈ 300 m²</div>
+<div data-i18n="q3p" style="font-size: 16px; line-height: 1.45">Formato 12 × 25 m, ideal para casa com quintal.</div>
 </div>
 
 <div style="background: #fbebd5; color: #123f73; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 15px; font-weight: 600; color: #2f7fc9">Quadras I a S</div>
-<div style="font-size: 28px; font-weight: 600; line-height: 1.1">≈ 240 m²</div>
-<div style="font-size: 16px; line-height: 1.45">Formato 12 × 20 m, a porta de entrada para o seu lugar no litoral.</div>
+<div data-i18n="q4" style="font-size: 15px; font-weight: 600; color: #2f7fc9">Quadras I a S</div>
+<div data-i18n="q4v" style="font-size: 28px; font-weight: 600; line-height: 1.1">≈ 240 m²</div>
+<div data-i18n="q4p" style="font-size: 16px; line-height: 1.45">Formato 12 × 20 m, a porta de entrada para o seu lugar no litoral.</div>
 </div>
 
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 12px">
-<h3 style="margin: 0; font-weight: 500; font-size: 24px">Bom saber antes de construir</h3>
+<h3 data-i18n="bomH3" style="margin: 0; font-weight: 500; font-size: 24px">Bom saber antes de construir</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,300px), 1fr)); gap: 12px 28px">
 
 <div style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.5; padding: 10px 0; border-bottom: 1px solid rgba(251,235,213,.3)">
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 5px"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>
-<span>Uso residencial unifamiliar</span>
+<span data-i18n="b1">Uso residencial unifamiliar</span>
 </div>
 
 <div style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.5; padding: 10px 0; border-bottom: 1px solid rgba(251,235,213,.3)">
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 5px"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>
-<span>Casas de até 2 pavimentos</span>
+<span data-i18n="b2">Casas de até 2 pavimentos</span>
 </div>
 
 <div style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.5; padding: 10px 0; border-bottom: 1px solid rgba(251,235,213,.3)">
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 5px"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>
-<span>Ocupação máxima de 70% do lote</span>
+<span data-i18n="b3">Ocupação máxima de 70% do lote</span>
 </div>
 
 <div style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.5; padding: 10px 0; border-bottom: 1px solid rgba(251,235,213,.3)">
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 5px"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>
-<span>Recuo frontal de 3 metros</span>
+<span data-i18n="b4">Recuo frontal de 3 metros</span>
 </div>
 
 <div style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.5; padding: 10px 0; border-bottom: 1px solid rgba(251,235,213,.3)">
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 5px"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>
-<span>Fachada aberta ou muro frontal de até 1,5 m</span>
+<span data-i18n="b5">Fachada aberta ou muro frontal de até 1,5 m</span>
 </div>
 
 <div style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.5; padding: 10px 0; border-bottom: 1px solid rgba(251,235,213,.3)">
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 5px"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>
-<span>Aluguel por temporada permitido, com cadastro do hóspede</span>
+<span data-i18n="b6">Aluguel por temporada permitido, com cadastro do hóspede</span>
 </div>
 
 <div style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.5; padding: 10px 0; border-bottom: 1px solid rgba(251,235,213,.3)">
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 5px"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>
-<span>Portaria 24 horas e monitoramento por vídeo</span>
+<span data-i18n="b7">Portaria 24 horas e monitoramento por vídeo</span>
 </div>
 
 <div style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.5; padding: 10px 0; border-bottom: 1px solid rgba(251,235,213,.3)">
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 5px"><path d="M12 2c2 4 6 6 10 10-4 4-8 6-10 10-2-4-6-6-10-10 4-4 8-6 10-10z" fill="#ffce5c"></path></svg>
-<span>Calçada obrigatória em todas as construções</span>
+<span data-i18n="b8">Calçada obrigatória em todas as construções</span>
 </div>
 
 </div>
@@ -499,39 +727,39 @@ img{display:block}
 <section style="background: #123f73; padding: clamp(56px,7vw,104px) 0">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase; max-width: 760px">Ruas que contam a <span class="chunk" style="color: #ffce5c">história do mar</span></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 420px; color: #d7e6f4">Cada rua do Boca do Mar homenageia pescadores, peixes e personagens de Alcobaça. Seu endereço já nasce com história.</p>
+<h2 data-i18n="ruasH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase; max-width: 760px">Ruas que contam a <span class="chunk" style="color: #ffce5c">história do mar</span></h2>
+<p data-i18n="ruasP" style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 420px; color: #d7e6f4">Cada rua do Boca do Mar homenageia pescadores, peixes e personagens de Alcobaça. Seu endereço já nasce com história.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,260px), 1fr)); gap: 16px">
 
 <div style="border: 1px solid rgba(251,235,213,.35); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 19px; font-weight: 600; color: #ffce5c">Rua Maria Joana</div>
-<div style="font-size: 16px; line-height: 1.5; color: #e4eef8">Homenagem à lendária pescadora de Alcobaça e à força das mulheres do mar.</div>
+<div data-i18n="rua1" style="font-size: 16px; line-height: 1.5; color: #e4eef8">Homenagem à lendária pescadora de Alcobaça e à força das mulheres do mar.</div>
 </div>
 
 <div style="border: 1px solid rgba(251,235,213,.35); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 19px; font-weight: 600; color: #ffce5c">Rua Pedro do Estaleiro</div>
-<div style="font-size: 16px; line-height: 1.5; color: #e4eef8">O pescador e carpinteiro que transformou o ofício em marina.</div>
+<div data-i18n="rua2" style="font-size: 16px; line-height: 1.5; color: #e4eef8">O pescador e carpinteiro que transformou o ofício em marina.</div>
 </div>
 
 <div style="border: 1px solid rgba(251,235,213,.35); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 19px; font-weight: 600; color: #ffce5c">Rua João de Boa</div>
-<div style="font-size: 16px; line-height: 1.5; color: #e4eef8">A serenidade de viver no ritmo das marés.</div>
+<div data-i18n="rua3" style="font-size: 16px; line-height: 1.5; color: #e4eef8">A serenidade de viver no ritmo das marés.</div>
 </div>
 
 <div style="border: 1px solid rgba(251,235,213,.35); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 19px; font-weight: 600; color: #ffce5c">Rua Beijupirá</div>
-<div style="font-size: 16px; line-height: 1.5; color: #e4eef8">Inspirada no peixe das águas tropicais e na riqueza marinha da região.</div>
+<div data-i18n="rua4" style="font-size: 16px; line-height: 1.5; color: #e4eef8">Inspirada no peixe das águas tropicais e na riqueza marinha da região.</div>
 </div>
 
 <div style="border: 1px solid rgba(251,235,213,.35); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 19px; font-weight: 600; color: #ffce5c">Rua Verão 073</div>
-<div style="font-size: 16px; line-height: 1.5; color: #e4eef8">Música, encontros e liberdade, onde o mar beija a cidade.</div>
+<div data-i18n="rua5" style="font-size: 16px; line-height: 1.5; color: #e4eef8">Música, encontros e liberdade, onde o mar beija a cidade.</div>
 </div>
 
 <div style="border: 1px solid rgba(251,235,213,.35); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 19px; font-weight: 600; color: #ffce5c">Av. Ricardo Lorena</div>
-<div style="font-size: 16px; line-height: 1.5; color: #e4eef8">A avenida principal, batizada por um casal apaixonado pelo mar do 073.</div>
+<div data-i18n="rua6" style="font-size: 16px; line-height: 1.5; color: #e4eef8">A avenida principal, batizada por um casal apaixonado pelo mar do 073.</div>
 </div>
 
 </div>
@@ -542,13 +770,13 @@ img{display:block}
 <section id="alcobaca" style="background: #fbebd5; color: #123f73; padding: clamp(56px,7vw,104px) 0">
 <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,420px), 1fr)); gap: clamp(32px,5vw,64px); align-items: center">
 <div style="display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; line-height: 1.04"><span class="chunk" style="display: block; font-size: clamp(36px,5vw,68px); color: #2f7fc9">Alcobaça</span><span style="display: block; font-weight: 400; font-size: clamp(24px,2.8vw,36px); text-transform: uppercase; margin-top: 8px">Aqui o horizonte não conhece muro</span></h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6">Entre o encanto de uma cidade acolhedora e a beleza do litoral baiano, existe um lugar onde a vida ganha novos significados.</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.6">Onde o mar faz parte da paisagem, o tempo parece caminhar mais devagar e os melhores momentos encontram espaço para acontecer.</p>
+<h2 style="margin: 0; line-height: 1.04"><span class="chunk" style="display: block; font-size: clamp(36px,5vw,68px); color: #2f7fc9">Alcobaça</span><span data-i18n="alcH2" style="display: block; font-weight: 400; font-size: clamp(24px,2.8vw,36px); text-transform: uppercase; margin-top: 8px">Aqui o horizonte não conhece muro</span></h2>
+<p data-i18n="alcP1" style="margin: 0; font-size: 18px; line-height: 1.6">Entre o encanto de uma cidade acolhedora e a beleza do litoral baiano, existe um lugar onde a vida ganha novos significados.</p>
+<p data-i18n="alcP2" style="margin: 0; font-size: 18px; line-height: 1.6">Onde o mar faz parte da paisagem, o tempo parece caminhar mais devagar e os melhores momentos encontram espaço para acontecer.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px">
-<img src="img/recifes.jpg" alt="Recifes de corais no mar de Alcobaça" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; transform: rotate(-2deg)">
-<img src="img/por-do-sol.jpg" alt="Pôr do sol sobre o rio e o litoral de Alcobaça" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; transform: rotate(2deg) translateY(24px)">
+<img src="img/recifes.jpg" data-i18n-alt="altRecifes" alt="Recifes de corais no mar de Alcobaça" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; transform: rotate(-2deg)">
+<img src="img/por-do-sol.jpg" data-i18n-alt="altPorDoSol" alt="Pôr do sol sobre o rio e o litoral de Alcobaça" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; transform: rotate(2deg) translateY(24px)">
 </div>
 </div>
 </section>
@@ -557,16 +785,16 @@ img{display:block}
 <section id="contato" style="padding: clamp(64px,8vw,120px) 0; text-align: center">
 <div class="wrap" style="display: flex; flex-direction: column; align-items: center; gap: 22px">
 
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(30px,4.2vw,56px); line-height: 1.05; text-transform: uppercase; max-width: 900px; text-wrap: balance">Onde o mar beija a cidade e <span class="chunk" style="color: #ffce5c">a vida vira canção</span></h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 560px; color: #eaf4fb">Fale com o corretor Eduardo Marinho e receba a tabela de valores, a planta de lotes e as condições de pagamento.</p>
+<h2 data-i18n="ctH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,4.2vw,56px); line-height: 1.05; text-transform: uppercase; max-width: 900px; text-wrap: balance">Onde o mar beija a cidade e <span class="chunk" style="color: #ffce5c">a vida vira canção</span></h2>
+<p data-i18n="ctP" style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 560px; color: #eaf4fb">Fale com o corretor Eduardo Marinho e receba a tabela de valores, a planta de lotes e as condições de pagamento.</p>
 <div style="display: flex; align-items: center; gap: 18px; padding: 14px 22px 14px 14px; border-radius: 22px; background: rgba(12,58,102,.55); border: 1px solid rgba(251,235,213,.3); text-align: left; flex-wrap: wrap; justify-content: center">
-<div style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; background: #8cc8ee; border: 3px solid #ffce5c; flex: none; display: flex; align-items: flex-end; justify-content: center"><img src="img/eduardo.png" alt="Eduardo Marinho, corretor do Boca do Mar" style="width: 100%; height: auto; margin-bottom: -34%"></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #c7d9ea">Seu atendimento com</span><span style="font-size: 22px; font-weight: 600">Eduardo Marinho</span><span style="font-size: 15px; color: #d7e6f4">Corretor de imóveis · CRECI-BA 27708</span><img src="img/logo-eduardo.png" alt="Logo Eduardo Marinho Corretor" style="width: 72px; height: auto; border-radius: 8px; margin-top: 6px"></div>
+<div style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; background: #8cc8ee; border: 3px solid #ffce5c; flex: none; display: flex; align-items: flex-end; justify-content: center"><img src="img/eduardo.png" data-i18n-alt="altEdu" alt="Eduardo Marinho, corretor do Boca do Mar" style="width: 100%; height: auto; margin-bottom: -34%"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span data-i18n="ctCom" style="font-size: 14px; color: #c7d9ea">Seu atendimento com</span><span style="font-size: 22px; font-weight: 600">Eduardo Marinho</span><span data-i18n="ctCreci" style="font-size: 15px; color: #d7e6f4">Corretor de imóveis · CRECI-BA 27708</span><img src="img/logo-eduardo.png" data-i18n-alt="altLogoEdu" alt="Logo Eduardo Marinho Corretor" style="width: 72px; height: auto; border-radius: 8px; margin-top: 6px"></div>
 </div>
 <div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center">
-<a class="btn" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Quero%20receber%20a%20tabela%20do%20Boca%20do%20Mar." style="background: #ffce5c; color: #123f73; min-height: 60px; font-size: 18px; padding: 0 34px">
+<a class="btn" data-wa="tabela" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Quero%20receber%20a%20tabela%20do%20Boca%20do%20Mar." style="background: #ffce5c; color: #123f73; min-height: 60px; font-size: 18px; padding: 0 34px">
 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#123f73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>
-WhatsApp (73) 98111-3030</a>
+<span data-i18n="ctFone">WhatsApp (73) 98111-3030</span></a>
 <a class="btn" href="https://www.instagram.com/bocadomar_ba/" style="border: 1.5px solid #fbebd5; color: #fbebd5; min-height: 60px">@bocadomar_ba</a>
 </div>
 </div>
@@ -576,8 +804,8 @@ WhatsApp (73) 98111-3030</a>
 <footer style="background: #0c3a66; padding: 32px 0">
 <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; font-size: 14px; color: #c7d9ea">
 <img src="img/logo-branco.png" alt="Boca do Mar" style="height: 38px; width: auto">
-<a href="../" style="display: inline-flex; align-items: center; gap: 12px; text-decoration:none; color:inherit"><img src="img/logo-eduardo.png" alt="Eduardo Marinho" style="height: 44px; width: auto; border-radius: 6px">Atendimento: Eduardo Marinho · CRECI-BA 27708 · Realização: Pajé Empreendimentos</a>
-<span>Aprovado pelo Decreto Municipal nº 1.141/2026 (Alcobaça/BA) · Imagens ilustrativas.</span>
+<a href="../" style="display: inline-flex; align-items: center; gap: 12px; text-decoration:none; color:inherit"><img src="img/logo-eduardo.png" alt="Eduardo Marinho" style="height: 44px; width: auto; border-radius: 6px"><span data-i18n="rod1">Atendimento: Eduardo Marinho · CRECI-BA 27708 · Realização: Pajé Empreendimentos</span></a>
+<span data-i18n="rod2">Aprovado pelo Decreto Municipal nº 1.141/2026 (Alcobaça/BA) · Imagens ilustrativas.</span>
 </div>
 </footer>
 
