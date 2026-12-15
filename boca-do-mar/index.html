@@ -41,11 +41,31 @@ img{display:block}
 .faixa{padding-left:150px!important;padding-right:150px!important}
 @media(max-width:760px){.faixa{padding-left:14px!important;padding-right:132px!important;text-align:left!important;font-size:14px!important}}
 /* botão de topo */
-.topo{position:fixed;right:18px;bottom:18px;z-index:40;width:50px;height:50px;border-radius:50%;border:2px solid #ffce5c;background:#ffce5c;color:#123f73;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.topo{position:fixed;right:22px;bottom:90px;z-index:40;width:50px;height:50px;border-radius:50%;border:2px solid #ffce5c;background:#ffce5c;color:#123f73;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
 .topo.show{opacity:1;visibility:visible;transform:none}
 .topo:hover{transform:translateY(-2px)}
 .topo:focus-visible{outline:3px solid #ffce5c;outline-offset:3px}
-@media(max-width:600px){.lang-fixed{right:8px;top:8px;padding:4px}.lang-fixed button{padding:3px}.flag{width:26px;height:18px}.topo{right:14px;bottom:14px;width:46px;height:46px}}
+@media(max-width:600px){.lang-fixed{right:8px;top:8px;padding:4px}.lang-fixed button{padding:3px}.flag{width:26px;height:18px}.topo{right:18px;bottom:82px;width:46px;height:46px}.wa-float{right:14px;bottom:14px;width:54px;height:54px}}
+.corretor-card{display:flex;align-items:center;gap:14px;margin-top:10px;padding:10px 22px 10px 10px;border-radius:999px;background:rgba(12,58,102,.55);border:1px solid rgba(251,235,213,.35);color:#fbebd5;text-decoration:none;text-align:left;backdrop-filter:blur(6px)}
+.corretor-card:hover{background:rgba(12,58,102,.75);color:#fff}
+.cc-foto{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#8cc8ee;border:2px solid #ffce5c;display:flex;align-items:flex-end;justify-content:center;flex:none}
+.cc-foto img{width:100%;height:auto;margin-bottom:-30%}
+.cc-txt{display:flex;flex-direction:column;gap:2px}.cc-txt b{font-size:19px;font-weight:600}.cc-sm{font-size:13px;color:#d7e6f4}
+.numeros{background:#123f73;padding:clamp(26px,4vw,40px) 0;border-top:3px solid #ffce5c}
+.numeros-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+.numeros-grid div{display:flex;flex-direction:column;gap:4px;border-left:3px solid #ffce5c;padding-left:14px}
+.numeros-grid b{font-size:clamp(30px,3.4vw,42px);font-weight:600;color:#ffce5c;line-height:1}
+.numeros-grid span{font-size:16px;color:#e4eef8}
+.alc-lista{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.alc-lista li{position:relative;padding-left:22px;font-size:16px;line-height:1.5}
+.alc-lista li::before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;border-radius:50%;background:#ffce5c;border:2px solid #2f7fc9}
+.alc-lista b{display:block;font-size:17px}
+.alc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.alc-chips>span{background:#123f73;color:#fbebd5;border-radius:999px;padding:8px 14px;font-size:14px}.alc-chips b{color:#ffce5c}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.cond-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cond-chips button{font:500 14px Jost,sans-serif;border:1.5px solid #2f7fc9;background:#fff;color:#123f73;border-radius:999px;padding:7px 12px;cursor:pointer}
+.cond-chips button[aria-pressed="true"]{background:#123f73;border-color:#123f73;color:#fff}
 .brl-nota{display:block;font-size:13px;opacity:.85;margin-top:2px}
 </style>
 <script>
@@ -89,13 +109,13 @@ var EN={
   btnDisp:"See available lots",
   condH2:'Special <span class="chunk" style="color: #2f7fc9">launch terms</span>',
   condP:'Lots from <strong style="white-space: nowrap">{p:119997}</strong> (list price). Choose the payment plan that fits your budget.',
-  condFaixa:"launch discount", condFaixaP:"Off the lot's list price. Pick your lot on the map and ask Eduardo for the price.", condBtn:"Get prices from the map",
+  condFaixa:"launch discount", condFaixaP:"Off the lot's list price. Pick your lot on the map and ask Eduardo for the price.", condBtn:"Simulate your lot on the map",
   entrada:"Down payment", c84:"Balance in 84 fixed monthly installments", cJuros:"1% interest per month",
   c12:"Balance in 12 monthly installments", c18:"Balance in 18 monthly installments", c24:"Balance in 24 monthly installments", semJuros:"Interest-free",
   condNota:"10% launch discount off the list price. Final prices according to the developer's price table and contract. Amounts in {cur} are estimates converted from Brazilian reais (BRL) at today's exchange rate ({taxa}); installments and sales are in reais.",
   condBtn2:"Find your lot on the map",
   mapaEyebrow:"LOT MAP", mapaH2:'Choose your lot and <span class="chunk" style="color: #ffce5c">get the price</span>',
-  mapaP:"Use the + and − buttons (or your fingers) to zoom in on the map. Once you choose a lot, just tap the button to get the discounted price and payment terms from Eduardo on WhatsApp.",
+  mapaP:"Use the + and − buttons (or your fingers) to zoom in on the map. Choose your lot and payment plan, then tap the button: the full simulation comes already written in your WhatsApp message to Eduardo.",
   avisoT:"This map does not show real-time availability.",
   avisoP:"It's here to help you get to know the lots and choose the best investment. Before closing a deal, confirm with Eduardo that your chosen lot is still available. Price table dated December 11, 2026.",
   mapaLabel:"Find your lot:", legOk:"On the sales list", legNo:"Off the list (sold or reserved)",
@@ -126,7 +146,16 @@ var EN={
   ctFone:"WhatsApp +55 73 98111-3030",
   rod1:"Your broker: Eduardo Marinho · CRECI-BA 27708 · Developer: Pajé Empreendimentos",
   rod2:"Approved by Municipal Decree No. 1.141/2026 (Alcobaça, Bahia) · Images for illustration purposes only.",
-  topo:"Back to top",
+  topo:"Back to top", waFloat:"Chat on WhatsApp",
+  ccCom:"You'll be assisted by", ccCreci:"Real estate broker · CRECI-BA 27708",
+  n1:"launch discount", n2:"minimum down payment", n3b:"up to 84x", n3:"with 1% monthly interest", n4b:"up to 24x", n4:"interest-free",
+  avistaT:"Payment", avistaV:"Cash", avistaP:"Full price of the lot in a single payment", avistaD:"With the launch discount",
+  a1b:"Whale Coast", a1:"At the mouth of the Itanhém River, in the far south of Bahia, between Prado and Caravelas.",
+  a2b:"Humpback whales & Abrolhos", a2:"From July to November, humpback whales pass along the coast. Offshore lies the Timbebas Reef, part of Abrolhos Marine National Park.",
+  a3b:"Quiet beaches", a3:"Barra do Itanhém, at the river mouth, and Zeloris, about {km:6} south of downtown — the most secluded one.",
+  a4b:"Historic center", a4:"São Bernardo Mother Church (construction began in the 1860s), the Cacimba do Conselho well and colonial houses.",
+  a5b:"A town of about 24,500 people", a5:"A calm pace for living, vacationing or investing (IBGE, 2022 Census).",
+  ch1:"· town of São Bernardo de Alcobaça founded", ch2b:"August", ch2:"· feast of Saint Bernard, the patron saint", ch3b:"Jul–Nov", ch3:"· humpback whale season",
   wa:{h:"Hello, Eduardo! I'd like to know more about the Boca do Mar community.",
       valores:"Hello, Eduardo! I'd like to receive prices and terms for Boca do Mar.",
       lotes:"Hello, Eduardo! I'd like to see the available lots at Boca do Mar.",
@@ -138,6 +167,8 @@ var MAP={
     descP:"Receba o valor deste lote e a simulação de pagamento direto no seu WhatsApp.",simular:"Quero simular este lote",
     aviso1:"Disponibilidade não é atualizada em tempo real. Confirme com o Eduardo.",naoTabela:"Este lote não aparece na tabela de vendas atual — pode já estar vendido ou reservado.",
     parecidas:"Pedir opções parecidas",aviso2:"Disponibilidade não é atualizada em tempo real.",
+    condQ:"Qual condição te interessa?",todas:"Todas",conds:["À vista","10% + 84x","20% + 12x","30% + 18x","40% + 24x"],
+    btnSim:"Receber a simulação no WhatsApp",simInfo:"Toque no botão: a simulação completa deste lote já vai escrita na sua mensagem para o Eduardo.",
     msg1:function(q,n){return 'Olá, Eduardo Marinho! 👋\nGostei do lote '+n+' da quadra '+q+' no Condomínio Boca do Mar e quero receber o valor com o desconto de lançamento e a simulação das condições de pagamento.'},
     msg2:function(q,n){return 'Olá, Eduardo! Vi no mapa do Boca do Mar o lote '+n+' da quadra '+q+'. Tem algum lote parecido disponível?'}},
   "en":{quadra:"Block",lote:"Lot",disp:" — on the sales list",fora:" — off the sales list",foraOpt:" (off the list)",sel:"Selected lot",
@@ -145,6 +176,8 @@ var MAP={
     descP:"Get this lot's price and a payment simulation sent straight to your WhatsApp.",simular:"Simulate this lot",
     aviso1:"Availability is not updated in real time. Please confirm with Eduardo.",naoTabela:"This lot is not on the current sales list — it may already be sold or reserved.",
     parecidas:"Ask for similar options",aviso2:"Availability is not updated in real time.",
+    condQ:"Which payment plan interests you?",todas:"All",conds:["Cash","10% + 84x","20% + 12x","30% + 18x","40% + 24x"],
+    btnSim:"Get the simulation on WhatsApp",simInfo:"Tap the button: the full simulation for this lot comes already written in your message to Eduardo.",
     msg1:function(q,n){return "Hello, Eduardo Marinho! 👋\nI liked lot "+n+" in block "+q+" at the Boca do Mar community and I'd like to receive the price with the launch discount and a simulation of the payment terms."+tag()},
     msg2:function(q,n){return "Hello, Eduardo! I saw lot "+n+" in block "+q+" on the Boca do Mar map. Do you have a similar lot available?"+tag()}}
 };
@@ -212,7 +245,40 @@ async function cambio(){
     if(usd>1&&cad>1){CAMBIO={USD:usd,CAD:cad,data:(j.USDBRL.create_date||"").slice(0,10)};ls.set('cambio',JSON.stringify(CAMBIO));if(LANG!=="pt-BR")aplica()}
   }catch(e){}
 }
+/* Tabela de valores de 11/12/2026 (valor de tabela por lote). NÃO aparece na página:
+   é usada só para montar a simulação que vai escrita na mensagem do WhatsApp. */
+var PRECOS={"A1":692113.0,"A2":712500.0,"A3":712500.0,"A4":712500.0,"A5":712500.0,"A6":712500.0,"A7":712500.0,"A8":712500.0,"A9":712500.0,"A10":712500.0,"A11":712500.0,"A12":712500.0,"A13":628900.0,"A14":1123774.0,"B1":692113.0,"B2":712500.0,"B3":712500.0,"B4":712500.0,"B5":712500.0,"B6":712500.0,"B7":712500.0,"B8":712500.0,"B9":712500.0,"B10":712500.0,"B11":712500.0,"B12":712500.0,"B13":712500.0,"B14":712500.0,"B15":712500.0,"B16":627237.5,"B17":627475.0,"B18":953904.5,"C1":267831.9,"C2":281906.1,"C3":362224.8,"C4":304362.9,"C5":294085.8,"C6":281699.7,"C7":267124.8,"C8":250304.1,"C9":231180.6,"C10":209737.2,"C11":185609.1,"C12":156909.6,"C13":235632.6,"C14":315069.3,"C15":178617.6,"C16":205348.5,"C17":231525.0,"C18":255276.0,"C19":276374.7,"C20":294953.4,"C21":311094.0,"C22":324821.7,"C23":336142.8,"D1":371063.7,"D2":231084.0,"D3":227341.8,"D4":356176.8,"D5":351949.5,"D6":345246.3,"D7":336300.3,"D8":324979.2,"D9":311314.5,"D10":295199.1,"D11":276683.4,"D12":255584.7,"D13":231903.0,"D14":206369.1,"D15":180715.5,"D16":240017.4,"D17":191469.6,"D18":216146.7,"D19":155855.1,"D20":185449.5,"D21":210084.9,"D22":231516.9,"D23":250572.0,"D24":267387.0,"D25":281904.9,"D26":294279.6,"D27":304494.0,"D28":312650.7,"D29":318664.2,"D30":258027.6,"E1":189531.3,"E2":189210.0,"E3":189210.0,"E4":197284.15,"E5":271986.0,"E6":165000.0,"E7":165000.0,"E8":165000.0,"E9":165000.0,"E10":165005.5,"E11":165005.5,"E12":165005.5,"E13":165005.5,"E14":165005.5,"E15":165005.5,"E16":165005.5,"E17":165000.0,"E18":165000.0,"E19":165000.0,"E20":168943.5,"E21":179154.5,"E22":178500.0,"E23":178500.0,"E24":178500.0,"E25":178505.95,"E26":178505.95,"E27":178505.95,"E28":178505.95,"E29":178505.95,"E30":178505.95,"E31":178505.95,"E32":178500.0,"E33":178500.0,"E34":178500.0,"E35":178500.0,"E36":312321.45,"F1":184372.65,"F2":180594.4,"F3":184735.6,"F4":181707.05,"F5":266988.4,"F6":178571.4,"F7":178571.4,"F8":178571.4,"F9":178571.4,"F10":178571.4,"F11":178571.4,"F12":178571.4,"F13":178571.4,"F14":178571.4,"F15":178565.45,"F16":178565.45,"F17":178565.45,"F18":178565.45,"F19":178559.5,"F20":178559.5,"F21":178559.5,"F22":220441.55,"F23":254844.45,"F24":169114.0,"F25":165055.0,"F26":165060.5,"F27":165060.5,"F28":165060.5,"F29":165060.5,"F30":165066.0,"F31":165066.0,"F32":165066.0,"F33":165066.0,"F34":165066.0,"F35":165066.0,"F36":165066.0,"F37":165066.0,"F38":165066.0,"F39":165066.0,"F40":204600.0,"F41":205320.5,"G1":185074.75,"G2":189210.0,"G3":189210.0,"G4":195243.3,"G5":233359.5,"G6":165000.0,"G7":165000.0,"G8":165000.0,"G9":165005.5,"G10":165005.5,"G11":165005.5,"G12":165005.5,"G13":165005.5,"G14":165005.5,"G15":165005.5,"G16":165005.5,"G17":165005.5,"G18":165000.0,"G19":165000.0,"G20":168828.0,"G21":179440.1,"G22":178500.0,"G23":178500.0,"G24":178505.95,"G25":178505.95,"G26":178505.95,"G27":178505.95,"G28":178505.95,"G29":178505.95,"G30":178505.95,"G31":178505.95,"G32":178500.0,"G33":178500.0,"G34":178500.0,"G35":178500.0,"G36":269630.2,"H1":183587.25,"H2":182665.0,"H3":184812.95,"H4":182897.05,"H5":254671.9,"H6":178571.4,"H7":178571.4,"H8":178571.4,"H9":178571.4,"H10":178571.4,"H11":178571.4,"H12":178571.4,"I3":144720.0,"I4":199406.01,"I5":119997.6,"I6":119997.6,"I7":119997.6,"I8":119997.6,"I9":119997.6,"I10":119997.6,"I11":119997.6,"I12":119997.6,"I13":119997.6,"I14":119997.6,"I15":119997.6,"I16":119997.6,"I17":119997.6,"I18":119997.6,"I19":120002.6,"I20":129621.6,"I21":129600.0,"I22":129600.0,"I23":129600.0,"I24":129600.0,"I25":129600.0,"I26":129600.0,"I27":129600.0,"I28":129600.0,"I29":129600.0,"I30":129600.0,"I31":129600.0,"I32":129600.0,"I33":129600.0,"I34":129600.0,"I35":222474.6,"J1":141415.2,"J2":140400.0,"J3":140113.8,"J4":171007.2,"J5":129654.0,"J6":129654.0,"J7":129654.0,"J8":129654.0,"J9":129654.0,"J10":129654.0,"J11":129654.0,"J12":129654.0,"J13":129654.0,"J14":129600.0,"J15":129600.0,"J16":129600.0,"J17":129600.0,"J18":129600.0,"J19":129600.0,"J20":129600.0,"J21":183535.2,"J22":196771.06,"J23":147332.05,"J24":87928.24,"J25":214820.7,"J26":120047.6,"J27":120047.6,"K22":129600.0,"K23":129600.0,"K24":129600.0,"K25":129600.0,"K26":129600.0,"K27":129600.0,"K28":129600.0,"K29":129600.0,"K30":129600.0,"K31":129600.0,"K32":129600.0,"K33":129600.0,"K34":198369.0,"L1":133450.2,"L2":129600.0,"L3":127569.6,"L4":162064.8,"L5":129600.0,"L6":129600.0,"L7":129600.0,"L8":129600.0,"L9":129600.0,"L10":129600.0,"L11":129594.6,"L12":129594.6,"L13":129594.6,"L14":145227.6,"L15":160006.8,"L16":119992.6,"L17":119992.6,"L18":119992.6,"L19":119997.6,"L20":119997.6,"L21":119997.6,"L22":119997.6,"L23":119997.6,"L24":119997.6,"L25":210055.8,"M1":151869.6,"M2":155422.8,"M3":215925.68,"M4":119997.6,"M5":119997.6,"M6":119997.6,"M7":119997.6,"M8":119997.6,"M9":119997.6,"M10":119997.6,"M11":119997.6,"M12":119997.6,"M13":119997.6,"M14":119997.6,"M15":119997.6,"M16":119997.6,"M17":119997.6,"M18":119997.6,"M19":120007.6,"M20":129594.6,"M21":129600.0,"M22":129600.0,"M23":129600.0,"M24":129600.0,"M25":129600.0,"M26":129600.0,"M27":129600.0,"M28":129600.0,"M29":129600.0,"M30":129600.0,"M31":129600.0,"M32":129600.0,"M33":129600.0,"M34":129600.0,"M35":129600.0,"M36":149752.8,"N1":127083.6,"N2":129600.0,"N3":130464.0,"N4":194383.8,"N5":129600.0,"N6":129600.0,"N7":129600.0,"N8":129600.0,"N9":129600.0,"N10":129600.0,"N11":129600.0,"N12":129600.0,"N13":129594.6,"N14":129594.6,"N15":129519.0,"N16":155385.0,"N17":129382.41,"N18":119992.6,"N19":119992.6,"N20":119997.6,"N21":119997.6,"N22":119997.6,"N23":119997.6,"N24":119997.6,"N25":119997.6,"N26":119997.6,"N27":119997.6,"N28":139982.2,"O1":146016.0,"O2":145260.0,"O3":145260.0,"O4":196826.06,"O5":119997.6,"O6":119997.6,"O7":119997.6,"O8":119997.6,"O9":119997.6,"O10":119997.6,"O11":119997.6,"O12":119997.6,"O13":119997.6,"O14":119997.6,"O15":119997.6,"O16":119997.6,"O17":119997.6,"O18":119997.6,"O19":119997.6,"O20":119997.6,"O21":119997.6,"O22":120002.6,"O23":129605.4,"O24":129600.0,"O25":129600.0,"O26":129600.0,"O27":129600.0,"O28":129600.0,"O29":129600.0,"O30":129600.0,"O31":129600.0,"O32":129600.0,"O33":129600.0,"O34":129600.0,"O35":129600.0,"O36":129600.0,"O37":129600.0,"O38":129600.0,"O39":129600.0,"O40":241120.8,"P1":144574.2,"P2":143100.0,"P3":143100.0,"P4":193854.6,"P5":129600.0,"P6":129600.0,"P7":129600.0,"P8":129600.0,"P9":129600.0,"P10":129600.0,"P11":129562.2,"P12":151453.8,"P13":133777.32,"P14":119997.6,"P15":119997.6,"P16":119997.6,"P17":119997.6,"P18":119997.6,"P19":119997.6,"P20":139822.2,"Q1":140491.8,"Q2":140400.0,"Q3":140400.0,"Q4":185476.29,"Q5":119997.6,"Q6":119997.6,"Q7":120002.6,"Q8":120002.6,"Q9":120002.6,"Q10":120002.6,"Q11":120002.6,"Q12":120002.6,"Q13":120002.6,"Q14":120002.6,"Q15":120002.6,"Q16":120002.6,"Q17":120002.6,"Q18":120002.6,"Q19":120002.6,"Q20":120002.6,"Q21":120002.6,"Q22":119997.6,"Q23":119997.6,"Q24":120002.6,"Q25":129616.2,"Q26":129600.0,"Q27":129600.0,"Q28":129600.0,"Q29":129600.0,"Q30":129600.0,"Q31":129600.0,"Q32":129600.0,"Q33":129600.0,"Q34":129600.0,"Q35":129600.0,"Q36":129600.0,"Q37":129600.0,"Q38":129600.0,"Q39":129600.0,"Q40":129600.0,"Q41":129600.0,"Q42":129600.0,"Q43":129600.0,"Q44":229197.6,"R1":186580.8,"R2":188708.4,"R3":193757.4,"R4":129600.0,"R5":129600.0,"R6":129589.2,"R7":178340.4,"R8":176893.2,"R9":129600.0,"R10":129600.0,"R11":150978.6,"S1":117787.64,"S2":103877.92,"S3":105967.88,"S4":126835.2,"S5":124599.6,"S6":123055.2,"S7":122509.8,"S8":123460.2,"S9":126786.6,"S10":156589.2,"S11":148683.6,"S12":141431.4,"S13":161060.4,"S14":152674.2,"S15":145400.4,"S16":139239.0,"S17":134179.2,"S18":130221.0,"S19":129600.0,"S20":180235.8,"S21":119997.6,"S22":119997.6,"S23":119997.6,"S24":119997.6,"S25":119997.6,"S26":119997.6};
+function brl(v){return "R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function simulacao(q,n,cond){
+  var tab=PRECOS[q+parseInt(n,10)]; if(!tab) return null;
+  var liq=Math.round(tab*90)/100, en=LANG!=="pt-BR";
+  var planos=[[1,0,0],[.10,84,.01],[.20,12,0],[.30,18,0],[.40,24,0]];
+  var linhas=planos.map(function(p,k){
+    if(k===0) return (en?"Cash (single payment): ":"À vista (pagamento único): ")+brl(liq);
+    var ent=Math.round(liq*p[0]*100)/100,saldo=liq-ent,parc=p[2]?saldo*p[2]/(1-Math.pow(1+p[2],-p[1])):saldo/p[1];
+    parc=Math.round(parc*100)/100;
+    return en ? (Math.round(p[0]*100)+"% down ("+brl(ent)+") + "+p[1]+" monthly payments of "+(p[2]?"≈ ":"")+brl(parc)+(p[2]?" (1% interest/month)":" interest-free"))
+              : ("Entrada de "+Math.round(p[0]*100)+"% ("+brl(ent)+") + "+p[1]+"x de "+(p[2]?"≈ ":"")+brl(parc)+(p[2]?" (juros de 1% a.m.)":" sem juros"));
+  });
+  var escolhidas = cond>=0 ? [linhas[cond]] : linhas;
+  var aprox="";
+  if(en){var c=LANG==="en-CA"?"CAD":"USD";aprox=" (≈ "+(c==="CAD"?"CA$ ":"US$ ")+Math.round(liq/CAMBIO[c]).toLocaleString(LANG)+")"}
+  return {tab:tab,liq:liq,texto:
+    (en?"💰 List price: ":"💰 Valor de tabela: ")+brl(tab)+"\n"+
+    (en?"🏷️ With the 10% launch discount: ":"🏷️ Com 10% de desconto de lançamento: ")+brl(liq)+aprox+"\n\n"+
+    (en?"📊 Simulation:\n":"📊 Simulação:\n")+escolhidas.map(function(t,k){return (escolhidas.length>1?(k+1)+") ":"• ")+t}).join("\n")+"\n\n"+
+    (en?"(Price table dated Dec 11, 2026 — to be confirmed by the broker.)":"(Tabela de 11/12/2026 — valores sujeitos a confirmação do corretor.)")};
+}
+function msgSimulacao(q,n,cond){
+  var en=LANG!=="pt-BR",s=simulacao(q,n,cond),m=MAP[en?"en":"pt-BR"];
+  var cab=en?("Hello, Eduardo Marinho! 👋\nI'd like the simulation for this lot at the Boca do Mar community:\n\n📍 Block "+q+" · Lot "+n+"\n")
+            :("Olá, Eduardo Marinho! 👋\nQuero a simulação deste lote no Condomínio Boca do Mar:\n\n📍 Quadra "+q+" · Lote "+n+"\n");
+  if(s) return cab+s.texto+(en?"\n\nIs this lot still available?":"\n\nEsse lote ainda está disponível?")+tag();
+  var c=cond>=0?(en?" (plan: ":" (condição: ")+m.conds[cond]+")":"";
+  return cab+(en?"\nI'd like to receive the price with the launch discount and the payment simulation"+c+".":"\nQuero receber o valor com o desconto de lançamento e a simulação das condições de pagamento"+c+".")+tag();
+}
 window.BM={
+  msgSim:msgSimulacao,
   map:function(){return LANG==="pt-BR"?MAP["pt-BR"]:MAP.en},
   onLang:function(f){ouvintes.push(f)}
 };
@@ -275,8 +341,22 @@ document.addEventListener('DOMContentLoaded',function(){
 <a data-i18n="btnBusque" class="btn" href="#mapa" style="border: 1.5px solid #fbebd5; color: #fbebd5">Busque seu lote aqui</a>
 <a data-i18n="btnImpl" class="btn hide-m" href="#implantacao" style="border: 1.5px solid #fbebd5; color: #fbebd5">Ver a implantação</a>
 </div>
+<a class="corretor-card" data-wa="h" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Quero%20saber%20mais%20sobre%20o%20Condom%C3%ADnio%20Boca%20do%20Mar." target="_blank" rel="noopener">
+<span class="cc-foto"><img src="img/eduardo.png" alt="" width="64" height="64"></span>
+<span class="cc-txt"><span data-i18n="ccCom" class="cc-sm">Atendimento com</span><b>Eduardo Marinho</b><span data-i18n="ccCreci" class="cc-sm">Corretor de imóveis · CRECI-BA 27708</span></span>
+</a>
 </div>
 <img src="img/portal.jpg" data-i18n-alt="altPortal" alt="Portal de entrada do Boca do Mar, de frente para a praia" style="width: 100%; height: clamp(300px,42vw,620px); object-fit: cover; object-position: center 40%; margin-top: clamp(-10px,-2vw,0px)">
+</section>
+
+<!-- FAIXA DE NÚMEROS -->
+<section class="numeros" aria-label="Condições de lançamento">
+<div class="wrap numeros-grid">
+<div><b>10%</b><span data-i18n="n1">de desconto de lançamento</span></div>
+<div><b>10%</b><span data-i18n="n2">de entrada mínima</span></div>
+<div><b data-i18n="n3b">até 84x</b><span data-i18n="n3">com juros de 1% ao mês</span></div>
+<div><b data-i18n="n4b">até 24x</b><span data-i18n="n4">sem juros</span></div>
+</div>
 </section>
 
 <!-- INTRO -->
@@ -410,9 +490,9 @@ document.addEventListener('DOMContentLoaded',function(){
 <div data-i18n="condFaixa" style="font-size: clamp(20px,2vw,26px); font-weight: 600; text-transform: uppercase; letter-spacing: .03em">de desconto de lançamento</div>
 <div data-i18n="condFaixaP" style="font-size: 16px; line-height: 1.5; color: #ffe9e3">Sobre o valor de tabela do lote. Escolha seu lote no mapa e peça o valor ao Eduardo.</div>
 </div>
-<a data-i18n="condBtn" class="btn" href="#mapa" style="background: #fff; color: #c2361f">Ver preços no mapa</a>
+<a data-i18n="condBtn" class="btn" href="#mapa" style="background: #fff; color: #c2361f">Simule seu lote no mapa</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,240px), 1fr)); gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,200px), 1fr)); gap: 16px">
 
 <div style="background: #ffffff; border: 2px solid #2f7fc9; border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px">
 <div data-i18n="entrada" style="font-size: 15px; font-weight: 600; color: #2f7fc9">Entrada</div>
@@ -440,6 +520,13 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="chunk" style="font-size: 44px; line-height: 1; color: #123f73">40%</div>
 <div data-i18n="c24" style="font-size: 18px; line-height: 1.4; font-weight: 500">Restante em 24x</div>
 <div data-i18n="semJuros" style="font-size: 15px; font-weight: 600; color: #0a7a4f">Sem juros</div>
+</div>
+
+<div style="background: #123f73; color: #fbebd5; border: 2px solid #123f73; border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px">
+<div data-i18n="avistaT" style="font-size: 15px; font-weight: 600; color: #ffce5c">Pagamento</div>
+<div data-i18n="avistaV" class="chunk" style="font-size: 38px; line-height: 1; color: #fff">À vista</div>
+<div data-i18n="avistaP" style="font-size: 18px; line-height: 1.4; font-weight: 500">Valor integral do lote em pagamento único</div>
+<div data-i18n="avistaD" style="font-size: 15px; font-weight: 600; color: #ffce5c">Com o desconto de lançamento</div>
 </div>
 
 </div>
@@ -472,7 +559,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <p data-i18n="mapaEyebrow" style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .28em; color: #d7e6f4">MAPA DE LOTES</p>
 <h2 data-i18n="mapaH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase; max-width: 760px">Escolha seu lote e <span class="chunk" style="color: #ffce5c">receba o preço</span></h2>
 </div>
-<p data-i18n="mapaP" style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 420px; color: #eaf4fb">Use os botões + e − (ou o dedo) para aproximar o mapa. Ao escolher um lote, é só tocar no botão para receber do Eduardo o valor com desconto e as condições de pagamento no WhatsApp.</p>
+<p data-i18n="mapaP" style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 420px; color: #eaf4fb">Use os botões + e − (ou o dedo) para aproximar o mapa. Escolha o lote e a condição de pagamento e toque no botão: a simulação completa já vai escrita na sua mensagem para o Eduardo no WhatsApp.</p>
 </div>
 
 <div role="note" style="display: flex; gap: 16px; align-items: flex-start; background: #ffce5c; color: #123f73; border-radius: 18px; padding: 18px 22px">
@@ -524,7 +611,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var W=3500,H=2475,R=15;
   var svg=document.getElementById('mapaSvg'),g=document.getElementById('mapaLots'),box=document.getElementById('mapaBox');
   var info=document.getElementById('mapaInfo'),selQ=document.getElementById('mapaQ'),selN=document.getElementById('mapaN');
-  var NS='http://www.w3.org/2000/svg',els=[],cur=-1;
+  var NS='http://www.w3.org/2000/svg',els=[],cur=-1,condSel=-1;
   var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
   var pad=function(n){return (n<10?'0':'')+n};
   LOTS.forEach(function(l,i){
@@ -605,13 +692,18 @@ document.addEventListener('DOMContentLoaded',function(){
     selQ.value=l[0];selQ.dispatchEvent(new Event('change'));selN.value=i;
     var zap='https://wa.me/5573981113030?text=';
     if(l[4]){
-      var msg=m.msg1(l[0],pad(l[1]));
+      var msg=BM.msgSim(l[0],pad(l[1]),condSel);
+      var chips='<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:15px;font-weight:600">'+m.condQ+'</span><div class="cond-chips">'+
+        '<button type="button" data-c="-1" aria-pressed="'+(condSel<0)+'">'+m.todas+'</button>'+
+        m.conds.map(function(t,k){return '<button type="button" data-c="'+k+'" aria-pressed="'+(condSel===k)+'">'+t+'</button>'}).join('')+'</div></div>';
       info.innerHTML='<div style="font-size:15px;font-weight:600;color:#2f7fc9">'+m.sel+'</div>'+
         '<div style="font-size:26px;font-weight:600;line-height:1.1">'+nome+'</div>'+
         '<div style="display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500"><span style="width:12px;height:12px;border-radius:50%;background:#4fd65a"></span>'+m.naTabela+'</div>'+
         '<div style="display:flex;flex-direction:column;gap:6px;background:#e8452c;color:#fff;border-radius:16px;padding:14px 16px"><span style="font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em">'+m.desc+'</span><span style="font-size:16px;line-height:1.45">'+m.descP+'</span></div>'+
-        '<a class="btn" href="'+zap+encodeURIComponent(msg)+'" target="_blank" rel="noopener" style="background:#1fa855;color:#fff;margin-top:6px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>'+m.simular+'</a>'+
-        '<span style="font-size:13px;line-height:1.45;color:#3d5f82">'+m.aviso1+'</span>';
+        chips+
+        '<a class="btn" href="'+zap+encodeURIComponent(msg)+'" target="_blank" rel="noopener" style="background:#1fa855;color:#fff;margin-top:2px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>'+m.btnSim+'</a>'+
+        '<span style="font-size:13px;line-height:1.45;color:#3d5f82">'+m.simInfo+' '+m.aviso1+'</span>';
+      info.querySelectorAll('.cond-chips button').forEach(function(b){b.addEventListener('click',function(){condSel=+b.dataset.c;escolher(cur,false)})});
     }else{
       var msg2=m.msg2(l[0],pad(l[1]));
       info.innerHTML='<div style="font-size:15px;font-weight:600;color:#2f7fc9">'+m.sel+'</div>'+
@@ -756,6 +848,14 @@ document.addEventListener('DOMContentLoaded',function(){
 <h2 style="margin: 0; line-height: 1.04"><span class="chunk" style="display: block; font-size: clamp(36px,5vw,68px); color: #2f7fc9">Alcobaça</span><span data-i18n="alcH2" style="display: block; font-weight: 400; font-size: clamp(24px,2.8vw,36px); text-transform: uppercase; margin-top: 8px">Aqui o horizonte não conhece muro</span></h2>
 <p data-i18n="alcP1" style="margin: 0; font-size: 18px; line-height: 1.6">Entre o encanto de uma cidade acolhedora e a beleza do litoral baiano, existe um lugar onde a vida ganha novos significados.</p>
 <p data-i18n="alcP2" style="margin: 0; font-size: 18px; line-height: 1.6">Onde o mar faz parte da paisagem, o tempo parece caminhar mais devagar e os melhores momentos encontram espaço para acontecer.</p>
+<ul class="alc-lista">
+<li><b data-i18n="a1b">Costa das Baleias</b><span data-i18n="a1">Na foz do rio Itanhém, no extremo sul da Bahia, entre Prado e Caravelas.</span></li>
+<li><b data-i18n="a2b">Baleias-jubarte e Abrolhos</b><span data-i18n="a2">De julho a novembro as jubartes passam pela costa. Em frente fica o Recife de Timbebas, parte do Parque Nacional Marinho dos Abrolhos.</span></li>
+<li><b data-i18n="a3b">Praias tranquilas</b><span data-i18n="a3">Barra do Itanhém, na foz do rio, e Zeloris, cerca de 6 km ao sul do centro, a mais deserta.</span></li>
+<li><b data-i18n="a4b">Centro histórico</b><span data-i18n="a4">Igreja Matriz de São Bernardo (obras iniciadas na década de 1860), Cacimba do Conselho e casarões coloniais.</span></li>
+<li><b data-i18n="a5b">Cidade de cerca de 24,5 mil habitantes</b><span data-i18n="a5">Ritmo calmo para morar, veranear ou investir (IBGE, Censo 2022).</span></li>
+</ul>
+<div class="alc-chips"><span><b>1772</b> <span data-i18n="ch1">· vila de São Bernardo de Alcobaça</span></span><span><b data-i18n="ch2b">Agosto</b> <span data-i18n="ch2">· festa de São Bernardo, padroeiro</span></span><span><b data-i18n="ch3b">Jul–nov</b> <span data-i18n="ch3">· temporada das jubartes</span></span></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px">
 <img src="img/recifes.jpg" data-i18n-alt="altRecifes" alt="Recifes de corais no mar de Alcobaça" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; transform: rotate(-2deg)">
@@ -794,6 +894,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 </div>
 
+<a class="wa-float" data-wa="h" data-i18n-aria="waFloat" aria-label="Falar no WhatsApp" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Quero%20saber%20mais%20sobre%20o%20Condom%C3%ADnio%20Boca%20do%20Mar." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg></a>
 <div class="lang-fixed" id="lang" role="group" aria-label="Idioma / Language">
   <button type="button" data-lang="pt-BR" lang="pt-BR" title="Português (Brasil)" aria-label="Português (Brasil)" aria-pressed="true"><svg class="flag" aria-hidden="true"><use href="#fl-br"/></svg></button>
   <button type="button" data-lang="en-US" lang="en-US" title="English (United States)" aria-label="English (United States)" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#fl-us"/></svg></button>
