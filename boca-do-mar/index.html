@@ -29,29 +29,23 @@ img{display:block}
 
 <style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}} html{scroll-behavior:smooth;scroll-padding-top:20px}</style>
 <style>
-/* idiomas */
 .nav-right{display:flex;align-items:center;gap:14px;margin-left:auto}
-.lang{position:relative}
-.lang-cur{display:none}
-.lang-menu{display:flex;gap:4px}
-.lang-menu button,.lang-cur{background:none;border:2px solid transparent;border-radius:9px;padding:3px;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fbebd5;font:500 15px Jost,sans-serif;opacity:.75;transition:opacity .15s ease,border-color .15s ease}
-.lang-cur{display:none}
-.lang-menu button:hover{opacity:1}
-.lang-menu button[aria-pressed="true"]{border-color:#ffce5c;opacity:1}
-.lang-menu button:focus-visible,.lang-cur:focus-visible{outline:3px solid #ffce5c;outline-offset:2px}
-.flag{width:28px;height:20px;display:block;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
-.lang .lbl{display:none}
-.lang-cur .caret{font-size:11px}
-@media(max-width:760px){
-  .nav-right{position:relative}.lang{position:static}
-  .lang-cur{display:flex;opacity:1;gap:5px;padding:6px 4px}
-  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 12px);z-index:50;flex-direction:column;gap:2px;background:#fff;border-radius:14px;padding:6px;min-width:240px;box-shadow:0 16px 40px rgba(0,0,0,.32)}
-  .lang.open .lang-menu{display:flex}
-  .lang-menu button{color:#123f73;opacity:1;width:100%;padding:10px 12px;border:0;border-radius:10px}
-  .lang-menu button[aria-pressed="true"]{background:#eef1f8;font-weight:600}
-  .lang-menu .flag{box-shadow:0 0 0 1px rgba(0,0,0,.14)}
-  .lang .lbl{display:inline;white-space:nowrap}
-}
+/* idiomas: bandeiras fixas na tela */
+.lang-fixed{position:fixed;right:14px;top:6px;z-index:40;display:flex;gap:2px;padding:5px;border-radius:14px;background:rgba(18,63,115,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.lang-fixed button{background:none;border:2px solid transparent;border-radius:9px;padding:4px;cursor:pointer;display:flex;opacity:.62;transition:opacity .15s ease,border-color .15s ease,transform .15s ease}
+.lang-fixed button:hover{opacity:1;transform:translateY(-1px)}
+.lang-fixed button[aria-pressed="true"]{border-color:#ffce5c;opacity:1}
+.lang-fixed button:focus-visible{outline:3px solid #ffce5c;outline-offset:2px}
+.flag{width:30px;height:21px;display:block;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+/* a faixa vermelha deixa espaço para as bandeiras no canto */
+.faixa{padding-left:150px!important;padding-right:150px!important}
+@media(max-width:760px){.faixa{padding-left:14px!important;padding-right:132px!important;text-align:left!important;font-size:14px!important}}
+/* botão de topo */
+.topo{position:fixed;right:18px;bottom:18px;z-index:40;width:50px;height:50px;border-radius:50%;border:2px solid #ffce5c;background:#ffce5c;color:#123f73;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.topo.show{opacity:1;visibility:visible;transform:none}
+.topo:hover{transform:translateY(-2px)}
+.topo:focus-visible{outline:3px solid #ffce5c;outline-offset:3px}
+@media(max-width:600px){.lang-fixed{right:8px;top:8px;padding:4px}.lang-fixed button{padding:3px}.flag{width:26px;height:18px}.topo{right:14px;bottom:14px;width:46px;height:46px}}
 .brl-nota{display:block;font-size:13px;opacity:.85;margin-top:2px}
 </style>
 <script>
@@ -132,6 +126,7 @@ var EN={
   ctFone:"WhatsApp +55 73 98111-3030",
   rod1:"Your broker: Eduardo Marinho · CRECI-BA 27708 · Developer: Pajé Empreendimentos",
   rod2:"Approved by Municipal Decree No. 1.141/2026 (Alcobaça, Bahia) · Images for illustration purposes only.",
+  topo:"Back to top",
   wa:{h:"Hello, Eduardo! I'd like to know more about the Boca do Mar community.",
       valores:"Hello, Eduardo! I'd like to receive prices and terms for Boca do Mar.",
       lotes:"Hello, Eduardo! I'd like to see the available lots at Boca do Mar.",
@@ -206,8 +201,7 @@ function aplica(){
     if(e._pt_href===undefined)e._pt_href=e.getAttribute('href');
     e.setAttribute('href',en?"https://wa.me/5573981113030?text="+encodeURIComponent(EN.wa[e.dataset.wa]+tag()):e._pt_href);
   });
-  document.querySelectorAll('.lang-menu button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG)});
-  var u=document.querySelector('#lang-cur use'); if(u)u.setAttribute('href',{"pt-BR":"#fl-br","en-US":"#fl-us","en-CA":"#fl-ca"}[LANG]);
+  document.querySelectorAll('.lang-fixed button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===LANG)});
   ouvintes.forEach(function(f){f()});
 }
 async function cambio(){
@@ -223,12 +217,8 @@ window.BM={
   onLang:function(f){ouvintes.push(f)}
 };
 document.addEventListener('DOMContentLoaded',function(){
-  var box=document.getElementById('lang'),btn=document.getElementById('lang-cur');
-  function fecha(){box.classList.remove('open');btn.setAttribute('aria-expanded','false')}
-  btn.addEventListener('click',function(e){e.stopPropagation();btn.setAttribute('aria-expanded',box.classList.toggle('open'))});
-  document.querySelectorAll('.lang-menu button').forEach(function(b){b.addEventListener('click',function(){LANG=b.dataset.lang;ls.set('lang',LANG);aplica();fecha()})});
-  document.addEventListener('click',function(e){if(!box.contains(e.target))fecha()});
-  document.addEventListener('keydown',function(e){if(e.key==="Escape")fecha()});
+  document.querySelectorAll('.lang-fixed button').forEach(function(b){b.addEventListener('click',function(){LANG=b.dataset.lang;ls.set('lang',LANG);aplica()})});
+  var topo=document.getElementById('topo');function vt(){topo.classList.toggle('show',window.scrollY>500)}window.addEventListener('scroll',vt,{passive:true});vt();topo.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
   aplica(); cambio(); setInterval(cambio,30*60*1000);
 });
 })();
@@ -246,7 +236,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div style="font-family: Jost, sans-serif; color: #fbebd5; background: linear-gradient(180deg,#1a559b 0%,#2f7fc9 55%,#8cc8ee 100%); overflow: hidden">
 
 <!-- FAIXA DE DESCONTO -->
-<a data-i18n="banner" href="#mapa" style="display: block; background: #e8452c; color: #fff; text-decoration: none; text-align: center; padding: 11px 18px; font-size: 16px; font-weight: 600; letter-spacing: .03em; border-bottom: 2px solid #ffce5c">LANÇAMENTO: <span style="color: #ffce5c">10% DE DESCONTO</span> nos lotes do Boca do Mar · <span style="text-decoration: underline">busque seu lote</span></a>
+<a data-i18n="banner" class="faixa" href="#mapa" style="display: block; background: #e8452c; color: #fff; text-decoration: none; text-align: center; padding: 11px 18px; font-size: 16px; font-weight: 600; letter-spacing: .03em; border-bottom: 2px solid #ffce5c">LANÇAMENTO: <span style="color: #ffce5c">10% DE DESCONTO</span> nos lotes do Boca do Mar · <span style="text-decoration: underline">busque seu lote</span></a>
 
 <!-- TOPO -->
 <header style="position: relative; z-index: 2">
@@ -261,14 +251,6 @@ document.addEventListener('DOMContentLoaded',function(){
 <a href="#alcobaca" style="text-decoration: none">Alcobaça</a>
 </nav>
 <div class="nav-right">
-<div class="lang" id="lang">
-<button type="button" class="lang-cur" id="lang-cur" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Idioma / Language"><svg class="flag"><use href="#fl-br"/></svg><span class="caret" aria-hidden="true">▾</span></button>
-<div class="lang-menu" id="lang-menu" role="group" aria-label="Idioma / Language">
-<button type="button" data-lang="pt-BR" lang="pt-BR" title="Português (Brasil)" aria-pressed="true"><svg class="flag" role="img" aria-label="Brasil"><use href="#fl-br"/></svg><span class="lbl">Português (Brasil)</span></button>
-<button type="button" data-lang="en-US" lang="en-US" title="English (United States)" aria-pressed="false"><svg class="flag" role="img" aria-label="United States"><use href="#fl-us"/></svg><span class="lbl">English (United States)</span></button>
-<button type="button" data-lang="en-CA" lang="en-CA" title="English (Canada)" aria-pressed="false"><svg class="flag" role="img" aria-label="Canada"><use href="#fl-ca"/></svg><span class="lbl">English (Canada)</span></button>
-</div>
-</div>
 <a data-i18n="hBtn" class="btn" data-wa="h" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Quero%20saber%20mais%20sobre%20o%20Condom%C3%ADnio%20Boca%20do%20Mar." style="background: #ffce5c; color: #123f73; min-height: 46px; padding: 0 22px; font-size: 15px">Falar no WhatsApp</a>
 </div>
 </div>
@@ -812,5 +794,11 @@ document.addEventListener('DOMContentLoaded',function(){
 
 </div>
 
+<div class="lang-fixed" id="lang" role="group" aria-label="Idioma / Language">
+  <button type="button" data-lang="pt-BR" lang="pt-BR" title="Português (Brasil)" aria-label="Português (Brasil)" aria-pressed="true"><svg class="flag" aria-hidden="true"><use href="#fl-br"/></svg></button>
+  <button type="button" data-lang="en-US" lang="en-US" title="English (United States)" aria-label="English (United States)" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#fl-us"/></svg></button>
+  <button type="button" data-lang="en-CA" lang="en-CA" title="English (Canada)" aria-label="English (Canada)" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#fl-ca"/></svg></button>
+</div>
+<button type="button" class="topo" id="topo" data-i18n-aria="topo" aria-label="Voltar ao topo" title="Topo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </body>
 </html>
