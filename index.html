@@ -157,6 +157,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.28)}
 .wa-float svg{width:32px;height:32px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* idiomas */
+.nav-right{display:flex;align-items:center;gap:14px}
+.lang{position:relative}
+.lang-cur{display:none}
+.lang-menu{display:flex;gap:4px}
+.lang-menu button,.lang-cur{background:none;border:2px solid transparent;border-radius:9px;padding:3px;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;font:500 15px Inter,sans-serif;opacity:.72;transition:opacity .15s ease,border-color .15s ease}
+.lang-cur{display:none}
+.lang-menu button:hover{opacity:1}
+.lang-menu button[aria-pressed="true"]{border-color:var(--gold);opacity:1}
+.lang-menu button:focus-visible,.lang-cur:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.flag{width:28px;height:20px;display:block;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.lang .lbl{display:none}
+.lang-cur .caret{font-size:11px;color:#dfe5f6}
+@media(max-width:640px){
+  .lang-cur{display:flex;opacity:1;gap:5px;padding:6px 4px}
+  .lang-menu{display:none;position:absolute;right:-4px;top:calc(100% + 12px);flex-direction:column;gap:2px;background:#fff;border-radius:14px;padding:6px;min-width:240px;box-shadow:0 16px 40px rgba(0,0,0,.32)}
+  .lang.open .lang-menu{display:flex}
+  .lang-menu button{color:var(--ink);opacity:1;width:100%;padding:10px 12px;border:0;border-radius:10px}
+  .lang-menu button[aria-pressed="true"]{background:#eef1f8;font-weight:600}
+  .lang-menu .flag{box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+  .lang .lbl{display:inline;white-space:nowrap}
+}
+@media(max-width:480px){.nav{gap:10px}.nav-right{gap:8px}.brand{gap:9px}.brand b{font-size:15px;white-space:nowrap}}
+.price .brl{flex-basis:100%;font-size:13.5px;color:var(--muted);margin-top:-4px}
 </style>
 </head>
 <body>
@@ -165,21 +190,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.6 2 2.17 6.43 2.17 11.87c0 1.74.46 3.44 1.32 4.94L2.1 22l5.31-1.39a9.86 9.86 0 0 0 4.63 1.18h.01c5.44 0 9.87-4.43 9.87-9.87 0-2.64-1.03-5.12-2.87-7.01zm-7.01 15.2h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.15.83.84-3.07-.2-.32a8.17 8.17 0 0 1-1.26-4.36c0-4.52 3.68-8.2 8.21-8.2 2.19 0 4.25.86 5.8 2.41a8.15 8.15 0 0 1 2.4 5.8c0 4.52-3.68 8.2-8.15 8.2zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.06 0 1.21.88 2.38 1 2.55.12.16 1.74 2.65 4.21 3.72.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <!-- bandeiras -->
+  <symbol id="fl-br" viewBox="0 0 28 20"><rect width="28" height="20" fill="#009c3b"/><path d="M14 2.4 25.6 10 14 17.6 2.4 10z" fill="#ffdf00"/><circle cx="14" cy="10" r="4.7" fill="#002776"/><path d="M9.5 9.1c3-1.1 6.4-.7 9 1" fill="none" stroke="#fff" stroke-width=".9"/></symbol>
+  <symbol id="fl-us" viewBox="0 0 28 20"><rect width="28" height="20" fill="#b22234"/><path d="M0 2.31h28M0 5.38h28M0 8.46h28M0 11.54h28M0 14.62h28M0 17.69h28" stroke="#fff" stroke-width="1.54"/><rect width="12" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="1.8" r=".55"/><circle cx="5.3" cy="1.8" r=".55"/><circle cx="8.6" cy="1.8" r=".55"/><circle cx="3.65" cy="3.9" r=".55"/><circle cx="6.95" cy="3.9" r=".55"/><circle cx="10.25" cy="3.9" r=".55"/><circle cx="2" cy="6" r=".55"/><circle cx="5.3" cy="6" r=".55"/><circle cx="8.6" cy="6" r=".55"/><circle cx="3.65" cy="8.1" r=".55"/><circle cx="6.95" cy="8.1" r=".55"/><circle cx="10.25" cy="8.1" r=".55"/></g></symbol>
+  <symbol id="fl-ca" viewBox="0 0 28 20"><rect width="28" height="20" fill="#fff"/><rect width="7" height="20" fill="#d52b1e"/><rect x="21" width="7" height="20" fill="#d52b1e"/><path fill="#d52b1e" d="M14 3.4l1.1 2.1 1.3-.7-.4 3.1 1.4-1.4.4.9 1.8-.4-.6 2 .8.4-2.8 2.3.4 1.1-2.9-.4v3.1h-1v-3.1l-2.9.4.4-1.1-2.8-2.3.8-.4-.6-2 1.8.4.4-.9 1.4 1.4-.4-3.1 1.3.7z"/></symbol>
 </svg>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#inicio" aria-label="Eduardo Marinho Corretor de Imóveis — início">
+    <a class="brand" href="#inicio" data-i18n-aria="brandAria" aria-label="Eduardo Marinho Corretor de Imóveis — início">
       <img src="favicon.png" alt="">
-      <span><b>EDUARDO MARINHO</b><small>Corretor de imóveis · CRECI-BA 27708</small></span>
+      <span><b>EDUARDO MARINHO</b><small data-i18n="brandSub">Corretor de imóveis · CRECI-BA 27708</small></span>
     </a>
-    <nav class="menu" aria-label="Menu principal">
-      <a href="#imoveis">Imóveis</a>
+    <nav class="menu" data-i18n-aria="menuAria" aria-label="Menu principal">
+      <a href="#imoveis" data-i18n="mImoveis">Imóveis</a>
       <a href="boca-do-mar/">Boca do Mar</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
+      <a href="#sobre" data-i18n="mSobre">Sobre</a>
+      <a href="#contato" data-i18n="mContato">Contato</a>
     </nav>
-    <a class="btn btn-wa" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg><span>WhatsApp</span></a>
+    <div class="nav-right">
+      <div class="lang" id="lang">
+        <button type="button" class="lang-cur" id="lang-cur" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Idioma / Language"><svg class="flag"><use href="#fl-br"/></svg><span class="caret" aria-hidden="true">▾</span></button>
+        <div class="lang-menu" id="lang-menu" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="pt-BR" lang="pt-BR" title="Português (Brasil)" aria-pressed="true"><svg class="flag" role="img" aria-label="Brasil"><use href="#fl-br"/></svg><span class="lbl">Português (Brasil)</span></button>
+          <button type="button" data-lang="en-US" lang="en-US" title="English (United States)" aria-pressed="false"><svg class="flag" role="img" aria-label="United States"><use href="#fl-us"/></svg><span class="lbl">English (United States)</span></button>
+          <button type="button" data-lang="en-CA" lang="en-CA" title="English (Canada)" aria-pressed="false"><svg class="flag" role="img" aria-label="Canada"><use href="#fl-ca"/></svg><span class="lbl">English (Canada)</span></button>
+        </div>
+      </div>
+      <a class="btn btn-wa" data-wa="site" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg><span>WhatsApp</span></a>
+    </div>
   </div>
 </header>
 
@@ -188,21 +227,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="hero" style="padding:0">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">Teixeira de Freitas e região</span>
-      <h1>Seu próximo imóvel começa com <em>uma boa conversa</em>.</h1>
-      <p class="lead">Casas prontas para morar, terrenos e lançamentos em Teixeira de Freitas e no litoral sul da Bahia — com atendimento direto e transparente, do primeiro contato à entrega das chaves.</p>
+      <span class="eyebrow" data-i18n="heroEyebrow">Teixeira de Freitas e região</span>
+      <h1 data-i18n="heroH1">Seu próximo imóvel começa com <em>uma boa conversa</em>.</h1>
+      <p class="lead" data-i18n="heroLead">Casas prontas para morar, terrenos e lançamentos em Teixeira de Freitas e no litoral sul da Bahia — com atendimento direto e transparente, do primeiro contato à entrega das chaves.</p>
       <div class="ctas">
-        <a class="btn btn-wa" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Estou%20procurando%20um%20im%C3%B3vel." target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Falar com o Eduardo</a>
-        <a class="btn btn-ghost" href="#imoveis">Ver imóveis à venda</a>
+        <a class="btn btn-wa" data-wa="procurando" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Estou%20procurando%20um%20im%C3%B3vel." target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg><span data-i18n="heroCta1">Falar com o Eduardo</span></a>
+        <a class="btn btn-ghost" href="#imoveis" data-i18n="heroCta2">Ver imóveis à venda</a>
       </div>
       <div class="facts">
-        <div><b>CRECI-BA 27708</b>Corretor credenciado</div>
-        <div><b>Cidade e praia</b>Teixeira, Prado e Alcobaça</div>
+        <div><b>CRECI-BA 27708</b><span data-i18n="fact1">Corretor credenciado</span></div>
+        <div><b data-i18n="fact2b">Cidade e praia</b><span data-i18n="fact2">Teixeira, Prado e Alcobaça</span></div>
       </div>
     </div>
     <div class="hero-photo">
-      <img src="img/eduardo.png" alt="Eduardo Marinho, corretor de imóveis" width="464" height="640">
-      <div class="badge"><b>Eduardo Marinho</b>Corretor de imóveis</div>
+      <img src="img/eduardo.png" data-i18n-alt="altEduardo" alt="Eduardo Marinho, corretor de imóveis" width="464" height="640">
+      <div class="badge"><b>Eduardo Marinho</b><span data-i18n="badge">Corretor de imóveis</span></div>
     </div>
   </div>
 </section>
@@ -210,12 +249,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="feature">
   <div class="wrap">
     <a class="feature-card" href="boca-do-mar/">
-      <img src="img/boca-portal.jpg" alt="Portal de entrada do Condomínio Boca do Mar, de frente para a praia" loading="lazy">
+      <img src="img/boca-portal.jpg" data-i18n-alt="altBoca" alt="Portal de entrada do Condomínio Boca do Mar, de frente para a praia" loading="lazy">
       <div class="feature-body">
-        <span class="tag">Lançamento · Vendas abertas</span>
+        <span class="tag" data-i18n="featTag">Lançamento · Vendas abertas</span>
         <h2>Condomínio Boca do Mar</h2>
-        <p>Lotes de frente para o mar em Nova Alcobaça (BA), a partir de R$ 119.997 com entrada de 10%. Piscina praia, quadras, academia e portaria.</p>
-        <span class="btn btn-gold">Conhecer o Boca do Mar →</span>
+        <p id="feat-p">Lotes de frente para o mar em Nova Alcobaça (BA), a partir de R$ 119.997 com entrada de 10%. Piscina praia, quadras, academia e portaria.</p>
+        <span class="btn btn-gold" data-i18n="featBtn">Conhecer o Boca do Mar →</span>
       </div>
     </a>
   </div>
@@ -224,40 +263,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="imoveis">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow">Imóveis à venda</span><h2>Oportunidades selecionadas</h2></div>
-      <p>Use os filtros para achar o imóvel ideal e clique em “Quero saber mais” para receber fotos, vídeo e detalhes no WhatsApp.</p>
+      <div><span class="eyebrow" data-i18n="imEyebrow">Imóveis à venda</span><h2 data-i18n="imH2">Oportunidades selecionadas</h2></div>
+      <p data-i18n="imP">Use os filtros para achar o imóvel ideal e clique em “Quero saber mais” para receber fotos, vídeo e detalhes no WhatsApp.</p>
     </div>
 
-    <form class="fbox" id="filtros" aria-label="Filtrar imóveis" onsubmit="return false">
+    <form class="fbox" id="filtros" data-i18n-aria="fAria" aria-label="Filtrar imóveis" onsubmit="return false">
       <div class="fgrid">
-        <div class="fld"><label for="f-cidade">Cidade</label>
-          <select id="f-cidade"><option value="">Todas</option><option>Teixeira de Freitas</option><option>Prado</option><option>Alcobaça</option></select></div>
-        <div class="fld"><label for="f-tipo">Tipo</label>
-          <select id="f-tipo"><option value="">Todos</option><option value="casa">Casa</option><option value="lote">Lote / terreno</option></select></div>
-        <div class="fld"><label for="f-quartos">Quartos</label>
-          <select id="f-quartos"><option value="0">Qualquer</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option></select></div>
-        <div class="fld"><label for="f-preco">Valor</label>
-          <select id="f-preco"><option value="">Qualquer</option><option value="0-200000">Até R$ 200 mil</option><option value="200000-300000">R$ 200 a 300 mil</option><option value="300000-700000">R$ 300 a 700 mil</option><option value="700000-">Acima de R$ 700 mil</option></select></div>
-        <div class="fld"><label for="f-ordem">Ordenar por</label>
-          <select id="f-ordem"><option value="dest">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="terreno">Maior terreno</option></select></div>
+        <div class="fld"><label for="f-cidade" data-i18n="fCidade">Cidade</label>
+          <select id="f-cidade"><option value="" data-i18n="optTodas">Todas</option><option value="Teixeira de Freitas">Teixeira de Freitas</option><option value="Prado">Prado</option><option value="Alcobaça">Alcobaça</option></select></div>
+        <div class="fld"><label for="f-tipo" data-i18n="fTipo">Tipo</label>
+          <select id="f-tipo"><option value="" data-i18n="optTodos">Todos</option><option value="casa" data-i18n="optCasa">Casa</option><option value="lote" data-i18n="optLote">Lote / terreno</option></select></div>
+        <div class="fld"><label for="f-quartos" data-i18n="fQuartos">Quartos</label>
+          <select id="f-quartos"><option value="0" data-i18n="optQualquer">Qualquer</option><option value="2" data-i18n="opt2q">2 ou mais</option><option value="3" data-i18n="opt3q">3 ou mais</option></select></div>
+        <div class="fld"><label for="f-preco" data-i18n="fPreco">Valor</label>
+          <select id="f-preco"><option value="" data-i18n="optQualquer">Qualquer</option><option value="0-200000">Até R$ 200 mil</option><option value="200000-300000">R$ 200 a 300 mil</option><option value="300000-700000">R$ 300 a 700 mil</option><option value="700000-">Acima de R$ 700 mil</option></select></div>
+        <div class="fld"><label for="f-ordem" data-i18n="fOrdem">Ordenar por</label>
+          <select id="f-ordem"><option value="dest" data-i18n="oDest">Destaques</option><option value="menor" data-i18n="oMenor">Menor preço</option><option value="maior" data-i18n="oMaior">Maior preço</option><option value="terreno" data-i18n="oTerreno">Maior terreno</option></select></div>
       </div>
       <div class="frow">
-        <div class="chips" role="group" aria-label="Características">
-          <button type="button" class="chip" aria-pressed="false" data-x="cond">Condomínio fechado</button>
-          <button type="button" class="chip" aria-pressed="false" data-x="praia">Perto da praia</button>
-          <button type="button" class="chip" aria-pressed="false" data-x="suite">Com suíte</button>
-          <button type="button" class="chip" aria-pressed="false" data-x="vagas">2+ vagas</button>
-          <button type="button" class="chip" aria-pressed="false" data-x="pronta">Pronta para morar</button>
+        <div class="chips" role="group" data-i18n-aria="chipsAria" aria-label="Características">
+          <button type="button" class="chip" aria-pressed="false" data-x="cond" data-i18n="cCond">Condomínio fechado</button>
+          <button type="button" class="chip" aria-pressed="false" data-x="praia" data-i18n="cPraia">Perto da praia</button>
+          <button type="button" class="chip" aria-pressed="false" data-x="suite" data-i18n="cSuite">Com suíte</button>
+          <button type="button" class="chip" aria-pressed="false" data-x="vagas" data-i18n="cVagas">2+ vagas</button>
+          <button type="button" class="chip" aria-pressed="false" data-x="pronta" data-i18n="cPronta">Pronta para morar</button>
         </div>
         <div style="display:flex;align-items:center;gap:10px">
           <span class="count" id="count" aria-live="polite"></span>
-          <button type="button" class="clear" id="limpar" hidden>Limpar filtros</button>
+          <button type="button" class="clear" id="limpar" data-i18n="limpar" hidden>Limpar filtros</button>
         </div>
       </div>
     </form>
 
     <div class="grid" id="grid"></div>
-    <p class="note">Valores e disponibilidade sujeitos a alteração sem aviso prévio. Confirme as condições atualizadas com o corretor.</p>
+    <p class="note" id="nota">Valores e disponibilidade sujeitos a alteração sem aviso prévio. Confirme as condições atualizadas com o corretor.</p>
   </div>
 </section>
 
@@ -265,14 +304,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap about-grid">
     <div class="about-photo"><img src="img/eduardo.png" alt="Eduardo Marinho" loading="lazy" width="464" height="640"></div>
     <div>
-      <span class="eyebrow">Quem vai te atender</span>
-      <h2>Prazer, eu sou o Eduardo Marinho.</h2>
-      <p>Sou corretor de imóveis em Teixeira de Freitas (CRECI-BA 27708) e trabalho com imóveis novos, lançamentos e oportunidades na cidade e no litoral do extremo sul da Bahia.</p>
-      <p>Meu compromisso é te mostrar cada imóvel com clareza — o que ele tem, quanto custa e como dá para pagar — para você decidir com segurança.</p>
+      <span class="eyebrow" data-i18n="abEyebrow">Quem vai te atender</span>
+      <h2 data-i18n="abH2">Prazer, eu sou o Eduardo Marinho.</h2>
+      <p data-i18n="abP1">Sou corretor de imóveis em Teixeira de Freitas (CRECI-BA 27708) e trabalho com imóveis novos, lançamentos e oportunidades na cidade e no litoral do extremo sul da Bahia.</p>
+      <p data-i18n="abP2">Meu compromisso é te mostrar cada imóvel com clareza — o que ele tem, quanto custa e como dá para pagar — para você decidir com segurança.</p>
       <div class="services">
-        <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><b>Comprar</b><span>Casas prontas, na planta e terrenos para construir.</span></div>
-        <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><b>Lançamentos</b><span>Condomínios e loteamentos com condições de lançamento.</span></div>
-        <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><b>Vender</b><span>Quer anunciar seu imóvel? Fale comigo.</span></div>
+        <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><b data-i18n="s1b">Comprar</b><span data-i18n="s1">Casas prontas, na planta e terrenos para construir.</span></div>
+        <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><b data-i18n="s2b">Lançamentos</b><span data-i18n="s2">Condomínios e loteamentos com condições de lançamento.</span></div>
+        <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><b data-i18n="s3b">Vender</b><span data-i18n="s3">Quer anunciar seu imóvel? Fale comigo.</span></div>
       </div>
     </div>
   </div>
@@ -280,17 +319,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="contact" id="contato">
   <div class="wrap">
-    <span class="eyebrow">Contato</span>
-    <h2 style="margin-top:12px">Vamos encontrar o seu imóvel?</h2>
-    <p>Me conte o que você procura — bairro, quantos quartos e quanto quer investir — e eu te mando as melhores opções.</p>
+    <span class="eyebrow" data-i18n="ctEyebrow">Contato</span>
+    <h2 style="margin-top:12px" data-i18n="ctH2">Vamos encontrar o seu imóvel?</h2>
+    <p data-i18n="ctP">Me conte o que você procura — bairro, quantos quartos e quanto quer investir — e eu te mando as melhores opções.</p>
     <div class="ctas">
-      <a class="btn btn-wa" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20seu%20site%20e%20quero%20ajuda%20para%20encontrar%20um%20im%C3%B3vel." target="_blank" rel="noopener"><svg class="ico" style="width:24px;height:24px"><use href="#wa"/></svg>(73) 98111-3030</a>
+      <a class="btn btn-wa" data-wa="ajuda" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20seu%20site%20e%20quero%20ajuda%20para%20encontrar%20um%20im%C3%B3vel." target="_blank" rel="noopener"><svg class="ico" style="width:24px;height:24px"><use href="#wa"/></svg><span data-i18n="fone">(73) 98111-3030</span></a>
       <a class="btn btn-ghost" href="https://www.instagram.com/marinhocorretor_/" target="_blank" rel="noopener" style="min-height:58px"><svg class="ico"><use href="#ig"/></svg>@marinhocorretor_</a>
     </div>
     <div class="meta">
-      <span>Eduardo Marinho · Corretor de Imóveis</span>
+      <span data-i18n="meta1">Eduardo Marinho · Corretor de Imóveis</span>
       <span>CRECI-BA 27708</span>
-      <span>Teixeira de Freitas · Bahia</span>
+      <span data-i18n="meta3">Teixeira de Freitas · Bahia</span>
     </div>
   </div>
 </section>
@@ -299,62 +338,244 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="ano">2026</span> Eduardo Marinho · Corretor de Imóveis · CRECI-BA 27708</span>
+    <span>© <span id="ano">2026</span> <span data-i18n="rodape">Eduardo Marinho · Corretor de Imóveis · CRECI-BA 27708</span></span>
     <span>eduardomarinhocorretor.com.br</span>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg style="color:#fff"><use href="#wa"/></svg></a>
+<a class="wa-float" data-wa="site" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener" data-i18n-aria="waFloat" aria-label="Falar no WhatsApp"><svg style="color:#fff"><use href="#wa"/></svg></a>
 
 <script>
+/* ================= IDIOMAS =================
+   pt-BR: textos originais, R$ e m²
+   en-US: inglês americano, US$ e sq ft (pés quadrados)
+   en-CA: inglês canadense, CA$ e sq ft com m² entre parênteses (o Canadá é métrico, mas o mercado imobiliário usa sq ft)
+   Câmbio: cotação do dia (AwesomeAPI). Se a consulta falhar, usa a última cotação salva ou a de reserva abaixo. */
+const CAMBIO_RESERVA = {USD:5.79, CAD:4.01, data:"2026-12-15"};
+const SQFT = 10.7639;
+
+const T = {
+  "pt-BR": {
+    title:"Eduardo Marinho | Corretor de Imóveis em Teixeira de Freitas - BA",
+    desc:"Casas, terrenos e lançamentos em Teixeira de Freitas e no litoral sul da Bahia. Atendimento direto com o corretor Eduardo Marinho, CRECI-BA 27708.",
+    brandAria:"Eduardo Marinho Corretor de Imóveis — início", brandSub:"Corretor de imóveis · CRECI-BA 27708",
+    menuAria:"Menu principal", mImoveis:"Imóveis", mSobre:"Sobre", mContato:"Contato",
+    heroEyebrow:"Teixeira de Freitas e região",
+    heroH1:"Seu próximo imóvel começa com <em>uma boa conversa</em>.",
+    heroLead:"Casas prontas para morar, terrenos e lançamentos em Teixeira de Freitas e no litoral sul da Bahia — com atendimento direto e transparente, do primeiro contato à entrega das chaves.",
+    heroCta1:"Falar com o Eduardo", heroCta2:"Ver imóveis à venda",
+    fact1:"Corretor credenciado", fact2b:"Cidade e praia", fact2:"Teixeira, Prado e Alcobaça",
+    altEduardo:"Eduardo Marinho, corretor de imóveis", badge:"Corretor de imóveis",
+    altBoca:"Portal de entrada do Condomínio Boca do Mar, de frente para a praia",
+    featTag:"Lançamento · Vendas abertas",
+    featP:"Lotes de frente para o mar em Nova Alcobaça (BA), a partir de {preco} com entrada de 10%. Piscina praia, quadras, academia e portaria.",
+    featBtn:"Conhecer o Boca do Mar →",
+    imEyebrow:"Imóveis à venda", imH2:"Oportunidades selecionadas",
+    imP:"Use os filtros para achar o imóvel ideal e clique em “Quero saber mais” para receber fotos, vídeo e detalhes no WhatsApp.",
+    fAria:"Filtrar imóveis", fCidade:"Cidade", fTipo:"Tipo", fQuartos:"Quartos", fPreco:"Valor", fOrdem:"Ordenar por",
+    optTodas:"Todas", optTodos:"Todos", optCasa:"Casa", optLote:"Lote / terreno", optQualquer:"Qualquer", opt2q:"2 ou mais", opt3q:"3 ou mais",
+    oDest:"Destaques", oMenor:"Menor preço", oMaior:"Maior preço", oTerreno:"Maior terreno",
+    chipsAria:"Características", cCond:"Condomínio fechado", cPraia:"Perto da praia", cSuite:"Com suíte", cVagas:"2+ vagas", cPronta:"Pronta para morar",
+    limpar:"Limpar filtros",
+    achados:n=>n===1?"imóvel encontrado":"imóveis encontrados", nenhum:"Nenhum imóvel encontrado",
+    quartosSuf:" quartos", qualquer:"qualquer",
+    btnMais:"Quero saber mais", btnLanc:"Ver lançamento completo", aPartir:"a partir de ",
+    ctaEyebrow:"Não achou o que procura?", ctaH3:"Eu encontro o imóvel certo para você.",
+    ctaP:"Tenho outras opções que ainda não estão no site. Me diga o bairro, o tamanho e o valor que você busca.", ctaBtn:"Me ajude a encontrar",
+    vazioH3:"Nenhum imóvel com esses filtros agora", vazioP:"Tente tirar algum filtro — ou me diga o que procura que eu busco para você.", vazioBtn:"Buscar comigo no WhatsApp",
+    nota:"Valores e disponibilidade sujeitos a alteração sem aviso prévio. Confirme as condições atualizadas com o corretor.",
+    abEyebrow:"Quem vai te atender", abH2:"Prazer, eu sou o Eduardo Marinho.",
+    abP1:"Sou corretor de imóveis em Teixeira de Freitas (CRECI-BA 27708) e trabalho com imóveis novos, lançamentos e oportunidades na cidade e no litoral do extremo sul da Bahia.",
+    abP2:"Meu compromisso é te mostrar cada imóvel com clareza — o que ele tem, quanto custa e como dá para pagar — para você decidir com segurança.",
+    s1b:"Comprar", s1:"Casas prontas, na planta e terrenos para construir.",
+    s2b:"Lançamentos", s2:"Condomínios e loteamentos com condições de lançamento.",
+    s3b:"Vender", s3:"Quer anunciar seu imóvel? Fale comigo.",
+    ctEyebrow:"Contato", ctH2:"Vamos encontrar o seu imóvel?",
+    ctP:"Me conte o que você procura — bairro, quantos quartos e quanto quer investir — e eu te mando as melhores opções.",
+    fone:"(73) 98111-3030", meta1:"Eduardo Marinho · Corretor de Imóveis", meta3:"Teixeira de Freitas · Bahia",
+    rodape:"Eduardo Marinho · Corretor de Imóveis · CRECI-BA 27708", waFloat:"Falar no WhatsApp",
+    wa:{site:"Olá, Eduardo! Vim pelo seu site.", procurando:"Olá, Eduardo! Estou procurando um imóvel.",
+        ajuda:"Olá, Eduardo! Vim pelo seu site e quero ajuda para encontrar um imóvel.",
+        mais:"Olá, Eduardo! Vi no seu site e quero saber mais sobre: ", fora:"um imóvel que não está no site",
+        caract:"um imóvel com estas características: "}
+  },
+  "en-US": {
+    title:"Eduardo Marinho | Real Estate Broker in Teixeira de Freitas, Bahia, Brazil",
+    desc:"Houses, lots and new developments in Teixeira de Freitas and on the southern coast of Bahia, Brazil. Work directly with broker Eduardo Marinho, CRECI-BA 27708.",
+    brandAria:"Eduardo Marinho Real Estate Broker — home", brandSub:"Real estate broker · CRECI-BA 27708",
+    menuAria:"Main menu", mImoveis:"Properties", mSobre:"About", mContato:"Contact",
+    heroEyebrow:"Teixeira de Freitas & surrounding area",
+    heroH1:"Your next home starts with <em>a good conversation</em>.",
+    heroLead:"Move-in ready homes, lots and new developments in Teixeira de Freitas and on the southern coast of Bahia, Brazil — with direct, transparent service from the first call to the day you get your keys.",
+    heroCta1:"Talk to Eduardo", heroCta2:"See properties for sale",
+    fact1:"Licensed broker in Bahia", fact2b:"City & beach", fact2:"Teixeira, Prado and Alcobaça",
+    altEduardo:"Eduardo Marinho, real estate broker", badge:"Real estate broker",
+    altBoca:"Entrance gate of the Boca do Mar community, facing the beach",
+    featTag:"New launch · Now selling",
+    featP:"Oceanfront lots in Nova Alcobaça, Bahia, starting at {preco} with 10% down. Beach-entry pool, sports courts, fitness center and gated entrance.",
+    featBtn:"Discover Boca do Mar →",
+    imEyebrow:"Properties for sale", imH2:"Hand-picked opportunities",
+    imP:"Use the filters to find the right property, then tap “Learn more” to get photos, video and details on WhatsApp.",
+    fAria:"Filter properties", fCidade:"City", fTipo:"Type", fQuartos:"Bedrooms", fPreco:"Price", fOrdem:"Sort by",
+    optTodas:"All", optTodos:"All", optCasa:"House", optLote:"Lot / land", optQualquer:"Any", opt2q:"2 or more", opt3q:"3 or more",
+    oDest:"Featured", oMenor:"Price: low to high", oMaior:"Price: high to low", oTerreno:"Largest lot",
+    chipsAria:"Features", cCond:"Gated community", cPraia:"Near the beach", cSuite:"Primary suite", cVagas:"2+ parking spaces", cPronta:"Move-in ready",
+    limpar:"Clear filters",
+    achados:n=>n===1?"property found":"properties found", nenhum:"No properties found",
+    quartosSuf:" bedrooms", qualquer:"any",
+    btnMais:"Learn more", btnLanc:"See the full launch", aPartir:"from ",
+    ctaEyebrow:"Can't find what you're looking for?", ctaH3:"I'll find the right property for you.",
+    ctaP:"I have other listings that aren't on the website yet. Tell me the neighborhood, size and price range you have in mind.", ctaBtn:"Help me find it",
+    vazioH3:"No properties match these filters right now", vazioP:"Try removing a filter — or tell me what you're looking for and I'll search for you.", vazioBtn:"Search with me on WhatsApp",
+    nota:"Prices in US dollars are estimates converted from Brazilian reais (BRL) at today's exchange rate ({taxa}); sales are closed in reais. Areas are shown in square feet (1 m² = 10.76 sq ft). Prices and availability are subject to change without notice — please confirm current terms with the broker.",
+    abEyebrow:"Your broker", abH2:"Nice to meet you — I'm Eduardo Marinho.",
+    abP1:"I'm a licensed real estate broker in Teixeira de Freitas, Bahia (CRECI-BA 27708), working with new homes, pre-construction launches and opportunities in the city and along the coast of southern Bahia.",
+    abP2:"My commitment is to walk you through every property clearly — what it offers, what it costs and how you can pay for it — so you can decide with confidence.",
+    s1b:"Buy", s1:"Move-in ready homes, pre-construction and lots to build on.",
+    s2b:"New launches", s2:"Gated communities and land developments with launch pricing.",
+    s3b:"Sell", s3:"Want to list your property? Get in touch.",
+    ctEyebrow:"Contact", ctH2:"Let's find your next property",
+    ctP:"Tell me what you're looking for — neighborhood, number of bedrooms and budget — and I'll send you the best options.",
+    fone:"+55 73 98111-3030", meta1:"Eduardo Marinho · Real Estate Broker", meta3:"Teixeira de Freitas · Bahia, Brazil",
+    rodape:"Eduardo Marinho · Real Estate Broker · CRECI-BA 27708", waFloat:"Chat on WhatsApp",
+    wa:{site:"Hello, Eduardo! I found you through your website.", procurando:"Hello, Eduardo! I'm looking for a property.",
+        ajuda:"Hello, Eduardo! I found your website and I'd like help finding a property.",
+        mais:"Hello, Eduardo! I saw your website and I'd like more information about: ", fora:"a property that isn't on the website",
+        caract:"a property with these features: "}
+  }
+};
+/* Inglês do Canadá: mesmos textos com grafia canadense e moeda/medidas próprias */
+T["en-CA"] = Object.assign({}, T["en-US"], {
+  title:"Eduardo Marinho | Real Estate Broker in Teixeira de Freitas, Bahia, Brazil",
+  featP:"Oceanfront lots in Nova Alcobaça, Bahia, starting at {preco} with 10% down. Beach-entry pool, sports courts, fitness centre and gated entrance.",
+  ctaP:"I have other listings that aren't on the website yet. Tell me the neighbourhood, size and price range you have in mind.",
+  ctP:"Tell me what you're looking for — neighbourhood, number of bedrooms and budget — and I'll send you the best options.",
+  cSuite:"Ensuite bedroom",
+  nota:"Prices in Canadian dollars are estimates converted from Brazilian reais (BRL) at today's exchange rate ({taxa}); sales are closed in reais. Areas are shown in square feet, with square metres in brackets. Prices and availability are subject to change without notice — please confirm current terms with the broker."
+});
+const CA_GRAFIA = s => s.replace(/neighborhood/g,"neighbourhood").replace(/Neighborhood/g,"Neighbourhood").replace(/center/g,"centre").replace(/Primary suite/g,"Primary ensuite").replace(/en-suite/g,"ensuite");
+
+/* ================= IMÓVEIS =================
+   pt: textos como estavam. en: {200} vira a área convertida (sq ft); {240-1183} vira faixa de áreas. */
 const IMOVEIS = [
-  {t:"Casa no Golden Imperial Epic", loc:"Teixeira de Freitas · Condomínio", cidade:"Teixeira de Freitas", tipo:"casa", img:"golden-imperial.jpg",
+  {t:"Casa no Golden Imperial Epic", en:"House at Golden Imperial Epic",
+   loc:"Teixeira de Freitas · Condomínio", locEn:"Teixeira de Freitas · Gated community",
+   cidade:"Teixeira de Freitas", tipo:"casa", img:"golden-imperial.jpg",
    quartos:3, suite:true, vagas:2, cond:true, praia:false, pronta:true, terreno:0, valor:650000,
-   specs:["3 quartos","Suíte master c/ closet","Garagem p/ 2 carros","Área gourmet"], preco:"R$ 650.000"},
-  {t:"Casa no Bairro Cidadel", loc:"Teixeira de Freitas", cidade:"Teixeira de Freitas", tipo:"casa", img:"cidadel.jpg",
+   specs:["3 quartos","Suíte master c/ closet","Garagem p/ 2 carros","Área gourmet"],
+   specsEn:["3 bedrooms","Primary suite with walk-in closet","2-car garage","Gourmet BBQ area"]},
+  {t:"Casa no Bairro Cidadel", en:"House in the Cidadel neighborhood",
+   loc:"Teixeira de Freitas", locEn:"Teixeira de Freitas",
+   cidade:"Teixeira de Freitas", tipo:"casa", img:"cidadel.jpg",
    quartos:3, suite:true, vagas:0, cond:false, praia:false, pronta:false, terreno:200, valor:310000,
-   specs:["3 quartos (1 suíte)","Cozinha em L","Terreno 200 m²","Despensa"], preco:"R$ 310.000"},
-  {t:"Casa no Ouro Verde Park", loc:"Teixeira de Freitas", cidade:"Teixeira de Freitas", tipo:"casa", img:"ouro-verde.jpg",
+   specs:["3 quartos (1 suíte)","Cozinha em L","Terreno 200 m²","Despensa"],
+   specsEn:["3 bedrooms (1 en-suite)","L-shaped kitchen","Lot: {200}","Pantry"]},
+  {t:"Casa no Ouro Verde Park", en:"House at Ouro Verde Park",
+   loc:"Teixeira de Freitas", locEn:"Teixeira de Freitas",
+   cidade:"Teixeira de Freitas", tipo:"casa", img:"ouro-verde.jpg",
    quartos:2, suite:true, vagas:0, cond:false, praia:false, pronta:true, terreno:0, valor:295000,
-   specs:["2 quartos (1 suíte)","Área gourmet","Cozinha em L","Pronta para morar"], preco:"R$ 295.000"},
-  {t:"Casa no Setor Bahia Sul", loc:"Teixeira de Freitas", cidade:"Teixeira de Freitas", tipo:"casa", img:"bahia-sul.jpg",
+   specs:["2 quartos (1 suíte)","Área gourmet","Cozinha em L","Pronta para morar"],
+   specsEn:["2 bedrooms (1 en-suite)","Gourmet BBQ area","L-shaped kitchen","Move-in ready"]},
+  {t:"Casa no Setor Bahia Sul", en:"House in Setor Bahia Sul",
+   loc:"Teixeira de Freitas", locEn:"Teixeira de Freitas",
+   cidade:"Teixeira de Freitas", tipo:"casa", img:"bahia-sul.jpg",
    quartos:2, suite:true, vagas:0, cond:false, praia:false, pronta:true, terreno:250, valor:280000,
-   specs:["2 quartos (1 suíte)","Terreno 250 m²","Perto do Mix Mateus","Pronta para morar"], preco:"R$ 280.000"},
-  {t:"Casa no Loteamento Nanuque", loc:"Teixeira de Freitas", cidade:"Teixeira de Freitas", tipo:"casa", img:"nanuque.jpg",
+   specs:["2 quartos (1 suíte)","Terreno 250 m²","Perto do Mix Mateus","Pronta para morar"],
+   specsEn:["2 bedrooms (1 en-suite)","Lot: {250}","Near Mix Mateus supermarket","Move-in ready"]},
+  {t:"Casa no Loteamento Nanuque", en:"House at Loteamento Nanuque",
+   loc:"Teixeira de Freitas", locEn:"Teixeira de Freitas",
+   cidade:"Teixeira de Freitas", tipo:"casa", img:"nanuque.jpg",
    quartos:2, suite:true, vagas:2, cond:false, praia:false, pronta:true, terreno:250, valor:270000,
-   specs:["2 quartos (1 suíte)","Terreno 250 m²","2 vagas","Pronta para morar"], preco:"R$ 270.000"},
-  {t:"Casa Fiorella", loc:"Praia de Guaratiba · Prado/BA", cidade:"Prado", tipo:"casa", img:"fiorella.jpg",
-   quartos:3, suite:true, vagas:2, cond:true, praia:true, pronta:true, terreno:600, valor:1490000,
-   specs:["3 suítes","2 lavabos","Terreno 600 m²","Garagem p/ 2 carros"], preco:"R$ 1.490.000", de:"R$ 1.700.000"},
-  {t:"Casa no Reserva da Barra", loc:"Prado/BA · Condomínio beira-mar", cidade:"Prado", tipo:"casa", img:"reserva-da-barra.jpg",
+   specs:["2 quartos (1 suíte)","Terreno 250 m²","2 vagas","Pronta para morar"],
+   specsEn:["2 bedrooms (1 en-suite)","Lot: {250}","2 parking spaces","Move-in ready"]},
+  {t:"Casa Fiorella", en:"Casa Fiorella",
+   loc:"Praia de Guaratiba · Prado/BA", locEn:"Guaratiba Beach · Prado, Bahia",
+   cidade:"Prado", tipo:"casa", img:"fiorella.jpg",
+   quartos:3, suite:true, vagas:2, cond:true, praia:true, pronta:true, terreno:600, valor:1490000, deValor:1700000,
+   specs:["3 suítes","2 lavabos","Terreno 600 m²","Garagem p/ 2 carros"],
+   specsEn:["3 en-suite bedrooms","2 powder rooms","Lot: {600}","2-car garage"]},
+  {t:"Casa no Reserva da Barra", en:"House at Reserva da Barra",
+   loc:"Prado/BA · Condomínio beira-mar", locEn:"Prado, Bahia · Oceanfront gated community",
+   cidade:"Prado", tipo:"casa", img:"reserva-da-barra.jpg",
    quartos:3, suite:true, vagas:0, cond:true, praia:true, pronta:true, terreno:360, valor:1000000,
-   specs:["3 suítes com ar","Piscina","190 m² construídos","Terreno 360 m²"], preco:"R$ 1.000.000"},
-  {t:"Lotes no Boca do Mar", loc:"Nova Alcobaça/BA · Frente para o mar", cidade:"Alcobaça", tipo:"lote", img:"boca-portal.jpg", pos:"center",
-   quartos:0, suite:false, vagas:0, cond:true, praia:true, pronta:false, terreno:1183, valor:119997,
-   specs:["Lotes de 240 a 1.183 m²","Entrada de 10%","Piscina praia","Portaria"], preco:"a partir de R$ 119.997", link:"boca-do-mar/"}
+   specs:["3 suítes com ar","Piscina","190 m² construídos","Terreno 360 m²"],
+   specsEn:["3 en-suite bedrooms with A/C","Pool","{190} living area","Lot: {360}"]},
+  {t:"Lotes no Boca do Mar", en:"Lots at Boca do Mar",
+   loc:"Nova Alcobaça/BA · Frente para o mar", locEn:"Nova Alcobaça, Bahia · Oceanfront",
+   cidade:"Alcobaça", tipo:"lote", img:"boca-portal.jpg", pos:"center",
+   quartos:0, suite:false, vagas:0, cond:true, praia:true, pronta:false, terreno:1183, valor:119997, aPartir:true,
+   specs:["Lotes de 240 a 1.183 m²","Entrada de 10%","Piscina praia","Portaria"],
+   specsEn:["Lots: {240-1183}","10% down payment","Beach-entry pool","Gated entrance"], link:"boca-do-mar/"}
 ];
+
+/* ================= ESTADO E FORMATAÇÃO ================= */
+let LANG = "pt-BR";
+let CAMBIO = Object.assign({}, CAMBIO_RESERVA);
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+try{ const c = JSON.parse(ls.get("cambio")||"null"); if(c && c.USD && c.CAD) CAMBIO = c; }catch(e){}
+
+const L = () => T[LANG];
+const ehEn = () => LANG !== "pt-BR";
+const tx = s => LANG==="en-CA" ? CA_GRAFIA(s) : s;
+const num = v => new Intl.NumberFormat(LANG).format(v);
+const moeda = () => LANG==="en-CA" ? "CAD" : "USD";
+const prefixo = () => LANG==="en-CA" ? "CA$ " : "US$ ";
+function converte(brl){ return Math.round(brl / CAMBIO[moeda()] / 100) * 100; }
+function preco(brl){ return ehEn() ? prefixo() + num(converte(brl)) : "R$ " + num(brl); }
+function precoCurto(brl){ // para os rótulos do filtro de valor
+  const v = converte(brl);
+  return prefixo() + new Intl.NumberFormat(LANG,{notation:"compact",maximumFractionDigits:0}).format(v);
+}
+function area(m2){
+  const ft = num(Math.round(m2*SQFT));
+  if(LANG==="en-US") return ft + " sq ft";
+  if(LANG==="en-CA") return ft + " sq ft (" + num(m2) + " m²)";
+  return num(m2) + " m²";
+}
+function areaFaixa(a,b){
+  const fa=num(Math.round(a*SQFT)), fb=num(Math.round(b*SQFT));
+  if(LANG==="en-CA") return `${fa}–${fb} sq ft (${num(a)}–${num(b)} m²)`;
+  return `${fa}–${fb} sq ft`;
+}
+const medidas = s => s.replace(/\{(\d+)(?:-(\d+))?\}/g,(m,a,b)=> b ? areaFaixa(+a,+b) : area(+a));
+function taxaTexto(){
+  return (LANG==="en-CA" ? "CA$ 1" : "US$ 1") + " = R$ " + CAMBIO[moeda()].toFixed(2);
+}
+
+/* ================= CARTÕES ================= */
 const grid = document.getElementById('grid');
 const $ = id => document.getElementById(id);
 const extras = new Set();
-function wa(t){return "https://wa.me/5573981113030?text="+encodeURIComponent("Olá, Eduardo! Vi no seu site e quero saber mais sobre: "+t+".");}
-function card(i){return `
+function wa(t){return "https://wa.me/5573981113030?text="+encodeURIComponent(L().wa.mais+t+".");}
+function waFixo(k){return "https://wa.me/5573981113030?text="+encodeURIComponent(L().wa[k]);}
+function nome(i){ return ehEn() ? tx(i.en) : i.t; }
+function card(i){
+  const specs = ehEn() ? i.specsEn.map(s=>tx(medidas(s))) : i.specs;
+  const loc = ehEn() ? tx(i.locEn) : i.loc;
+  let precoHtml;
+  if(ehEn()){
+    precoHtml = `${i.deValor?`<s>${preco(i.deValor)}</s>`:""}<b>${i.aPartir?`<small>${L().aPartir}</small>`:""}${preco(i.valor)}</b><span class="brl">≈ R$ ${num(i.valor)} (BRL)</span>`;
+  } else {
+    precoHtml = `${i.deValor?`<s>${preco(i.deValor)}</s>`:""}<b>${i.aPartir?L().aPartir:""}${preco(i.valor)}</b>`;
+  }
+  return `
   <article class="card">
-    <div class="ph"><img src="img/${i.img}" alt="${i.t}" loading="lazy"${i.pos?` style="object-position:${i.pos}"`:""}></div>
+    <div class="ph"><img src="img/${i.img}" alt="${nome(i)}" loading="lazy"${i.pos?` style="object-position:${i.pos}"`:""}></div>
     <div class="bd">
-      <span class="loc"><svg class="ico" style="width:15px;height:15px"><use href="#pin"/></svg>${i.loc}</span>
-      <h3>${i.t}</h3>
-      <ul class="specs">${i.specs.map(s=>`<li>${s}</li>`).join("")}</ul>
-      <div class="price">${i.de?`<s>${i.de}</s>`:""}<b>${i.preco}</b></div>
-      ${i.link?`<a class="btn btn-navy" href="${i.link}">Ver lançamento completo</a>`:`<a class="btn btn-wa" href="${wa(i.t)}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Quero saber mais</a>`}
+      <span class="loc"><svg class="ico" style="width:15px;height:15px"><use href="#pin"/></svg>${loc}</span>
+      <h3>${nome(i)}</h3>
+      <ul class="specs">${specs.map(s=>`<li>${s}</li>`).join("")}</ul>
+      <div class="price">${precoHtml}</div>
+      ${i.link?`<a class="btn btn-navy" href="${i.link}">${L().btnLanc}</a>`:`<a class="btn btn-wa" href="${wa(nome(i))}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>${L().btnMais}</a>`}
     </div>
   </article>`;}
-const ctaCard = `
+function ctaCard(){ return `
   <article class="card cta">
-    <span class="eyebrow">Não achou o que procura?</span>
-    <h3>Eu encontro o imóvel certo para você.</h3>
-    <p>Tenho outras opções que ainda não estão no site. Me diga o bairro, o tamanho e o valor que você busca.</p>
-    <a class="btn btn-wa" href="${wa("um imóvel que não está no site")}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Me ajude a encontrar</a>
-  </article>`;
+    <span class="eyebrow">${L().ctaEyebrow}</span>
+    <h3>${L().ctaH3}</h3>
+    <p>${tx(L().ctaP)}</p>
+    <a class="btn btn-wa" href="${wa(L().wa.fora)}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>${L().ctaBtn}</a>
+  </article>`;}
 function render(){
   const cidade=$('f-cidade').value, tipo=$('f-tipo').value, q=+$('f-quartos').value, ordem=$('f-ordem').value;
   const [pmin,pmax]=($('f-preco').value||'-').split('-').map(v=>v===''?null:+v);
@@ -370,20 +591,93 @@ function render(){
   if(ordem==='maior') lista.sort((a,b)=>b.valor-a.valor);
   if(ordem==='terreno') lista.sort((a,b)=>b.terreno-a.terreno);
   const n=lista.length;
-  $('count').innerHTML = n ? `<b>${n}</b> ${n===1?'imóvel encontrado':'imóveis encontrados'}` : 'Nenhum imóvel encontrado';
+  $('count').innerHTML = n ? `<b>${n}</b> ${L().achados(n)}` : L().nenhum;
   const ativo = cidade||tipo||q||$('f-preco').value||ordem!=='dest'||extras.size;
   $('limpar').hidden = !ativo;
-  grid.innerHTML = n ? lista.map(card).join("") + ctaCard :
-    `<div class="empty"><h3>Nenhum imóvel com esses filtros agora</h3><p style="margin:0 0 18px">Tente tirar algum filtro — ou me diga o que procura que eu busco para você.</p>
-     <a class="btn btn-wa" href="${wa("um imóvel com estas características: "+resumo())}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Buscar comigo no WhatsApp</a></div>`;
+  grid.innerHTML = n ? lista.map(card).join("") + ctaCard() :
+    `<div class="empty"><h3>${L().vazioH3}</h3><p style="margin:0 0 18px">${L().vazioP}</p>
+     <a class="btn btn-wa" href="${wa(L().wa.caract+resumo())}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>${L().vazioBtn}</a></div>`;
 }
 function resumo(){
   const p=[]; const sel=id=>{const e=$(id);return e.value?e.options[e.selectedIndex].text:''};
   ['f-cidade','f-tipo','f-preco'].forEach(id=>{const v=sel(id); if(v) p.push(v)});
-  if(+$('f-quartos').value) p.push(sel('f-quartos')+' quartos');
+  if(+$('f-quartos').value) p.push(sel('f-quartos')+L().quartosSuf);
   document.querySelectorAll('.chip[aria-pressed="true"]').forEach(c=>p.push(c.textContent.trim().toLowerCase()));
-  return p.join(', ')||'qualquer';
+  return p.join(', ')||L().qualquer;
 }
+
+/* rótulos do filtro de valor (em R$ ou convertidos) */
+function rotulosPreco(){
+  const o = $('f-preco').options;
+  if(!ehEn()){
+    o[1].text="Até R$ 200 mil"; o[2].text="R$ 200 a 300 mil"; o[3].text="R$ 300 a 700 mil"; o[4].text="Acima de R$ 700 mil";
+  } else {
+    o[1].text="Up to " + precoCurto(200000);
+    o[2].text=precoCurto(200000) + " – " + precoCurto(300000).replace(prefixo(),"");
+    o[3].text=precoCurto(300000) + " – " + precoCurto(700000).replace(prefixo(),"");
+    o[4].text="Over " + precoCurto(700000);
+  }
+}
+
+/* ================= APLICAR IDIOMA ================= */
+function aplicaIdioma(lang){
+  if(!T[lang]) lang="pt-BR";
+  LANG = lang;
+  const d = L();
+  document.documentElement.lang = lang;
+  document.title = d.title;
+  const md = document.querySelector('meta[name="description"]'); if(md) md.content = d.desc;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{ const v=d[e.dataset.i18n]; if(typeof v==="string") e.innerHTML = tx(v); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(e=>{ e.alt = d[e.dataset.i18nAlt]; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e=>{ e.setAttribute('aria-label', d[e.dataset.i18nAria]); });
+  document.querySelectorAll('[data-wa]').forEach(e=>{ e.href = waFixo(e.dataset.wa); });
+  $('feat-p').textContent = tx(d.featP).replace("{preco}", preco(119997));
+  $('nota').textContent = d.nota.replace("{taxa}", taxaTexto());
+  rotulosPreco();
+  // bandeiras
+  document.querySelectorAll('.lang-menu button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
+  $('lang-cur').querySelector('use').setAttribute('href', {"pt-BR":"#fl-br","en-US":"#fl-us","en-CA":"#fl-ca"}[lang]);
+  render();
+}
+
+/* idioma inicial: ?lang= na URL > escolha salva > idioma do navegador (só inglês muda; o resto fica em português) */
+function idiomaInicial(){
+  const u = new URLSearchParams(location.search).get('lang');
+  if(u){ const m = Object.keys(T).find(k=>k.toLowerCase()===u.toLowerCase()); if(m) return m; }
+  const s = ls.get('lang'); if(s && T[s]) return s;
+  const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+  if(/^en-CA/i.test(nav)) return "en-CA";
+  if(/^en/i.test(nav)) return "en-US";
+  return "pt-BR";
+}
+
+/* seletor de bandeiras */
+const langBox = $('lang'), langCur = $('lang-cur');
+function fechaMenu(){ langBox.classList.remove('open'); langCur.setAttribute('aria-expanded','false'); }
+langCur.addEventListener('click', e=>{ e.stopPropagation(); const ab = langBox.classList.toggle('open'); langCur.setAttribute('aria-expanded', ab); });
+document.querySelectorAll('.lang-menu button').forEach(b=>b.addEventListener('click',()=>{
+  ls.set('lang', b.dataset.lang); aplicaIdioma(b.dataset.lang); fechaMenu();
+}));
+document.addEventListener('click', e=>{ if(!langBox.contains(e.target)) fechaMenu(); });
+document.addEventListener('keydown', e=>{ if(e.key==="Escape") fechaMenu(); });
+
+/* cotação do dia (atualiza no máximo a cada 6 horas) */
+async function atualizaCambio(){
+  try{
+    const ult = +(ls.get('cambio_ts')||0);
+    if(Date.now()-ult < 6*3600*1000 && ls.get('cambio')) return;
+    const r = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,CAD-BRL');
+    if(!r.ok) return;
+    const j = await r.json();
+    const usd = parseFloat(j.USDBRL && j.USDBRL.bid), cad = parseFloat(j.CADBRL && j.CADBRL.bid);
+    if(usd>1 && cad>1){
+      CAMBIO = {USD:usd, CAD:cad, data:(j.USDBRL.create_date||"").slice(0,10)};
+      ls.set('cambio', JSON.stringify(CAMBIO)); ls.set('cambio_ts', String(Date.now()));
+      if(ehEn()) aplicaIdioma(LANG);
+    }
+  }catch(e){}
+}
+
 ['f-cidade','f-tipo','f-quartos','f-preco','f-ordem'].forEach(id=>$(id).addEventListener('change',render));
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
   const on=c.getAttribute('aria-pressed')!=='true'; c.setAttribute('aria-pressed',on);
@@ -393,7 +687,8 @@ $('limpar').addEventListener('click',()=>{
   ['f-cidade','f-tipo','f-preco'].forEach(id=>$(id).value=''); $('f-quartos').value='0'; $('f-ordem').value='dest';
   extras.clear(); document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false')); render();
 });
-render();
+aplicaIdioma(idiomaInicial());
+atualizaCambio();
 document.getElementById('ano').textContent = new Date().getFullYear();
 </script>
 </body>
