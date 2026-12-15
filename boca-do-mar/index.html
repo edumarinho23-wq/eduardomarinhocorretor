@@ -51,6 +51,17 @@ img{display:block}
 .cc-foto{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#8cc8ee;border:2px solid #ffce5c;display:flex;align-items:flex-end;justify-content:center;flex:none}
 .cc-foto img{width:100%;height:auto;margin-bottom:-30%}
 .cc-txt{display:flex;flex-direction:column;gap:2px}.cc-txt b{font-size:19px;font-weight:600}.cc-sm{font-size:13px;color:#d7e6f4}
+.obras-tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 14px;border-radius:999px;background:rgba(255,206,92,.16);border:1px solid rgba(255,206,92,.5);color:#ffce5c;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.obras-dot{width:9px;height:9px;border-radius:50%;background:#e8452c;box-shadow:0 0 0 0 rgba(232,69,44,.6);animation:obpulse 2s infinite}
+@keyframes obpulse{70%{box-shadow:0 0 0 9px rgba(232,69,44,0)}100%{box-shadow:0 0 0 0 rgba(232,69,44,0)}}
+@media (prefers-reduced-motion:reduce){.obras-dot{animation:none}}
+.obras-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.obras-grid figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.obras-grid img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block;background:#123f73}
+.obras-grid .obras-big{grid-column:1/-1}
+.obras-grid .obras-big img{aspect-ratio:16/8;border-radius:22px}
+.obras-grid figcaption{font-size:15px;line-height:1.45;color:#fbebd5;opacity:.9}
+@media (max-width:760px){.obras-grid{grid-template-columns:1fr}.obras-grid .obras-big img{aspect-ratio:16/10}}
 .numeros{background:#123f73;padding:clamp(26px,4vw,40px) 0;border-top:3px solid #ffce5c}
 .numeros-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
 .numeros-grid div{display:flex;flex-direction:column;gap:4px;border-left:3px solid #ffce5c;padding-left:14px}
@@ -156,10 +167,18 @@ var EN={
   a4b:"Historic center", a4:"São Bernardo Mother Church (construction began in the 1860s), the Cacimba do Conselho well and colonial houses.",
   a5b:"A town of about 24,500 people", a5:"A calm pace for living, vacationing or investing (IBGE, 2022 Census).",
   ch1:"· town of São Bernardo de Alcobaça founded", ch2b:"August", ch2:"· feast of Saint Bernard, the patron saint", ch3b:"Jul–Nov", ch3:"· humpback whale season",
+  obTag:"Real drone footage", obH2:'Construction <span class="chunk" style="color: #ffce5c">in progress</span>',
+  obP:"Boca do Mar is already taking shape. See the oceanfront site, with streets being opened and machines at work.",
+  obC1:"Aerial view of the site: streets opened and machines at work, right on the oceanfront.", obAlt1:"Aerial view of the Boca do Mar construction site facing the ocean, with streets opened and machines at work",
+  obC2:"Streets being opened and curbs being laid.", obAlt2:"Community streets being opened and curbs being laid",
+  obC3:"The community's land, right next to the beach.", obAlt3:"Community land next to the beach, with red-dirt streets",
+  obC4:"The beachfront avenue that leads to the community.", obAlt4:"Alcobaça's beachfront avenue leading to the community",
+  obBtn:"I'd like to visit the site",
   wa:{h:"Hello, Eduardo! I'd like to know more about the Boca do Mar community.",
       valores:"Hello, Eduardo! I'd like to receive prices and terms for Boca do Mar.",
       lotes:"Hello, Eduardo! I'd like to see the available lots at Boca do Mar.",
-      tabela:"Hello, Eduardo! I'd like to receive the Boca do Mar price table."}
+      tabela:"Hello, Eduardo! I'd like to receive the Boca do Mar price table.",
+      visita:"Hello, Eduardo! I saw the Boca do Mar construction photos and I'd like to schedule a visit to the site."}
 };
 var MAP={
   "pt-BR":{quadra:"Quadra",lote:"Lote",disp:" — disponível na tabela",fora:" — fora da tabela",foraOpt:" (fora da tabela)",sel:"Lote selecionado",
@@ -252,21 +271,24 @@ function brl(v){return "R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,m
 function simulacao(q,n,cond){
   var tab=PRECOS[q+parseInt(n,10)]; if(!tab) return null;
   var liq=Math.round(tab*90)/100, en=LANG!=="pt-BR";
+  /* Em inglês, todos os valores da simulação vão na moeda do idioma (US$ ou CA$),
+     convertidos pela cotação do dia; o valor em reais fica só como referência. */
+  function m(v){return en?pre()+Math.round(v/CAMBIO[cur()]).toLocaleString(LANG):brl(v)}
   var planos=[[1,0,0],[.10,84,.01],[.20,12,0],[.30,18,0],[.40,24,0]];
   var linhas=planos.map(function(p,k){
-    if(k===0) return (en?"Cash (single payment): ":"À vista (pagamento único): ")+brl(liq);
+    if(k===0) return (en?"Cash (single payment): ":"À vista (pagamento único): ")+m(liq);
     var ent=Math.round(liq*p[0]*100)/100,saldo=liq-ent,parc=p[2]?saldo*p[2]/(1-Math.pow(1+p[2],-p[1])):saldo/p[1];
     parc=Math.round(parc*100)/100;
-    return en ? (Math.round(p[0]*100)+"% down ("+brl(ent)+") + "+p[1]+" monthly payments of "+(p[2]?"≈ ":"")+brl(parc)+(p[2]?" (1% interest/month)":" interest-free"))
+    return en ? (Math.round(p[0]*100)+"% down ("+m(ent)+") + "+p[1]+" monthly payments of "+(p[2]?"≈ ":"")+m(parc)+(p[2]?" (1% interest/month)":" interest-free"))
               : ("Entrada de "+Math.round(p[0]*100)+"% ("+brl(ent)+") + "+p[1]+"x de "+(p[2]?"≈ ":"")+brl(parc)+(p[2]?" (juros de 1% a.m.)":" sem juros"));
   });
   var escolhidas = cond>=0 ? [linhas[cond]] : linhas;
-  var aprox="";
-  if(en){var c=LANG==="en-CA"?"CAD":"USD";aprox=" (≈ "+(c==="CAD"?"CA$ ":"US$ ")+Math.round(liq/CAMBIO[c]).toLocaleString(LANG)+")"}
+  var ref=function(v){return en?" ("+brl(v)+")":""};
   return {tab:tab,liq:liq,texto:
-    (en?"💰 List price: ":"💰 Valor de tabela: ")+brl(tab)+"\n"+
-    (en?"🏷️ With the 10% launch discount: ":"🏷️ Com 10% de desconto de lançamento: ")+brl(liq)+aprox+"\n\n"+
-    (en?"📊 Simulation:\n":"📊 Simulação:\n")+escolhidas.map(function(t,k){return (escolhidas.length>1?(k+1)+") ":"• ")+t}).join("\n")+"\n\n"+
+    (en?"💰 List price: ":"💰 Valor de tabela: ")+m(tab)+ref(tab)+"\n"+
+    (en?"🏷️ With the 10% launch discount: ":"🏷️ Com 10% de desconto de lançamento: ")+m(liq)+ref(liq)+"\n\n"+
+    (en?"📊 Simulation in "+fmt("{cur}")+":\n":"📊 Simulação:\n")+escolhidas.map(function(t,k){return (escolhidas.length>1?(k+1)+") ":"• ")+t}).join("\n")+"\n\n"+
+    (en?"💱 Exchange rate: "+fmt("{taxa}")+". Payments are made in Brazilian reais (R$); "+(LANG==="en-CA"?"CA$":"US$")+" amounts are estimates at the day's rate.\n":"")+
     (en?"(Price table dated Dec 11, 2026 — to be confirmed by the broker.)":"(Tabela de 11/12/2026 — valores sujeitos a confirmação do corretor.)")};
 }
 function msgSimulacao(q,n,cond){
@@ -373,6 +395,24 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 </div>
 <img src="img/aerea-cidade.jpg" data-i18n-alt="altAerea" alt="Vista aérea do Boca do Mar entre a praia e a cidade de Alcobaça" style="width: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; border-radius: 22px">
+</div>
+</section>
+
+<!-- OBRAS EM ANDAMENTO -->
+<section id="obras" class="obras" style="background: #0c3a66; padding: clamp(56px,7vw,104px) 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 780px">
+<span class="obras-tag"><span class="obras-dot" aria-hidden="true"></span><span data-i18n="obTag">Imagens reais de drone</span></span>
+<h2 data-i18n="obH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase">Obras em <span class="chunk" style="color: #ffce5c">andamento</span></h2>
+<p data-i18n="obP" style="margin: 0; font-size: 18px; line-height: 1.6">O Boca do Mar já está saindo do papel. Veja o terreno de frente para o mar, com as ruas sendo abertas e as máquinas trabalhando.</p>
+</div>
+<div class="obras-grid">
+<figure class="obras-big"><img src="img/obra-1.jpg" loading="lazy" width="1600" height="800" data-i18n-alt="obAlt1" alt="Vista aérea da obra do Boca do Mar de frente para o mar, com ruas abertas e máquinas trabalhando"><figcaption data-i18n="obC1">Vista aérea do terreno: ruas abertas e máquinas trabalhando, de frente para o mar.</figcaption></figure>
+<figure><img src="img/obra-2.jpg" loading="lazy" width="1200" height="750" data-i18n-alt="obAlt2" alt="Ruas do condomínio sendo abertas e recebendo o meio-fio"><figcaption data-i18n="obC2">Ruas sendo abertas e recebendo o meio-fio.</figcaption></figure>
+<figure><img src="img/obra-3.jpg" loading="lazy" width="1200" height="750" data-i18n-alt="obAlt3" alt="Área do condomínio ao lado da praia, com as ruas em terra vermelha"><figcaption data-i18n="obC3">A área do condomínio, colada na praia.</figcaption></figure>
+<figure><img src="img/obra-4.jpg" loading="lazy" width="1200" height="750" data-i18n-alt="obAlt4" alt="Avenida da orla de Alcobaça que leva até o condomínio"><figcaption data-i18n="obC4">A avenida da orla que leva até o condomínio.</figcaption></figure>
+</div>
+<a data-i18n="obBtn" class="btn" data-wa="visita" href="https://wa.me/5573981113030?text=Ol%C3%A1%2C%20Eduardo!%20Vi%20as%20fotos%20da%20obra%20do%20Boca%20do%20Mar%20e%20quero%20agendar%20uma%20visita%20ao%20terreno." target="_blank" rel="noopener" style="background: #ffce5c; color: #123f73; align-self: flex-start">Quero visitar o terreno</a>
 </div>
 </section>
 
