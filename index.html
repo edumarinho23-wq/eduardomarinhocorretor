@@ -89,6 +89,12 @@ section{padding:clamp(64px,8vw,110px) 0}
 .feature-body h2{font-weight:800;font-size:clamp(32px,4.6vw,58px)}
 .feature-body p{margin:0;font-size:18px;color:#e6eefb}
 .feature-body .btn{align-self:flex-start;margin-top:6px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px}
+.feature-grid .feature-body h2{font-size:clamp(30px,3.4vw,46px)}
+.feature-grid .feature-card{min-height:520px}
+.feature-card.farol{background:#1f2556}
+.feature-card.farol::before{background:linear-gradient(180deg,rgba(21,26,63,0) 20%,rgba(21,26,63,.9) 100%)}
+.feature-card.farol .tag{background:#e9be6a;color:#151a3f}
 
 /* imóveis */
 .fbox{background:#fff;border-radius:22px;padding:22px;box-shadow:0 1px 0 var(--line),0 12px 30px rgba(20,39,94,.06);margin-bottom:22px;display:flex;flex-direction:column;gap:16px}
@@ -197,6 +203,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <nav class="menu" data-i18n-aria="menuAria" aria-label="Menu principal">
       <a href="#imoveis" data-i18n="mImoveis">Imóveis</a>
       <a href="boca-do-mar/">Boca do Mar</a>
+      <a href="farol-dos-abrolhos/">Farol dos Abrolhos</a>
       <a href="#sobre" data-i18n="mSobre">Sobre</a>
       <a href="#contato" data-i18n="mContato">Contato</a>
     </nav>
@@ -231,7 +238,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <section class="feature">
-  <div class="wrap">
+  <div class="wrap feature-grid">
     <a class="feature-card" href="boca-do-mar/">
       <img src="img/boca-portal.jpg" data-i18n-alt="altBoca" alt="Portal de entrada do Condomínio Boca do Mar, de frente para a praia" loading="lazy">
       <div class="feature-body">
@@ -239,6 +246,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <h2>Condomínio Boca do Mar</h2>
         <p id="feat-p">Lotes de frente para o mar em Nova Alcobaça (BA), a partir de R$ 119.997 com entrada de 10%. Piscina praia, quadras, academia e portaria.</p>
         <span class="btn btn-gold" data-i18n="featBtn">Conhecer o Boca do Mar →</span>
+      </div>
+    </a>
+    <a class="feature-card farol" href="farol-dos-abrolhos/">
+      <img src="img/farol-abrolhos.jpg" data-i18n-alt="altFarol" alt="Pôr do sol sobre o mar em frente ao portal do Condomínio Farol dos Abrolhos" loading="lazy">
+      <div class="feature-body">
+        <span class="tag" data-i18n="featTag2">Obras em andamento</span>
+        <h2>Condomínio Farol dos Abrolhos</h2>
+        <p data-i18n="featP2">Lotes de 420 a 700 m² à beira-mar em Alcobaça (BA), a 900 m do farol. Portaria 24 horas, piscina, quadras e deck na lagoa.</p>
+        <span class="btn btn-gold" data-i18n="featBtn2">Conhecer o Farol dos Abrolhos →</span>
       </div>
     </a>
   </div>
@@ -361,6 +377,9 @@ const T = {
     featTag:"Lançamento · Vendas abertas",
     featP:"Lotes de frente para o mar em Nova Alcobaça (BA), a partir de {preco} com entrada de 10%. Piscina praia, quadras, academia e portaria.",
     featBtn:"Conhecer o Boca do Mar →",
+    altFarol:"Pôr do sol sobre o mar em frente ao portal do Condomínio Farol dos Abrolhos", featTag2:"Obras em andamento",
+    featP2:"Lotes de 420 a 700 m² à beira-mar em Alcobaça (BA), a 900 m do farol. Portaria 24 horas, piscina, quadras e deck na lagoa.",
+    featBtn2:"Conhecer o Farol dos Abrolhos →", consulte:"Valores sob consulta",
     imEyebrow:"Imóveis à venda", imH2:"Oportunidades selecionadas",
     imP:"Use os filtros para achar o imóvel ideal e clique em “Quero saber mais” para receber fotos, vídeo e detalhes no WhatsApp.",
     fAria:"Filtrar imóveis", fCidade:"Cidade", fTipo:"Tipo", fQuartos:"Quartos", fPreco:"Valor", fOrdem:"Ordenar por",
@@ -405,6 +424,9 @@ const T = {
     featTag:"New launch · Now selling",
     featP:"Oceanfront lots in Nova Alcobaça, Bahia, starting at {preco} with 10% down. Beach-entry pool, sports courts, fitness center and gated entrance.",
     featBtn:"Discover Boca do Mar →",
+    altFarol:"Sunset over the sea in front of the Farol dos Abrolhos entrance", featTag2:"Under construction",
+    featP2:"Oceanfront lots of 4,521–7,535 sq ft in Alcobaça, Bahia, 0.6 miles from the lighthouse. 24-hour gatehouse, pool, sports courts and a lagoon deck.",
+    featBtn2:"Discover Farol dos Abrolhos →", consulte:"Price on request",
     imEyebrow:"Properties for sale", imH2:"Hand-picked opportunities",
     imP:"Use the filters to find the right property, then tap “Learn more” to get photos, video and details on WhatsApp.",
     fAria:"Filter properties", fCidade:"City", fTipo:"Type", fQuartos:"Bedrooms", fPreco:"Price", fOrdem:"Sort by",
@@ -437,6 +459,7 @@ const T = {
 };
 /* Inglês do Canadá: mesmos textos com grafia canadense e moeda/medidas próprias */
 T["en-CA"] = Object.assign({}, T["en-US"], {
+  featP2:"Oceanfront lots of 4,521–7,535 sq ft (420–700 m²) in Alcobaça, Bahia, 900 m from the lighthouse. 24-hour gatehouse, pool, sports courts and a lagoon deck.",
   title:"Eduardo Marinho | Real Estate Broker in Teixeira de Freitas, Bahia, Brazil",
   featP:"Oceanfront lots in Nova Alcobaça, Bahia, starting at {preco} with 10% down. Beach-entry pool, sports courts, fitness centre and gated entrance.",
   ctaP:"I have other listings that aren't on the website yet. Tell me the neighbourhood, size and price range you have in mind.",
@@ -496,7 +519,13 @@ const IMOVEIS = [
    cidade:"Alcobaça", tipo:"lote", img:"boca-portal.jpg", pos:"center",
    quartos:0, suite:false, vagas:0, cond:true, praia:true, pronta:false, terreno:1183, valor:119997, aPartir:true,
    specs:["Lotes de 240 a 1.183 m²","Entrada de 10%","Piscina praia","Portaria"],
-   specsEn:["Lots: {240-1183}","10% down payment","Beach-entry pool","Gated entrance"], link:"boca-do-mar/"}
+   specsEn:["Lots: {240-1183}","10% down payment","Beach-entry pool","Gated entrance"], link:"boca-do-mar/"},
+  {t:"Lotes no Farol dos Abrolhos", en:"Lots at Farol dos Abrolhos",
+   loc:"Alcobaça/BA · Beira-mar", locEn:"Alcobaça, Bahia · Oceanfront",
+   cidade:"Alcobaça", tipo:"lote", img:"farol-abrolhos.jpg", pos:"60% center",
+   quartos:0, suite:false, vagas:0, cond:true, praia:true, pronta:false, terreno:700, valor:null, consulte:true,
+   specs:["Lotes de 420 a 700 m²","A 900 m do farol","Portaria 24 horas","Piscina e quadras"],
+   specsEn:["Lots: {420-700}","Near the lighthouse","24-hour gatehouse","Pool and sports courts"], link:"farol-dos-abrolhos/"}
 ];
 
 /* ================= ESTADO E FORMATAÇÃO ================= */
@@ -547,7 +576,9 @@ function card(i){
   const specs = ehEn() ? i.specsEn.map(s=>tx(medidas(s))) : i.specs;
   const loc = ehEn() ? tx(i.locEn) : i.loc;
   let precoHtml;
-  if(ehEn()){
+  if(i.consulte){
+    precoHtml = `<b>${L().consulte}</b>`;
+  } else if(ehEn()){
     precoHtml = `${i.deValor?`<s>${preco(i.deValor)}</s>`:""}<b>${i.aPartir?`<small>${L().aPartir}</small>`:""}${preco(i.valor)}</b><span class="brl">≈ R$ ${num(i.valor)} (BRL)</span>`;
   } else {
     precoHtml = `${i.deValor?`<s>${preco(i.deValor)}</s>`:""}<b>${i.aPartir?L().aPartir:""}${preco(i.valor)}</b>`;
@@ -577,12 +608,13 @@ function render(){
     (!cidade || i.cidade===cidade) &&
     (!tipo || i.tipo===tipo) &&
     (!q || i.quartos>=q) &&
-    (pmin===null || i.valor>=pmin) && (pmax===null || i.valor<=pmax) &&
+    ((pmin===null && pmax===null) || (!i.consulte && (pmin===null || i.valor>=pmin) && (pmax===null || i.valor<=pmax))) &&
     (!extras.has('cond') || i.cond) && (!extras.has('praia') || i.praia) &&
     (!extras.has('suite') || i.suite) && (!extras.has('vagas') || i.vagas>=2) &&
     (!extras.has('pronta') || i.pronta));
-  if(ordem==='menor') lista.sort((a,b)=>a.valor-b.valor);
-  if(ordem==='maior') lista.sort((a,b)=>b.valor-a.valor);
+  const val=(i,f)=>i.consulte?f:i.valor;
+  if(ordem==='menor') lista.sort((a,b)=>val(a,Infinity)-val(b,Infinity));
+  if(ordem==='maior') lista.sort((a,b)=>val(b,-Infinity)-val(a,-Infinity));
   if(ordem==='terreno') lista.sort((a,b)=>b.terreno-a.terreno);
   const n=lista.length;
   $('count').innerHTML = n ? `<b>${n}</b> ${L().achados(n)}` : L().nenhum;
