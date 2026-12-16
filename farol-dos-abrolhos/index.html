@@ -105,6 +105,11 @@ header{position:absolute;left:0;right:0;top:0;z-index:5}
 @media(max-width:560px){.obras-grid{grid-template-columns:1fr 1fr}.obras-grid .big img{aspect-ratio:16/10}.obras-grid figure:last-child{grid-column:1/-1}}
 .obras-lay>.video-box{position:sticky;top:20px}
 
+/* vídeos */
+.videos{background:var(--navy)}
+.videos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:22px;justify-content:center}
+.videos-grid .video-box video{background:#000}
+@media(max-width:620px){.videos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 /* lazer */
 .lazer-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
 .clube{position:relative;border-radius:18px;overflow:hidden}
@@ -186,6 +191,9 @@ var EN={
   introP2:"Build the home of your dreams in a harmonious, well-planned community — a perfect blend of contemporary style and nature.",
   inf1:"Fully paved streets", inf2:"Water supply network", inf3:"Storm drainage", inf4:"Electricity",
   altFrente:"Aerial view of the community entrance facing the beach",
+  vidEyebrow:"On video", vidH2:'Feet in the sand. <em>For real!</em>',
+  vidP:"See the community, the waterfront and the sea of Alcobaça in drone footage. Tap to watch with sound.",
+  ariaV1:"Aerial video of the Farol dos Abrolhos community and the Alcobaça beach", ariaV2:"Video of the waterfront and the streets of the Farol dos Abrolhos community",
   obTag:"Real photos and video of the site", obH2:'Construction <em>in progress</em>',
   obP:"Farol dos Abrolhos is already becoming a reality: the gatehouse is finished, the streets are open, and the pool and clubhouse are being built.",
   som:"Turn on sound", somOff:"Mute", ariaVideo:"Construction video of the Farol dos Abrolhos community",
@@ -294,6 +302,8 @@ document.addEventListener('DOMContentLoaded',function(){
     }
     b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){var p=v.play();if(p&&p.catch)p.catch(function(){})}somTexto()});
   }
+  /* só um vídeo tocando com som por vez */
+  document.querySelectorAll('.videos video').forEach(function(x){x.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==x)o.pause()})})});
   aplica();
 });
 })();
@@ -366,6 +376,21 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 </div>
 <div class="moldura"><img src="img/frente-mar.jpg" data-i18n-alt="altFrente" alt="Vista aérea do portal do condomínio de frente para a praia" loading="lazy" width="1200" height="672"></div>
+</div>
+</section>
+
+<!-- VÍDEOS -->
+<section id="videos" class="videos">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px;align-items:center;text-align:center">
+<div class="col" style="gap:12px;align-items:center;max-width:720px">
+<p data-i18n="vidEyebrow" class="eyebrow">Em vídeo</p>
+<h2 data-i18n="vidH2" class="h2">Pé na areia. <em>De verdade!</em></h2>
+<p data-i18n="vidP" class="lead">Veja o condomínio, a orla e o mar de Alcobaça pelas imagens de drone. Toque para assistir com som.</p>
+</div>
+<div class="videos-grid">
+<div class="video-box"><video src="img/video-1.mp4" poster="img/video-1-capa.jpg" controls playsinline preload="none" data-i18n-aria="ariaV1" aria-label="Vídeo do Condomínio Farol dos Abrolhos visto do alto, com a praia de Alcobaça"></video></div>
+<div class="video-box"><video src="img/video-2.mp4" poster="img/video-2-capa.jpg" controls playsinline preload="none" data-i18n-aria="ariaV2" aria-label="Vídeo da orla e das ruas do Condomínio Farol dos Abrolhos"></video></div>
+</div>
 </div>
 </section>
 
