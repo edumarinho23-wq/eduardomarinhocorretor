@@ -62,6 +62,11 @@ img{display:block}
 .obras-grid .obras-big img{aspect-ratio:16/8;border-radius:22px}
 .obras-grid figcaption{font-size:15px;line-height:1.45;color:#fbebd5;opacity:.9}
 @media (max-width:760px){.obras-grid{grid-template-columns:1fr}.obras-grid .obras-big img{aspect-ratio:16/10}}
+.obras-video{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:4/3;max-width:960px;width:100%;align-self:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.obras-video video{display:block;width:100%;height:100%;object-fit:cover}
+.obras-som{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:rgba(12,58,102,.88);color:#fff;font:600 14px Jost,sans-serif;cursor:pointer}
+.obras-som:focus-visible{outline:3px solid #ffce5c;outline-offset:3px}
+.obras-vcap{text-align:center;font-size:15px;line-height:1.45;color:#fbebd5;opacity:.9;margin:-16px 0 0}
 .numeros{background:#123f73;padding:clamp(26px,4vw,40px) 0;border-top:3px solid #ffce5c}
 .numeros-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
 .numeros-grid div{display:flex;flex-direction:column;gap:4px;border-left:3px solid #ffce5c;padding-left:14px}
@@ -174,6 +179,8 @@ var EN={
   obC3:"The community's land, right next to the beach.", obAlt3:"Community land next to the beach, with red-dirt streets",
   obC4:"The beachfront avenue that leads to the community.", obAlt4:"Alcobaça's beachfront avenue leading to the community",
   obBtn:"I'd like to visit the site",
+  obVidC:"From the Alcobaça lighthouse, along the beachfront, to the Boca do Mar construction site — drone video.",
+  obVidAria:"Drone video: from the Alcobaça lighthouse along the beachfront to the Boca do Mar construction site",
   wa:{h:"Hello, Eduardo! I'd like to know more about the Boca do Mar community.",
       valores:"Hello, Eduardo! I'd like to receive prices and terms for Boca do Mar.",
       lotes:"Hello, Eduardo! I'd like to see the available lots at Boca do Mar.",
@@ -406,6 +413,11 @@ document.addEventListener('DOMContentLoaded',function(){
 <h2 data-i18n="obH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase">Obras em <span class="chunk" style="color: #ffce5c">andamento</span></h2>
 <p data-i18n="obP" style="margin: 0; font-size: 18px; line-height: 1.6">O Boca do Mar já está saindo do papel. Veja o terreno de frente para o mar, com as ruas sendo abertas e as máquinas trabalhando.</p>
 </div>
+<div class="obras-video">
+<video id="video-obras" src="img/obra-video.mp4" poster="img/obra-video-capa.jpg" muted loop playsinline preload="metadata" data-i18n-aria="obVidAria" aria-label="Vídeo de drone: do farol de Alcobaça pela orla até a obra do Boca do Mar"></video>
+<button type="button" class="obras-som" id="obras-som"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Ativar o som</span></button>
+</div>
+<p class="obras-vcap" data-i18n="obVidC">Do farol de Alcobaça, pela orla, até a obra do Boca do Mar — vídeo de drone.</p>
 <div class="obras-grid">
 <figure class="obras-big"><img src="img/obra-1.jpg" loading="lazy" width="1600" height="800" data-i18n-alt="obAlt1" alt="Vista aérea da obra do Boca do Mar de frente para o mar, com ruas abertas e máquinas trabalhando"><figcaption data-i18n="obC1">Vista aérea do terreno: ruas abertas e máquinas trabalhando, de frente para o mar.</figcaption></figure>
 <figure><img src="img/obra-2.jpg" loading="lazy" width="1200" height="750" data-i18n-alt="obAlt2" alt="Ruas do condomínio sendo abertas e recebendo o meio-fio"><figcaption data-i18n="obC2">Ruas sendo abertas e recebendo o meio-fio.</figcaption></figure>
@@ -941,5 +953,19 @@ document.addEventListener('DOMContentLoaded',function(){
   <button type="button" data-lang="en-CA" lang="en-CA" title="English (Canada)" aria-label="English (Canada)" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#fl-ca"/></svg></button>
 </div>
 <button type="button" class="topo" id="topo" data-i18n-aria="topo" aria-label="Voltar ao topo" title="Topo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+/* vídeo da obra: toca sem som quando aparece na tela; o botão liga o som */
+(function(){
+  var v=document.getElementById('video-obras'),b=document.getElementById('obras-som');if(!v||!b)return;
+  function en(){return (document.documentElement.lang||'pt-BR')!=='pt-BR'}
+  function txt(){b.querySelector('span').textContent=v.muted?(en()?'Turn on sound':'Ativar o som'):(en()?'Mute':'Tirar o som')}
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35}).observe(v);
+  }
+  b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){var p=v.play();if(p&&p.catch)p.catch(function(){})}txt()});
+  if(window.BM&&BM.onLang)BM.onLang(txt);
+  txt();
+})();
+</script>
 </body>
 </html>
