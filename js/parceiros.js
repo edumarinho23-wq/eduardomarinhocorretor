@@ -25,7 +25,7 @@
   };
 
   /* Endereço da planilha (Google Apps Script). Vazio = contador desligado. */
-  var PLANILHA = "";
+  var PLANILHA = "https://script.google.com/macros/s/AKfycbyGveWpPeOlyCz1eD5dR0Ag8rRejsfBbFgNabe_7BZBPVnkCUiD4kSWlxWXEYlnGdVtqA/exec";
 
   var DIAS = 90, CHAVE = "parceiro_ref", VISITANTE = "parceiro_vid";
   var ls = {
