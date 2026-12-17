@@ -18,6 +18,9 @@
    ===================================================================== */
 (function(){
   var PARCEIROS = {
+    clauves: "Clauves",
+    davi: "Davi Catalunia",
+    simone: "Simone",
     teste: "Parceiro de teste"
   };
 
