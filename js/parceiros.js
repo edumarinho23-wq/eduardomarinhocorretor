@@ -21,6 +21,7 @@
     clauves: "Clauves",
     davi: "Davi Catalunia",
     simone: "Simone",
+    aldeci: "Aldeci",
     teste: "Parceiro de teste"
   };
 
