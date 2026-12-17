@@ -95,6 +95,10 @@ section{padding:clamp(64px,8vw,110px) 0}
 .feature-card.farol{background:#1f2556}
 .feature-card.farol::before{background:linear-gradient(180deg,rgba(21,26,63,0) 20%,rgba(21,26,63,.9) 100%)}
 .feature-card.farol .tag{background:#e9be6a;color:#151a3f}
+.feature-card.porto{background:#231b15}
+.feature-card.porto::before{background:linear-gradient(180deg,rgba(20,14,10,0) 20%,rgba(20,14,10,.9) 100%)}
+.feature-card.porto .tag{background:#c48a58;color:#fff}
+@media(min-width:1000px){.feature-grid .feature-card.porto{grid-column:1/-1;min-height:440px}}
 
 /* imóveis */
 .fbox{background:#fff;border-radius:22px;padding:22px;box-shadow:0 1px 0 var(--line),0 12px 30px rgba(20,39,94,.06);margin-bottom:22px;display:flex;flex-direction:column;gap:16px}
@@ -204,6 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#imoveis" data-i18n="mImoveis">Imóveis</a>
       <a href="boca-do-mar/">Boca do Mar</a>
       <a href="farol-dos-abrolhos/">Farol dos Abrolhos</a>
+      <a href="porto-madeira/">Porto Madeira</a>
       <a href="#sobre" data-i18n="mSobre">Sobre</a>
       <a href="#contato" data-i18n="mContato">Contato</a>
     </nav>
@@ -255,6 +260,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <h2>Condomínio Farol dos Abrolhos</h2>
         <p data-i18n="featP2">Lotes de 420 a 700 m² à beira-mar em Alcobaça (BA), a 900 m do farol. Portaria 24 horas, piscina, quadras e deck na lagoa.</p>
         <span class="btn btn-gold" data-i18n="featBtn2">Conhecer o Farol dos Abrolhos →</span>
+      </div>
+    </a>
+    <a class="feature-card porto" href="porto-madeira/">
+      <img src="img/porto-madeira.jpg" data-i18n-alt="altPorto" alt="Portaria principal do Condomínio Porto Madeira ao entardecer" loading="lazy">
+      <div class="feature-body">
+        <span class="tag" data-i18n="featTag3">Teixeira de Freitas</span>
+        <h2>Condomínio Porto Madeira</h2>
+        <p data-i18n="featP3">Lazer completo à beira do lago, a 1 minuto do Shopping Pátio Mix, e projetos de casas de arquitetos da região.</p>
+        <span class="btn btn-gold" data-i18n="featBtn3">Conhecer o Porto Madeira →</span>
       </div>
     </a>
   </div>
@@ -379,7 +393,9 @@ const T = {
     featBtn:"Conhecer o Boca do Mar →",
     altFarol:"Pôr do sol sobre o mar em frente ao portal do Condomínio Farol dos Abrolhos", featTag2:"Obras em andamento",
     featP2:"Lotes de 420 a 700 m² à beira-mar em Alcobaça (BA), a 900 m do farol. Portaria 24 horas, piscina, quadras e deck na lagoa.",
-    featBtn2:"Conhecer o Farol dos Abrolhos →", consulte:"Valores sob consulta",
+    featBtn2:"Conhecer o Farol dos Abrolhos →",
+    altPorto:"Portaria principal do Condomínio Porto Madeira ao entardecer", featTag3:"Teixeira de Freitas",
+    featP3:"Lazer completo à beira do lago, a 1 minuto do Shopping Pátio Mix, e projetos de casas de arquitetos da região.", featBtn3:"Conhecer o Porto Madeira →", consulte:"Valores sob consulta",
     imEyebrow:"Imóveis à venda", imH2:"Oportunidades selecionadas",
     imP:"Use os filtros para achar o imóvel ideal e clique em “Quero saber mais” para receber fotos, vídeo e detalhes no WhatsApp.",
     fAria:"Filtrar imóveis", fCidade:"Cidade", fTipo:"Tipo", fQuartos:"Quartos", fPreco:"Valor", fOrdem:"Ordenar por",
@@ -426,7 +442,9 @@ const T = {
     featBtn:"Discover Boca do Mar →",
     altFarol:"Sunset over the sea in front of the Farol dos Abrolhos entrance", featTag2:"Under construction",
     featP2:"Oceanfront lots of 4,521–7,535 sq ft in Alcobaça, Bahia, 0.6 miles from the lighthouse. 24-hour gatehouse, pool, sports courts and a lagoon deck.",
-    featBtn2:"Discover Farol dos Abrolhos →", consulte:"Price on request",
+    featBtn2:"Discover Farol dos Abrolhos →",
+    altPorto:"Porto Madeira main entrance at sunset", featTag3:"Teixeira de Freitas",
+    featP3:"Complete leisure by the lake, 1 minute from Pátio Mix shopping mall, with house designs by local architects.", featBtn3:"Discover Porto Madeira →", consulte:"Price on request",
     imEyebrow:"Properties for sale", imH2:"Hand-picked opportunities",
     imP:"Use the filters to find the right property, then tap “Learn more” to get photos, video and details on WhatsApp.",
     fAria:"Filter properties", fCidade:"City", fTipo:"Type", fQuartos:"Bedrooms", fPreco:"Price", fOrdem:"Sort by",
@@ -525,7 +543,13 @@ const IMOVEIS = [
    cidade:"Alcobaça", tipo:"lote", img:"farol-abrolhos.jpg", pos:"60% center",
    quartos:0, suite:false, vagas:0, cond:true, praia:true, pronta:false, terreno:700, valor:null, consulte:true,
    specs:["Lotes de 420 a 700 m²","A 900 m do farol","Portaria 24 horas","Piscina e quadras"],
-   specsEn:["Lots: {420-700}","Near the lighthouse","24-hour gatehouse","Pool and sports courts"], link:"farol-dos-abrolhos/"}
+   specsEn:["Lots: {420-700}","Near the lighthouse","24-hour gatehouse","Pool and sports courts"], link:"farol-dos-abrolhos/"},
+  {t:"Lotes no Porto Madeira", en:"Lots at Porto Madeira",
+   loc:"Teixeira de Freitas · Condomínio", locEn:"Teixeira de Freitas · Gated community",
+   cidade:"Teixeira de Freitas", tipo:"lote", img:"porto-madeira.jpg", pos:"center",
+   quartos:0, suite:false, vagas:0, cond:true, praia:false, pronta:false, terreno:0, valor:null, consulte:true,
+   specs:["Lazer à beira do lago","Piscinas e academia","Complexo esportivo","1 min do Pátio Mix"],
+   specsEn:["Leisure area by the lake","Pools and fitness center","Sports complex","1 min from Pátio Mix mall"], link:"porto-madeira/"}
 ];
 
 /* ================= ESTADO E FORMATAÇÃO ================= */
