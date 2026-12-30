@@ -62,6 +62,31 @@ img{display:block}
 .obras-grid .obras-big img{aspect-ratio:16/8;border-radius:22px}
 .obras-grid figcaption{font-size:15px;line-height:1.45;color:#fbebd5;opacity:.9}
 @media (max-width:760px){.obras-grid{grid-template-columns:1fr}.obras-grid .obras-big img{aspect-ratio:16/10}}
+.diario{display:flex;flex-direction:column;gap:20px;padding:clamp(18px,2.6vw,32px);border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,206,92,.35)}
+.diario-top{display:flex;align-items:center;gap:18px}
+.diario-data{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:20px;background:#ffce5c;color:#123f73;line-height:1}
+.diario-data b{font-size:34px;font-weight:700}.diario-data span{font-size:13px;font-weight:600;margin-top:5px;text-transform:uppercase}
+.diario h3,.obras-ant{margin:0;font-size:clamp(22px,2.4vw,30px);font-weight:600;line-height:1.15}
+.diario-top p{margin:6px 0 0;font-size:16px;line-height:1.5;color:#fbebd5}
+.diario-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
+.diario-f{display:flex;flex-direction:column;gap:9px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
+.diario-f img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#123f73}
+.diario-f b{display:block;font-size:16px;font-weight:600;line-height:1.3;color:#ffce5c}
+.diario-f span span{display:block;font-size:14.5px;line-height:1.4;color:#fbebd5;margin-top:2px}
+.diario-f:first-child{grid-column:1/-1}.diario-f:first-child img{border-radius:18px}
+.diario-f:focus-visible,.dz button:focus-visible{outline:3px solid #ffce5c;outline-offset:3px}
+@media (max-width:760px){.diario-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.diario-f img{aspect-ratio:4/3}.diario-f:first-child img{aspect-ratio:16/9}.diario-data{width:70px;height:70px}.diario-data b{font-size:28px}.diario-data span{font-size:12px}}
+.dz{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(5,22,40,.97);color:#fff}
+.dz[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.dz::backdrop{background:rgba(5,22,40,.97)}
+.dz{font-family:Jost,sans-serif}
+.dz-v{flex:1;min-height:0;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:zoom-in}
+.dz-v.z{cursor:grab}
+.dz img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;will-change:transform}
+.obras-grid img{cursor:zoom-in}.obras-grid img:focus-visible{outline:3px solid #ffce5c;outline-offset:3px}
+.dz p{margin:0;padding:0 18px;text-align:center;font-size:16px;line-height:1.4}
+.dz button{width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.dz .dz-x{position:absolute;z-index:2;top:14px;right:14px;background:rgba(5,22,40,.75)}.dz-n{display:flex;align-items:center;gap:12px;font-size:15px;padding-bottom:18px}.dz-n span{min-width:52px;text-align:center}.dz .dz-mais,.dz .dz-menos{background:#ffce5c;color:#123f73}.dz button:disabled{opacity:.4;cursor:default}
 .obras-video{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:4/3;max-width:720px;width:100%;align-self:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .obras-video video{display:block;width:100%;height:100%;object-fit:cover}
 .obras-som{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:rgba(12,58,102,.88);color:#fff;font:600 14px Jost,sans-serif;cursor:pointer}
@@ -172,8 +197,23 @@ var EN={
   a4b:"Historic center", a4:"São Bernardo Mother Church (construction began in the 1860s), the Cacimba do Conselho well and colonial houses.",
   a5b:"A town of about 24,500 people", a5:"A calm pace for living, vacationing or investing (IBGE, 2022 Census).",
   ch1:"· town of São Bernardo de Alcobaça founded", ch2b:"August", ch2:"· feast of Saint Bernard, the patron saint", ch3b:"Jul–Nov", ch3:"· humpback whale season",
+  diH3:"Construction diary", diP:"Drone photos taken on December 29, 2026, block by block. Tap a photo to open it and zoom in.", diMes:"Dec 2026", obAnt:"Earlier updates",
+  diFechar:"Close", diAnt:"Previous photo", diProx:"Next photo", diMais:"Zoom in", diMenos:"Zoom out",
+  di1t:"General aerial view", di1c:"The whole community from above, with the beach on the right.", di1a:"General aerial view: the whole community from above, with the beach on the right.",
+  di2t:"Blocks A, D and F", di2c:"Streets being paved, with curbs along the main avenue.", di2a:"Blocks A, D and F: streets being paved, with curbs along the main avenue.",
+  di3t:"Blocks H, J and L", di3c:"Streets opened, with curbs in place and paving moving ahead.", di3a:"Blocks H, J and L: streets opened, with curbs in place and paving moving ahead.",
+  di4t:"Blocks N, P and R", di4c:"Curbs on the streets, the roundabout and the central median.", di4a:"Blocks N, P and R: curbs on the streets, the roundabout and the central median.",
+  di5t:"Leisure area", di5c:"The land set aside for leisure, in the foreground.", di5a:"Leisure area: the land set aside for leisure, in the foreground.",
+  di6t:"Blocks Q, O and M", di6c:"Paved streets and a crew working on the avenue curbs.", di6a:"Blocks Q, O and M: paved streets and a crew working on the avenue curbs.",
+  di7t:"Blocks K and I", di7c:"Streets paved up to the main avenue.", di7a:"Blocks K and I: streets paved up to the main avenue.",
+  di8t:"Blocks G and E", di8c:"Paved streets, with the ocean just ahead.", di8a:"Blocks G and E: paved streets, with the ocean just ahead.",
+  di9t:"Blocks C and A", di9c:"Paved street, roundabout and machines on site.", di9a:"Blocks C and A: paved street, roundabout and machines on site.",
+  di10t:"Near the beach: blocks E, C and A", di10c:"Paved streets close to the ocean.", di10a:"Near the beach: blocks E, C and A: paved streets close to the ocean.",
+  di11t:"Near the beach: blocks C and A", di11c:"The front of the community, facing the ocean.", di11a:"Near the beach: blocks C and A: the front of the community, facing the ocean.",
+  di12t:"Near the beach: blocks A, D and F", di12c:"Paving under way on the streets near the beach.", di12a:"Near the beach: blocks A, D and F: paving under way on the streets near the beach.",
+  di13t:"Near the beach: blocks A and D", di13c:"Crew laying the pavers, facing the ocean.", di13a:"Near the beach: blocks A and D: crew laying the pavers, facing the ocean.",
   obTag:"Real drone footage · December 2026", obH2:'Construction <span class="chunk" style="color: #ffce5c">in progress</span>',
-  obP:"Boca do Mar is already taking shape. See the oceanfront site, with streets being opened and machines at work.",
+  obP:"Boca do Mar is already taking shape. Follow the progress in the construction diary, block by block.",
   obC1:"Aerial view of the site: streets opened and machines at work, right on the oceanfront.", obAlt1:"Aerial view of the Boca do Mar construction site facing the ocean, with streets opened and machines at work",
   obC2:"Streets being opened and curbs being laid.", obAlt2:"Community streets being opened and curbs being laid",
   obC3:"The community's land, right next to the beach.", obAlt3:"Community land next to the beach, with red-dirt streets",
@@ -413,8 +453,29 @@ document.addEventListener('DOMContentLoaded',function(){
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 780px">
 <span class="obras-tag"><span class="obras-dot" aria-hidden="true"></span><span data-i18n="obTag">Imagens reais de drone · dezembro/2026</span></span>
 <h2 data-i18n="obH2" style="margin: 0; font-weight: 400; font-size: clamp(30px,4vw,54px); line-height: 1.04; text-transform: uppercase">Obras em <span class="chunk" style="color: #ffce5c">andamento</span></h2>
-<p data-i18n="obP" style="margin: 0; font-size: 18px; line-height: 1.6">O Boca do Mar já está saindo do papel. Veja o terreno de frente para o mar, com as ruas sendo abertas e as máquinas trabalhando.</p>
+<p data-i18n="obP" style="margin: 0; font-size: 18px; line-height: 1.6">O Boca do Mar já está saindo do papel. Acompanhe a evolução no diário de obras, quadra por quadra.</p>
 </div>
+<!-- DIÁRIO DE OBRAS: para um novo registro, copie o bloco .diario e coloque o mais recente em cima -->
+<article class="diario" id="diario">
+<div class="diario-top"><div class="diario-data"><b>29</b><span data-i18n="diMes">dez 2026</span></div>
+<div><h3 data-i18n="diH3">Diário de obras</h3><p data-i18n="diP">Fotos de drone feitas em 29 de dezembro de 2026, quadra por quadra. Toque na foto para abrir e dar zoom.</p></div></div>
+<div class="diario-grid">
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/01-aerea-geral.jpg"><img src="img/diario-2026-12-29/01-aerea-geral.jpg" loading="lazy" width="1920" height="1080" data-i18n-alt="di1a" alt="Vista aérea geral: todo o condomínio visto do alto, com a praia à direita."><span><b data-i18n="di1t">Vista aérea geral</b><span data-i18n="di1c">Todo o condomínio visto do alto, com a praia à direita.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/02-quadras-a-d-f.jpg"><img src="img/diario-2026-12-29/02-quadras-a-d-f-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di2a" alt="Quadras A, D e F: calçamento em execução nas ruas e meio-fio na avenida principal."><span><b data-i18n="di2t">Quadras A, D e F</b><span data-i18n="di2c">Calçamento em execução nas ruas e meio-fio na avenida principal.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/03-quadras-h-j-l.jpg"><img src="img/diario-2026-12-29/03-quadras-h-j-l-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di3a" alt="Quadras H, J e L: ruas abertas, com meio-fio, e calçamento avançando."><span><b data-i18n="di3t">Quadras H, J e L</b><span data-i18n="di3c">Ruas abertas, com meio-fio, e calçamento avançando.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/04-quadras-n-p-r.jpg"><img src="img/diario-2026-12-29/04-quadras-n-p-r-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di4a" alt="Quadras N, P e R: meio-fio nas ruas, na rotatória e no canteiro central."><span><b data-i18n="di4t">Quadras N, P e R</b><span data-i18n="di4c">Meio-fio nas ruas, na rotatória e no canteiro central.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/05-area-de-lazer.jpg"><img src="img/diario-2026-12-29/05-area-de-lazer-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di5a" alt="Área de lazer: o terreno reservado para o lazer, em primeiro plano."><span><b data-i18n="di5t">Área de lazer</b><span data-i18n="di5c">O terreno reservado para o lazer, em primeiro plano.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/06-quadras-q-o-m.jpg"><img src="img/diario-2026-12-29/06-quadras-q-o-m-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di6a" alt="Quadras Q, O e M: ruas calçadas e equipe trabalhando no meio-fio da avenida."><span><b data-i18n="di6t">Quadras Q, O e M</b><span data-i18n="di6c">Ruas calçadas e equipe trabalhando no meio-fio da avenida.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/07-quadras-k-i.jpg"><img src="img/diario-2026-12-29/07-quadras-k-i-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di7a" alt="Quadras K e I: ruas calçadas até a avenida principal."><span><b data-i18n="di7t">Quadras K e I</b><span data-i18n="di7c">Ruas calçadas até a avenida principal.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/08-quadras-g-e.jpg"><img src="img/diario-2026-12-29/08-quadras-g-e-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di8a" alt="Quadras G e E: ruas calçadas, com o mar logo adiante."><span><b data-i18n="di8t">Quadras G e E</b><span data-i18n="di8c">Ruas calçadas, com o mar logo adiante.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/09-quadras-c-a.jpg"><img src="img/diario-2026-12-29/09-quadras-c-a-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di9a" alt="Quadras C e A: rua calçada, rotatória e máquinas na obra."><span><b data-i18n="di9t">Quadras C e A</b><span data-i18n="di9c">Rua calçada, rotatória e máquinas na obra.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/10-praia-e-c-a.jpg"><img src="img/diario-2026-12-29/10-praia-e-c-a-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di10a" alt="Próximo à praia: quadras E, C e A: ruas calçadas a poucos passos do mar."><span><b data-i18n="di10t">Próximo à praia: quadras E, C e A</b><span data-i18n="di10c">Ruas calçadas a poucos passos do mar.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/11-praia-c-a.jpg"><img src="img/diario-2026-12-29/11-praia-c-a-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di11a" alt="Próximo à praia: quadras C e A: a frente do condomínio, de cara para o mar."><span><b data-i18n="di11t">Próximo à praia: quadras C e A</b><span data-i18n="di11c">A frente do condomínio, de cara para o mar.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/12-praia-a-d-f.jpg"><img src="img/diario-2026-12-29/12-praia-a-d-f-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di12a" alt="Próximo à praia: quadras A, D e F: calçamento em execução nas ruas perto da praia."><span><b data-i18n="di12t">Próximo à praia: quadras A, D e F</b><span data-i18n="di12c">Calçamento em execução nas ruas perto da praia.</span></span></button>
+<button type="button" class="diario-f" data-g="img/diario-2026-12-29/13-praia-a-d.jpg"><img src="img/diario-2026-12-29/13-praia-a-d-p.jpg" loading="lazy" width="800" height="450" data-i18n-alt="di13a" alt="Próximo à praia: quadras A e D: equipe assentando o calçamento, de frente para o mar."><span><b data-i18n="di13t">Próximo à praia: quadras A e D</b><span data-i18n="di13c">Equipe assentando o calçamento, de frente para o mar.</span></span></button>
+</div>
+</article>
+<h3 class="obras-ant" data-i18n="obAnt">Registros anteriores</h3>
 <div class="obras-video">
 <video id="video-obras" src="img/obra-video.mp4" poster="img/obra-video-capa.jpg" muted loop playsinline preload="metadata" data-i18n-aria="obVidAria" aria-label="Vídeo de drone: do farol de Alcobaça pela orla até a obra do Boca do Mar"></video>
 <button type="button" class="obras-som" id="obras-som"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Ativar o som</span></button>
@@ -959,6 +1020,68 @@ document.addEventListener('DOMContentLoaded',function(){
   <button type="button" data-lang="en-CA" lang="en-CA" title="English (Canada)" aria-label="English (Canada)" aria-pressed="false"><svg class="flag" aria-hidden="true"><use href="#fl-ca"/></svg></button>
 </div>
 <button type="button" class="topo" id="topo" data-i18n-aria="topo" aria-label="Voltar ao topo" title="Topo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<dialog class="dz" id="dz"><button type="button" class="dz-x" data-i18n-aria="diFechar" aria-label="Fechar">×</button><div class="dz-v"><img alt="" draggable="false"></div><p></p><div class="dz-n"><button type="button" class="dz-a" data-i18n-aria="diAnt" aria-label="Foto anterior">‹</button><button type="button" class="dz-menos" data-i18n-aria="diMenos" aria-label="Diminuir o zoom">−</button><span></span><button type="button" class="dz-mais" data-i18n-aria="diMais" aria-label="Aumentar o zoom">+</button><button type="button" class="dz-p" data-i18n-aria="diProx" aria-label="Próxima foto">›</button></div></dialog>
+<script>
+/* fotos da obra em tela cheia, com zoom: pinça, toque duplo, botões + e −, roda do mouse e arrastar */
+(function(){
+  var d=document.getElementById('dz');if(!d||!d.showModal)return;
+  var q=function(c){return d.querySelector(c)},im=q('img'),v=q('.dz-v'),mais=q('.dz-mais'),menos=q('.dz-menos');
+  var lista=[],i=0,z=1,x=0,y=0,MAX=5,pt={},n0=null,ini=null,mov=false,ult=0;
+  function pinta(){
+    var mx=Math.max(0,(im.offsetWidth*z-v.clientWidth)/2),my=Math.max(0,(im.offsetHeight*z-v.clientHeight)/2);
+    x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y));
+    im.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
+    v.classList.toggle('z',z>1);menos.disabled=z<=1;mais.disabled=z>=MAX;
+  }
+  /* muda o zoom mantendo fixo o ponto (cx,cy) da tela */
+  function zoom(nz,cx,cy){
+    var r=v.getBoundingClientRect();nz=Math.max(1,Math.min(MAX,nz));
+    var px=cx===undefined?0:cx-r.left-r.width/2,py=cy===undefined?0:cy-r.top-r.height/2;
+    x=px-(px-x)*nz/z;y=py-(py-y)*nz/z;z=nz;pinta();
+  }
+  function ver(n){
+    i=(n+lista.length)%lista.length;var o=lista[i];z=1;x=y=0;
+    im.src=o.g;im.alt=o.alt;q('p').textContent=o.t;q('.dz-n span').textContent=(i+1)+' / '+lista.length;pinta();
+  }
+  function abre(l,n){lista=l;d.showModal();document.documentElement.style.overflow='hidden';ver(n)}
+  var fs=[].slice.call(document.querySelectorAll('.diario-f')),ant=[].slice.call(document.querySelectorAll('.obras-grid figure'));
+  fs.forEach(function(f,n){f.addEventListener('click',function(){abre(fs.map(function(e){return{g:e.dataset.g,alt:e.querySelector('img').alt,t:e.querySelector('b').textContent}}),n)})});
+  ant.forEach(function(f,n){
+    var m=f.querySelector('img');m.tabIndex=0;m.setAttribute('role','button');
+    function a(){abre(ant.map(function(e){var k=e.querySelector('img');return{g:k.src,alt:k.alt,t:e.querySelector('figcaption').textContent}}),n)}
+    m.addEventListener('click',a);m.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();a()}});
+  });
+  im.addEventListener('load',pinta);window.addEventListener('resize',function(){if(d.open)pinta()});
+  d.addEventListener('close',function(){document.documentElement.style.overflow='';pt={};ini=n0=null});
+  q('.dz-x').onclick=function(){d.close()};
+  q('.dz-a').onclick=function(){ver(i-1)};q('.dz-p').onclick=function(){ver(i+1)};
+  mais.onclick=function(){zoom(z*1.6)};menos.onclick=function(){zoom(z/1.6<1.05?1:z/1.6)};
+  d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')ver(i-1);if(e.key==='ArrowRight')ver(i+1);if(e.key==='+'||e.key==='=')zoom(z*1.6);if(e.key==='-')zoom(z/1.6)});
+  v.addEventListener('wheel',function(e){e.preventDefault();zoom(z*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY)},{passive:false});
+  function dois(){var k=Object.keys(pt);if(k.length<2)return null;var a=pt[k[0]],b=pt[k[1]];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+  v.addEventListener('pointerdown',function(e){
+    if(e.button)return;try{v.setPointerCapture(e.pointerId)}catch(_){}
+    pt[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(Object.keys(pt).length===1){ini={x:e.clientX,y:e.clientY};mov=false}else{n0=dois();mov=true;ini=null}
+  });
+  v.addEventListener('pointermove',function(e){
+    var p=pt[e.pointerId];if(!p)return;var dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+    var g=dois();
+    if(g&&n0){x+=g.x-n0.x;y+=g.y-n0.y;zoom(z*g.d/n0.d,g.x,g.y);n0=g;return}
+    if(ini&&Math.hypot(e.clientX-ini.x,e.clientY-ini.y)>8)mov=true;
+    if(z>1){x+=dx;y+=dy;pinta()}
+  });
+  function fim(e){
+    if(!pt[e.pointerId])return;delete pt[e.pointerId];n0=dois();
+    if(e.type==='pointercancel'||!ini){if(!Object.keys(pt).length)ini=null;return}
+    var k=e.clientX-ini.x;ini=null;
+    if(mov){if(z===1&&Math.abs(k)>45)ver(i+(k<0?1:-1));return}
+    var t=Date.now();
+    if(t-ult<320){ult=0;if(z>1){z=1;x=y=0;pinta()}else zoom(2.5,e.clientX,e.clientY)}else ult=t;
+  }
+  v.addEventListener('pointerup',fim);v.addEventListener('pointercancel',fim);
+})();
+</script>
 <script>
 /* vídeo da obra: toca sem som quando aparece na tela; o botão liga o som */
 (function(){
