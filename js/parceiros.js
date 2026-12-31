@@ -22,7 +22,8 @@
     davi: "Davi Catalunia",
     simone: "Simone",
     aldeci: "Aldeci",
-    lilian: "Lilian",
+    liliam: "Liliam",
+    lilian: "Liliam",  // mesmo parceiro (grafia com n)
     teste: "Parceiro de teste"
   };
 
