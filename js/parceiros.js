@@ -22,6 +22,7 @@
     davi: "Davi Catalunia",
     simone: "Simone",
     aldeci: "Aldeci",
+    lilian: "Lilian",
     teste: "Parceiro de teste"
   };
 
