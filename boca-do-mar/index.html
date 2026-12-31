@@ -116,7 +116,7 @@ img{display:block}
    Inglês Canadá: CA$, sq ft/acres com m²/ha entre parênteses, distâncias em km/m e grafia canadense.
    Câmbio: buscado a cada visita (AwesomeAPI) e reatualizado a cada 30 min com a página aberta. */
 (function(){
-var RESERVA={USD:5.79,CAD:4.01,data:"2026-12-15"}, SQFT=10.7639;
+var RESERVA={USD:5.68,CAD:3.96,data:"2026-12-29"}, SQFT=10.7639;
 var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var CAMBIO=RESERVA; try{var c=JSON.parse(ls.get('cambio')||'null'); if(c&&c.USD&&c.CAD)CAMBIO=c}catch(e){}
 

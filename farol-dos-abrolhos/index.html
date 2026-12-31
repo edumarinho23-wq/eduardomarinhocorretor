@@ -270,7 +270,7 @@ function fmt(s){
   return ca?CA(s):s;
 }
 var ouvintes=[];
-var RESERVA={USD:5.79,CAD:4.01,data:"2026-12-15"};
+var RESERVA={USD:5.68,CAD:3.96,data:"2026-12-29"};
 var CAMBIO=RESERVA; try{var cb=JSON.parse(ls.get('cambio')||'null'); if(cb&&cb.USD&&cb.CAD)CAMBIO=cb}catch(e){}
 function cambio(){
   try{fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,CAD-BRL',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
